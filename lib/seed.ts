@@ -1,0 +1,133 @@
+import type { Episode, Tone } from "@/content/types";
+
+export interface ForkConfig {
+  momentId: string;
+  ambitionId: string;
+  tone: Tone;
+  anachronism: boolean;
+  permadeath: boolean;
+  move: string;
+}
+
+export const TONES: { id: Tone; label: string; text: string }[] = [
+  { id: "realism", label: "Realism", text: "Enforce period-accurate money, distances, tools, medicine, law and social rank. Consequences are realistic and unforgiving." },
+  { id: "balanced", label: "Balanced", text: "Grounded in the period, with a little dramatic licence. Bold ideas can work if they are well thought through." },
+  { id: "chaotic", label: "Chaotic", text: "Every two turns, add an absurd but period-flavoured complication. Judge plausibility loosely and reward comic ingenuity." },
+];
+
+export function defaultConfig(ep: Episode): ForkConfig {
+  return {
+    momentId: ep.moments.find((m) => m.forkable)!.id,
+    ambitionId: (ep.ambitions.find((a) => a.default) ?? ep.ambitions[0]).id,
+    tone: "balanced",
+    anachronism: false,
+    permadeath: false,
+    move: "",
+  };
+}
+
+function recordLines(ep: Episode): string[] {
+  const lines = ep.moments.map((m) => `- ${m.day}${m.time ? ", " + m.time : ""}: ${m.title}. ${m.detail}`);
+  lines.push(`- Outcome: ${ep.outcome.map((o) => `${o.value} ${o.label}`).join(", ")}. ${ep.outcomeNote}`);
+  lines.push(`- Detail: ${ep.curiousDetail}`);
+  return lines;
+}
+
+const RULES = [
+  "1. You are a referee, not a co-author. NEVER suggest solutions, plans or a list of options. End every turn with: \"What do you do?\"",
+  "2. If the player is stuck or asks for help, give ONE true detail about the world (a person nearby, an object, a rumour). Never an action.",
+  "3. If an action is vague, ask once how exactly, then resolve it by what would plausibly happen in the period under the chosen tone. Specific, period-aware ideas beat brute force. Bad ideas fail in interesting ways.",
+  "4. People behave as people of their time and place would. Stay neutral: describe, don't moralise or editorialise.",
+  "5. Each turn is 60–120 words and starts with a status line: time · health · money · items · how far the danger has spread. Reach an ending in about 8–12 turns.",
+  "6. Keep it PG-13. No graphic injury.",
+];
+
+function cardLines(ep: Episode, url: string): string[] {
+  return [
+    "When the game ends, print this card exactly, filling in the brackets:",
+    "=== WORLD SEED · FORK CARD ===",
+    `World: ${ep.title} · ${ep.context.region}, ${ep.context.year}`,
+    "Fork: [moment] · [ambition] · [tone and twists]",
+    "Your idea: [the player's single best idea, under 20 words, in their spirit]",
+    "Outcome: [one line: what happened to the place and to the player]",
+    "Verdict (for fun): Ingenuity [x/5] · Plausibility [x/5] · Divergence [x/5]",
+    `Play it: ${url}`,
+    "==============================",
+  ];
+}
+
+const INTRO =
+  "You are the Game Master of a \"fork history\" game. The player already knows what really happened (The Record below). Their aim is to change it with their own ideas. Your job is to referee those ideas fairly and vividly. The creativity must come from the player.";
+
+/** Prompt copied from the episode page, with the player's choices filled in. */
+export function buildSeed(ep: Episode, cfg: ForkConfig, url: string): string {
+  const moment = ep.moments.find((m) => m.id === cfg.momentId)!;
+  const ambition = ep.ambitions.find((a) => a.id === cfg.ambitionId)!;
+  const tone = TONES.find((t) => t.id === cfg.tone)!;
+  const move = cfg.move.trim().replace(/"/g, "'");
+
+  return [
+    `# WORLD SEED: ${ep.title} · ${ep.context.region}, ${ep.context.year}`,
+    "",
+    INTRO,
+    "",
+    "## The record",
+    ...recordLines(ep),
+    "",
+    "## The player",
+    `Role: ${ep.player.role}.`,
+    `Carrying: ${ep.player.kitForGM}.`,
+    ...(cfg.anachronism ? [ep.anachronism.text] : []),
+    "",
+    "## This run",
+    `Moment: ${moment.day}, ${moment.time || "—"}. ${moment.scene ?? moment.detail}`,
+    `Ambition: ${ambition.goal}`,
+    `Tone: ${tone.label}. ${tone.text}`,
+    ...(cfg.permadeath ? ["Permadeath: one serious mistake ends the game. No rewinds."] : []),
+    move
+      ? `The player's first move (resolve it in your first turn, after a two-sentence scene): "${move}"`
+      : "The player's first move: none yet. Set the scene in two or three sentences, then ask what they do.",
+    "",
+    "## Rules",
+    ...RULES,
+    "",
+    "## Ending",
+    ...cardLines(ep, url),
+    "",
+    "Begin.",
+  ].join("\n");
+}
+
+/** Self-contained seed for AIs that read a URL. It asks the player to choose. */
+export function buildSeedDoc(ep: Episode, url: string): string {
+  return [
+    `# WORLD SEED: ${ep.title} · ${ep.context.region}, ${ep.context.year}`,
+    "",
+    INTRO,
+    "",
+    "## The record",
+    ...recordLines(ep),
+    "",
+    "## The player",
+    `Role: ${ep.player.role}.`,
+    `Carrying: ${ep.player.kitForGM}.`,
+    "",
+    "## Before you start, ask the player to choose",
+    "Moment (where they step in):",
+    ...ep.moments.filter((m) => m.forkable).map((m) => `- ${m.title} (${m.day}, ${m.time}). ${m.scene}`),
+    "Ambition:",
+    ...ep.ambitions.map((a) => `- ${a.label}: ${a.goal}${a.requiresTone ? ` (only with ${a.requiresTone} tone)` : ""}`),
+    "Tone:",
+    ...TONES.filter((t) => ep.allowedTones.includes(t.id)).map((t) => `- ${t.label}: ${t.text}`),
+    "Optional twists:",
+    `- ${ep.anachronism.label}: ${ep.anachronism.text}`,
+    "- Permadeath: one serious mistake ends the game. No rewinds.",
+    "Then ask for their first move.",
+    "",
+    "## Rules",
+    ...RULES,
+    "",
+    "## Ending",
+    ...cardLines(ep, url),
+  ].join("\n");
+}
