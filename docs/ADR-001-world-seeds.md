@@ -1,7 +1,8 @@
-# ADR-001: World Seeds — a static, bring-your-own-AI "fork history" site
+# ADR-001: alsewhen — a static, bring-your-own-AI "fork history" site
 
 * **Status:** Proposed (revision 3)
 * **Date:** 2 December 2026
+* **Revision 4 (2 December 2026):** renamed to **alsewhen**; the look now comes from the client's brand; player progress (My worlds) and a curated leaderboard added, still with no backend.
 * **Supersedes:** revision 2 (same date). Page design, content rules and operations moved to [`product-spec.md`](./product-spec.md); this record now holds only the decision.
 
 ## Context
@@ -20,8 +21,9 @@ Constraints:
 2. **The AI is a referee, not a co-author.** The seed forbids the AI from suggesting solutions or listing options. The player's idea is the product.
 3. **Next.js with static export, hosted on GitHub Pages.** It's built by GitHub Actions on every push and once a day for scheduled episodes. Every episode is pre-rendered to HTML, so the content is there without JavaScript. React and the Motion library add interaction and animation on top.
 4. **Content as typed TypeScript files in the repo** (`content/episodes/*.ts`, typed by `content/types.ts`). The type checker validates them at build time. No CMS and no database.
-5. **The interface is built on a vendored design kit.** `design-taste-frontend` (tasteskill 2.5.1, in `.claude/skills/`, kit in `public/assets/`) sets the grid, one-section-per-screen rhythm, type scale, buttons, nav and motion layer. The look was dealt, not chosen: software page, `centred` hero, palette `blue-black-cornflower`, type `gabarito` (the first pairing failed the kit's headline stress test; the first palette's accent was 2.8:1 on its ground), `tonal` buttons, `sage` lit ground, one `word-highlight` moment. The build must pass the kit's real-browser gate before a page ships.
-6. **Community through curation, not accounts.** Players paste the Fork Card their AI prints into a free form. A human picks entries for the Hall of Chaos. Scores the AI gives are for fun and never rank anything.
+5. **The interface is built on a vendored design kit, dressed in the client's brand.** `design-taste-frontend` (in `.claude/skills/`, kit in `public/assets/`) sets the grid, one-section-per-screen rhythm, buttons, nav and motion layer, and its real-browser gate must pass before a page ships. The look comes from the alsewhen brand, not a deal: paper, ink and one red (tokens through the kit's `start.mjs brand`), Literata, the wordmark, the compass lattice and the dotted-to-solid fork line.
+6. **Player progress stays on the player's device.** "My worlds" (games started, Fork Cards pasted back, a weekly streak, the season's stamps) is kept in the browser. The leaderboard is a file of checked, consented cards; it never ranks by the AI's own scores.
+7. **Community through curation, not accounts.** Players paste the Fork Card their AI prints into a free form. A human picks entries for the Hall of Chaos. Scores the AI gives are for fun and never rank anything.
 
 ## Alternatives considered
 

@@ -1,4 +1,4 @@
-# World Seeds: product spec
+# alsewhen: product spec
 
 Companion to [ADR-001](./ADR-001-world-seeds.md). This document changes as we learn; the ADR records the decision.
 
@@ -14,23 +14,21 @@ Companion to [ADR-001](./ADR-001-world-seeds.md). This document changes as we le
 
 ## 2. Episode page (top to bottom)
 
-The home page shows the latest world; its permanent address is `/worlds/<slug>/`. One kit hero, then one or two screens per section at 1440x900.
+The home page shows the latest world; its permanent address is `/worlds/<slug>/`. Each world is named **Alse World** plus a three-character code (Alse World JDP is the Great Fire of London). One kit hero, then one or two screens per section at 1440x900.
 
 | Section | What it holds |
 | :--- | :--- |
-| Nav | Play, Sources, Worlds, Questions, and the one main action "Start this world" |
-| Hero (`centred`) | Pill (world number and title), h1 "A history game for your own AI", a lead that names the world and its year, two buttons, and the **world card**: Era, Place and You are, large, plus the four forkable moments |
-| Play (`#play`) | One app window: the record as a timeline on the left, and on the right the ambition, the player's own first move with a "Stuck? Ask for a question" hint, the rules, and the main action. Choosing it copies the seed and shows links to ChatGPT, Claude, Gemini and Copilot |
-| Sources (`#archive`) | One newspaper report and one diary entry from the week, each linking to its source, plus what the event left behind |
-| Why play | The one dealt moment (`word-highlight`): a statement that turns to full ink word by word |
-| Fork Card (`#card`) | What the AI prints when the game ends, and how a person picks the best forks |
-| Worlds (`#worlds`) | The next six worlds, each with place, year, the event and who you are |
-| Questions | Five answers, plus the rules the seed gives the AI |
-| Close and footer | The main action again, the name set large, links |
+| Nav | The wordmark; Play, Sources, Worlds; the one main action "Start this world" |
+| Hero (`centred`) | Pill (world name and year), h1 "A history game for your AI companion", the lead, two buttons, and the **world card** on the compass lattice: Era, Place and You are, large, and the four forkable moments on the fork line |
+| Play (`#play`) | One window: the record as a timeline (history dotted, your fork solid red) on the left; your ambition, your first move, the rules and the main action on the right. Starting copies the seed, links the four AIs, and saves the game to My worlds |
+| Sources (`#archive`) | The London Gazette as a period clipping (masthead, double rule, drop cap, torn edge) and a page of Pepys's diary, plus what the fire left behind |
+| Why play | The dealt moment (`word-highlight`) |
+| Season 1 (`#worlds`) | **My worlds** (left): games played, forks filed, weeks in a row, the season's stamps (played, open, the next one with a countdown, then by date), and the latest game with "Add my Fork Card" and "Copy my result". **Leaderboard** (right): your best fork, then Most ingenious, Most plausible and Biggest divergence, each filled only by checked cards |
+| Close and footer | On ink: the brand line "Every world that almost was.", the main action, the wordmark set large |
 
-At 390 wide a fixed action bar carries the main action once the hero's button has scrolled away.
+**Why people come back.** A new world each week with a visible countdown; a weekly streak; stamps that fill a season; pasting the Fork Card back closes each game and builds a personal almanac; one tap copies a result to share; the leaderboard rewards the most ingenious idea, judged by a person.
 
-**Motion** is the kit's: the hero's entrance, hover and press on every control, and the one scroll moment. Nothing animates on scroll except that moment, and everything rests under reduced motion.
+**Motion** is the kit's (hero entrance, hover and press, the one scroll moment), plus the fork line moving with your chosen moment. Nothing rotates; diamonds are drawn shapes.
 
 ## 3. Content model
 
@@ -79,9 +77,10 @@ The slate still needs: South Asia, Southeast Asia, West/Central Africa beyond Ma
 
 ## 8. Quality gate
 
-`gate.mjs` runs the kit's checks in a real browser at 1440 and 390, plus copy lint. Current result: **GATE: PASS**, with one waiver:
+`gate.mjs` runs the kit's checks in a real browser at 1440 and 390, plus copy lint. Current result: **GATE: PASS**, with two waivers:
 
-* `card-layout` on `section#worlds`: six planned worlds are one kind of item and meant to be compared, so they share one card.
+* `split-pair` on `section#archive`: the right column is a newspaper clipping; its paper starts on the line and its type sits inside the paper's printed margin.
+* `scroll-reveal` on the footer's "Start this world": the kit's own action bar observes every copy of the main action to hide itself; a browser trace shows only the bar transitions. The finding comes and goes between runs on an unchanged page.
 
 Also run by hand and clean: the layout checker at 1440, 1024, 820, 768 and 390; copy lint (0 fail, 0 warn). The full consistency checker still lists spacing warnings and some tablet and phone section-gap findings; the gate does not block on them. Perf: one request reported for `/#g` that a separate network trace of the page could not reproduce.
 

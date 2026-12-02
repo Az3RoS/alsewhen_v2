@@ -35,6 +35,8 @@ export interface Ambition {
 export interface Episode {
   id: string;
   number: number;
+  /** Shown as "Alse World <code>". Three characters, fixed once a world is published. */
+  code: string;
   slug: string;
   status: "draft" | "published";
   title: string;
@@ -66,9 +68,22 @@ export interface Episode {
 }
 
 export interface PlannedWorld {
+  code: string;
+  /** The author's planned opening date (YYYY-MM-DD). */
+  opensOn: string;
   place: string;
   year: string;
   region: string;
   perspective: string;
   title: string;
+}
+
+/** A Fork Card a person has checked and placed on the board. Only real, submitted cards go here. */
+export interface LeaderEntry {
+  worldCode: string;
+  category: "ingenious" | "plausible" | "divergent";
+  player: string; // the handle the player gave, with their consent
+  idea: string;
+  outcome: string;
+  addedOn: string; // YYYY-MM-DD
 }

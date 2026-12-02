@@ -1,6 +1,6 @@
-# World Seeds
+# alsewhen
 
-A history game you play in your own AI. Real moments from around the world; your idea changes them; your AI referees.
+*Every world that almost was.* A history game you play with your own AI companion. Real moments from around the world; your idea changes them; your AI referees.
 
 * Decision record: [`docs/ADR-001-world-seeds.md`](docs/ADR-001-world-seeds.md)
 * Product spec: [`docs/product-spec.md`](docs/product-spec.md)
@@ -13,6 +13,7 @@ npm install
 npm run dev          # http://localhost:3000
 npm run build        # static site in ./out
 npm run typecheck
+npm test
 ```
 
 ## Add an episode

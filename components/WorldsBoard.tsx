@@ -1,0 +1,141 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import type { Episode, LeaderEntry, PlannedWorld } from "@/content/types";
+import { fileCard, onAlmanac, readRuns, weekStreak, type Run } from "@/lib/almanac";
+import { parseForkCard, shareText } from "@/lib/forkcard";
+import { Diamond } from "@/components/PlayFrame";
+
+const CATEGORIES: { id: LeaderEntry["category"]; label: string; key: "ingenuity" | "plausibility" | "divergence" }[] = [
+  { id: "ingenious", label: "Most ingenious", key: "ingenuity" },
+  { id: "plausible", label: "Most plausible", key: "plausibility" },
+  { id: "divergent", label: "Biggest divergence", key: "divergence" },
+];
+
+const day = (iso: string) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+function until(iso: string, now: number) {
+  const ms = new Date(iso + "T00:00:00Z").getTime() - now;
+  if (ms <= 0) return "Opens today";
+  const d = Math.floor(ms / 864e5), h = Math.floor((ms % 864e5) / 36e5);
+  return `Opens in ${d}d ${h}h`;
+}
+const dots = (n: number | null) => (n === null ? "" : "◆".repeat(n) + "◇".repeat(5 - n));
+
+export function WorldsBoard({ ep, planned, board, pageUrl }: { ep: Episode; planned: PlannedWorld[]; board: LeaderEntry[]; pageUrl: string }) {
+  const [runs, setRuns] = useState<Run[]>([]);
+  const [now, setNow] = useState<number | null>(null);
+  const [pasting, setPasting] = useState<string | null>(null);
+  const [draft, setDraft] = useState("");
+  const [error, setError] = useState("");
+  const [copied, setCopied] = useState<string | null>(null);
+
+  useEffect(() => {
+    const load = () => setRuns(readRuns());
+    load();
+    setNow(Date.now());
+    const t = setInterval(() => setNow(Date.now()), 60_000);
+    const off = onAlmanac(load);
+    return () => { clearInterval(t); off(); };
+  }, []);
+
+  const worldName = `Alse World ${ep.code}`;
+  const played = new Set(runs.map((r) => r.worldCode));
+  const filed = runs.filter((r) => r.card);
+  const streak = weekStreak(runs);
+  const next = planned.find((w) => now !== null && new Date(w.opensOn + "T00:00:00Z").getTime() > now) ?? planned[0];
+  const recent = [...runs].reverse().slice(0, 1);
+  const mine = filed.filter((r) => r.worldCode === ep.code);
+  const best = (key: "ingenuity" | "plausibility" | "divergence") =>
+    mine.reduce<Run | null>((b, r) => ((r.card![key] ?? -1) > ((b?.card?.[key]) ?? -1) ? r : b), null);
+
+  const top = best("ingenuity") ?? best("divergence");
+
+  const save = (id: string) => {
+    const card = parseForkCard(draft);
+    if (!card) { setError("Paste the whole Fork Card your AI printed, first line to last."); return; }
+    fileCard(id, card); setPasting(null); setDraft(""); setError("");
+  };
+  const share = async (r: Run) => {
+    try { await navigator.clipboard.writeText(shareText(r.card!, worldName, pageUrl)); setCopied(r.id); } catch { setCopied(null); }
+  };
+
+  return (
+    <div className="wb">
+      <div className="wb__col ui ui-almanac">
+        <div className="wb__head"><h3>My worlds</h3><span className="pf__mono">{runs.length > 1 ? `${runs.length} games in this browser` : "Kept in this browser"}</span></div>
+        <dl className="wb__stats">
+          <div><dd>{played.size}</dd><dt>worlds played</dt></div>
+          <div><dd>{filed.length}</dd><dt>forks filed</dt></div>
+          <div><dd>{streak}</dd><dt>{streak === 1 ? "week" : "weeks"} in a row</dt></div>
+        </dl>
+        <ol className="stamps" aria-label="Season 1 worlds">
+          <li className={`stamp ${played.has(ep.code) ? "is-played" : "is-open"}`}>
+            <span className="stamp__code">{ep.code} · {ep.context.year}</span>
+            <span className="stamp__place">{ep.context.place}</span>
+            <span className="stamp__state">{played.has(ep.code) ? <><Diamond size={9} /> Played</> : "Open now"}</span>
+          </li>
+          {planned.map((w) => (
+            <li key={w.code} className={`stamp is-locked${w === next ? " is-next" : ""}`}>
+              <span className="stamp__code">{w.code} · {w.year.replace("about ", "c. ")}</span>
+              <span className="stamp__place">{w.place}</span>
+              <span className="stamp__state">{w === next && now !== null ? until(w.opensOn, now) : day(w.opensOn)}</span>
+            </li>
+          ))}
+        </ol>
+        <div className="run-slot">
+          {recent.length === 0 ? (
+            <p className="wb__empty">Your latest game lands here when you start a world, ready for its Fork Card.</p>
+          ) : recent.map((r) => (
+            <div key={r.id} className="run">
+              <div className="run__top"><span className="pf__mono">Alse World {r.worldCode} · {new Date(r.startedAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span><span className="run__fork">{r.moment} · {r.ambition}</span></div>
+              {r.card ? (
+                <div className="run__card">
+                  <p className="run__idea">{r.card.idea}</p>
+                  <p className="run__dots" aria-label={`Ingenuity ${r.card.ingenuity ?? "?"} of 5, divergence ${r.card.divergence ?? "?"} of 5`}><span>Ingenuity {dots(r.card.ingenuity)}</span><span>Divergence {dots(r.card.divergence)}</span></p>
+                  <button type="button" className="pf__link" onClick={() => share(r)}>{copied === r.id ? "Copied. Paste it anywhere." : "Copy my result"}</button>
+                </div>
+              ) : pasting === r.id ? (
+                <div className="run__paste">
+                  <label className="pf__lab" htmlFor={`card-${r.id}`}>Fork Card</label>
+                  <textarea id={`card-${r.id}`} className="pf__area" value={draft} onChange={(e) => setDraft(e.target.value)} aria-describedby={error ? `err-${r.id}` : undefined} aria-invalid={!!error} />
+                  {error && <p className="run__err" id={`err-${r.id}`}>{error}</p>}
+                  <button type="button" className="pf__link" onClick={() => save(r.id)}>Save the card</button>
+                </div>
+              ) : (
+                <button type="button" className="pf__link" onClick={() => { setPasting(r.id); setError(""); }}>Add my Fork Card</button>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="wb__col ui ui-board">
+        <div className="wb__head"><h3>Leaderboard</h3><span className="pf__mono">{worldName}</span></div>
+        {top?.card ? (
+          <div className="board__row board__row--you"><span className="board__rank">You</span><span className="board__idea">{top.card.idea}</span><span className="board__score">{dots(top.card.ingenuity)}</span></div>
+        ) : (
+          <div className="board__row board__row--you is-empty"><span className="board__rank">You</span><span className="board__idea">Your best fork shows here once you file a card.</span></div>
+        )}
+        <ol className="board">
+          {CATEGORIES.map((c) => {
+            const entries = board.filter((e) => e.worldCode === ep.code && e.category === c.id);
+            return (
+              <li key={c.id} className="board__cat">
+                <span className="board__label">{c.label}</span>
+                <div className="board__entries">
+                {entries.length ? entries.slice(0, 3).map((e, i) => (
+                  <div key={e.player + i} className="board__row"><span className="board__rank">{i + 1}</span><span className="board__who">{e.player}</span><span className="board__idea">{e.idea}</span></div>
+                )) : (
+                  <div className="board__row board__row--open"><span className="board__rank"><Diamond size={9} /></span><span className="board__idea">Open</span></div>
+                )}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+        <p className="wb__note">Each place goes to the first checked card that beats it. A person reads every card; the AI's own scores never decide.</p>
+        <p><a className="link" href={`mailto:hello@alsewhen.example?subject=${encodeURIComponent(`Fork Card for ${worldName}`)}`}>Send your Fork Card</a></p>
+      </div>
+    </div>
+  );
+}

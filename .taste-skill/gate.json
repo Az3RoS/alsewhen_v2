@@ -1,26 +1,36 @@
 {
- "start": "2026-12-02T16:29:24.083Z",
- "round": 0,
+ "start": "2026-12-02T18:33:56.031Z",
+ "round": 1,
  "idle": 0,
  "errors": 0,
  "status": "pass",
  "history": [
   {
-   "at": "2026-12-02T16:31:44.799Z",
+   "at": "2026-12-02T18:35:33.597Z",
    "mode": "manual",
-   "status": "pass",
-   "fails": 0,
-   "round": 0,
+   "status": "fail",
+   "fails": 1,
+   "round": 1,
    "reused": false,
    "stopHookActive": false
   },
   {
-   "at": "2026-12-02T16:31:49.359Z",
-   "mode": "hook",
-   "host": "claude",
-   "decision": "allow",
-   "reason": "no build is active here",
-   "stopHookActive": true
+   "at": "2026-12-02T18:35:36.326Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 1,
+   "round": 1,
+   "reused": true,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-02T18:35:41.315Z",
+   "mode": "manual",
+   "status": "pass",
+   "fails": 0,
+   "round": 1,
+   "reused": true,
+   "stopHookActive": false
   }
  ],
  "max": 3,
@@ -32,29 +42,48 @@
   "category": "history game played in your own AI",
   "primary": "Start this world",
   "rounds": 3,
-  "start": "2026-12-02T16:29:24.083Z",
+  "start": "2026-12-02T18:33:56.031Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "fp": "f93b098323e4c0a4",
+ "roundKey": "d735d31b251a0651:2254b37f",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "d735d31b251a0651",
  "page": "out/index.html",
  "found": {
   "fails": [
    {
-    "check": "card-layout",
-    "where": "section#worlds > div.wrap > div.grid:nth-of-type(2) \"Cairo, 1324 You are a money-changer as M\"",
-    "msg": "6 of 6 cards drawn one way (one panel, ground, placement and fragment): copies of one card",
-    "fix": "a card layout at most twice on a page: build the other sections another way",
+    "check": "split-pair",
+    "where": "section#archive > div.wrap > div.grid \"Sources from 1666The official newspaper \"",
+    "msg": "the two columns of the split start 26px apart at the top: a split's columns are top-aligned, 8px either way (SR-8)",
+    "fix": "top-align both columns of the split (align-items: start)",
     "widths": [
-     1440,
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "split-pair"
+    ],
+    "wheres": [
+     "section#archive > div.wrap > div.grid \"Sources from 1666The official newspaper \""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary \"Start this world\"",
+    "msg": "starts \"color\" (0.1 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
      390
     ],
     "from": "consistency",
     "ids": [
-     "card-layout"
+     "scroll-reveal"
     ],
     "wheres": [
-     "section#worlds > div.wrap > div.grid:nth-of-type(2) \"Cairo, 1324 You are a money-changer as M\""
+     "div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary \"Start this world\""
     ]
    }
   ],
@@ -71,40 +100,10 @@
     "from": "consistency"
    },
    {
-    "check": "section-gaps",
-    "where": "section#card / section#worlds",
-    "msg": "304px between these sections, +27% against the median 240px of gaps at a change of ground",
-    "fix": "use one gap between sections (all within 25% of each other)",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "section-gaps",
-    "where": "section#worlds / section#questions",
-    "msg": "240px between these sections, +26% against the median 190px",
-    "fix": "use one gap between sections (all within 25% of each other)",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
     "check": "nav-labels",
-    "where": "header.nav.nav--split > div.wrap.nav__bar > a.nav__logo \"World Seeds\"",
-    "msg": "\"World Seeds\" opens a section headed \"A history game for your own AI\"",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > a.nav__logo \"alse when\"",
+    "msg": "\"alse when\" opens a section headed \"A history game for your AI companion\"",
     "fix": "name each nav link after the heading of the section it opens",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "copy-length",
-    "where": "section#questions \"Questions\"",
-    "msg": "2 sections over 90 words a screen outside the UI mocks (\"Questions\" 146, \"The next 6 worlds\" 113); 65 words a screen across the page (458 words in 7 screens): a tech page says it in about 80 or fewer",
-    "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
     "widths": [
      1440
     ],
@@ -113,21 +112,10 @@
    {
     "check": "nav-current",
     "where": "header.nav.nav--split",
-    "msg": "the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "msg": "the nav stays on screen with 3 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
     "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
     "widths": [
      1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "button-contrast",
-    "where": "div.hero-text > div.hero__c > div.btn-row > a.btn.btn--secondary \"Read the sources\"",
-    "msg": "the button \"Read the sources\" (#181b22) stands only 1.13:1 off the ground around it: it reads as part of the ground, or as switched off",
-    "fix": "give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink",
-    "widths": [
-     1440,
-     390
     ],
     "from": "consistency"
    },
@@ -152,30 +140,20 @@
     "from": "consistency"
    },
    {
-    "check": "section-air",
-    "where": "section#archive \"Sources from 1666A newspaper report and \"",
-    "msg": "the content fills 52.3% of the section's height (472 of 900px): 55% or more (40% WARN) (SR-3)",
-    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "cta",
-    "where": "section#worlds \"The next 6 worlds\"",
-    "msg": "a section over 1.5 screens long with no link or button in it",
-    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "check": "nav",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > button.nav__toggle",
+    "msg": "the nav is lopsided: its last item ends 13px inside the content's edge (366px), while its first starts on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
     "widths": [
      390
     ],
     "from": "consistency"
    },
    {
-    "check": "busy-ground",
-    "where": "article.card.card--row:nth-of-type(2) > div.panel > div.wp.ui > span.wp__year \"Stone for the Great Pyramid\"",
-    "msg": "text over a busy part of a effect (its luminance varies by 0.13 under the words) (and 1 more like it: \"The Dojima rice exchange\")",
-    "fix": "move the text to a calm part of the picture, or put it on a panel",
+    "check": "cut-text",
+    "where": "div.wb > div.wb__col.ui:nth-of-type(2) > div.board__row.board__row--you > span.board__idea \"Your best fork shows here once you file \"",
+    "msg": "clamped to 1 lines",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
     "widths": [
      390
     ],
@@ -184,7 +162,7 @@
    {
     "check": "section-gaps",
     "where": "main#top > section.hero.hero--centred / section#play",
-    "msg": "118px between these sections, -50% against the median 238px",
+    "msg": "114px between these sections, -44% against the median 204px",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      390
@@ -193,8 +171,8 @@
    },
    {
     "check": "section-gaps",
-    "where": "section#play / section#archive",
-    "msg": "328px between these sections, +38% against the median 238px",
+    "where": "section#worlds / footer#contact",
+    "msg": "319px between these sections, +56% against the median 204px of gaps at a change of ground",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      390
@@ -202,9 +180,19 @@
     "from": "consistency"
    },
    {
+    "check": "proximity",
+    "where": "section#archive > div.wrap > div.grid > figure.span-6.start-7 \"Sources from 1666 The official newspaper\"",
+    "msg": "stacked at this width, the visual starts 23px under the text and buttons above it (\"Sources from 1666 The official\"): it reads glued to them",
+    "fix": "give the stacked split the section's own gap between text and visual (40px or more on a phone)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
     "check": "fade-cut",
-    "where": "figure.pf.ui > div.pf__open > div.pf__moment > span.pf__lab \"You step in at\"",
-    "msg": "a line of figure.pf.ui fades out under its edge (\"You step in at\"): drawn at a fraction of #8891a1 on #131824, half-erased",
+    "where": "div.wb__col.ui:nth-of-type(1) > ol.stamps > li.stamp:nth-of-type(7) > span.stamp__state \"Wed 13 Jan\"",
+    "msg": "a line of div.wb__col.ui:nth-of-type(1) fades out under its edge (\"Wed 13 Jan\"): drawn at a fraction of #666058 on #fbf8f2, half-erased",
     "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
     "widths": [
      390
@@ -214,41 +202,66 @@
    {
     "check": "empty-area",
     "where": "section#archive \"Sources from 1666\"",
-    "msg": "38% of the section is empty: 576px under its last (dl.outcome.ui), in its 1491px of rows (WARN over 35%, FAIL over 50%)",
+    "msg": "40% of the section is empty: 16px of empty rows between its content, 592px under its last (dl.outcome.ui), in its 1491px of rows (WARN over 35%, FAIL over 50%)",
     "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
     "widths": [
      390
     ],
     "from": "consistency"
+   },
+   {
+    "check": "copy-footer-signoff",
+    "msg": "a sign-off line in the footer",
+    "fix": "the footer holds facts: the brand, the year, Privacy, Terms, the credits line (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "copy x1: \"Every world that almo...\"",
+    "exact": false
    }
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 135,
-   "layout": 6
+   "consistency": 94,
+   "layout": 3
   }
  },
  "open": [],
  "waived": [
   {
-   "check": "card-layout",
-   "where": "section#worlds > div.wrap > div.grid:nth-of-type(2) \"Cairo, 1324 You are a money-changer as M\"",
-   "msg": "6 of 6 cards drawn one way (one panel, ground, placement and fragment): copies of one card",
-   "fix": "a card layout at most twice on a page: build the other sections another way",
+   "check": "split-pair",
+   "where": "section#archive > div.wrap > div.grid \"Sources from 1666The official newspaper \"",
+   "msg": "the two columns of the split start 26px apart at the top: a split's columns are top-aligned, 8px either way (SR-8)",
+   "fix": "top-align both columns of the split (align-items: start)",
    "widths": [
-    1440,
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "split-pair"
+   ],
+   "wheres": [
+    "section#archive > div.wrap > div.grid \"Sources from 1666The official newspaper \""
+   ],
+   "reason": "the right column is a newspaper clipping, a picture; its paper starts on the top line and its type sits inside the paper's printed margin, as on a real page"
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary \"Start this world\"",
+   "msg": "starts \"color\" (0.1 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
     390
    ],
    "from": "consistency",
    "ids": [
-    "card-layout"
+    "scroll-reveal"
    ],
    "wheres": [
-    "section#worlds > div.wrap > div.grid:nth-of-type(2) \"Cairo, 1324 You are a money-changer as M\""
+    "div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary \"Start this world\""
    ],
-   "reason": "six planned worlds are one kind of item, each with an era, a place and a perspective; they are meant to be compared, so they share one card"
+   "reason": "the kit's action bar observes this copy of the main action to hide itself; traced in a browser, only the bar transitions and nothing in the footer animates on scroll (the finding also comes and goes between runs on an unchanged page)"
   }
  ],
- "warnCount": 16,
- "at": "2026-12-02T16:31:44.799Z"
+ "warnCount": 13,
+ "at": "2026-12-02T18:35:41.315Z"
 }

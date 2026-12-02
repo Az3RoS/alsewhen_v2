@@ -3,6 +3,7 @@ import type { Episode } from "../types";
 export const greatFire: Episode = {
   id: "ep-001",
   number: 1,
+  code: "JDP",
   slug: "great-fire-of-london-1666",
   status: "published",
   title: "Pudding Lane, 1 AM",

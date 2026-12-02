@@ -1,3 +1,12 @@
 [
-  { "check": "card-layout", "target": "section#worlds", "reason": "six planned worlds are one kind of item, each with an era, a place and a perspective; they are meant to be compared, so they share one card" }
+  {
+    "check": "split-pair",
+    "target": "section#archive",
+    "reason": "the right column is a newspaper clipping, a picture; its paper starts on the top line and its type sits inside the paper's printed margin, as on a real page"
+  },
+  {
+    "check": "scroll-reveal",
+    "target": "close--word",
+    "reason": "the kit's action bar observes this copy of the main action to hide itself; traced in a browser, only the bar transitions and nothing in the footer animates on scroll (the finding also comes and goes between runs on an unchanged page)"
+  }
 ]

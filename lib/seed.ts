@@ -45,8 +45,8 @@ const RULES = [
 function cardLines(ep: Episode, url: string): string[] {
   return [
     "When the game ends, print this card exactly, filling in the brackets:",
-    "=== WORLD SEED · FORK CARD ===",
-    `World: ${ep.title} · ${ep.context.region}, ${ep.context.year}`,
+    "=== ALSEWHEN · FORK CARD ===",
+    `World: Alse World ${ep.code} · ${ep.title} (${ep.context.year})`,
     "Fork: [moment] · [ambition] · [tone and twists]",
     "Your idea: [the player's single best idea, under 20 words, in their spirit]",
     "Outcome: [one line: what happened to the place and to the player]",
@@ -67,7 +67,7 @@ export function buildSeed(ep: Episode, cfg: ForkConfig, url: string): string {
   const move = cfg.move.trim().replace(/"/g, "'");
 
   return [
-    `# WORLD SEED: ${ep.title} · ${ep.context.region}, ${ep.context.year}`,
+    `# ALSEWHEN · ALSE WORLD ${ep.code}: ${ep.title} · ${ep.context.region}, ${ep.context.year}`,
     "",
     INTRO,
     "",
@@ -101,7 +101,7 @@ export function buildSeed(ep: Episode, cfg: ForkConfig, url: string): string {
 /** Self-contained seed for AIs that read a URL. It asks the player to choose. */
 export function buildSeedDoc(ep: Episode, url: string): string {
   return [
-    `# WORLD SEED: ${ep.title} · ${ep.context.region}, ${ep.context.year}`,
+    `# ALSEWHEN · ALSE WORLD ${ep.code}: ${ep.title} · ${ep.context.region}, ${ep.context.year}`,
     "",
     INTRO,
     "",

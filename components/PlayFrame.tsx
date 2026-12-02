@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Episode, Tone } from "@/content/types";
 import { TONES, buildSeed, defaultConfig, type ForkConfig } from "@/lib/seed";
+import { addRun } from "@/lib/almanac";
 
 const PROVIDERS = [
   { name: "ChatGPT", href: "https://chatgpt.com/" },
@@ -11,12 +12,15 @@ const PROVIDERS = [
   { name: "Copilot", href: "https://copilot.microsoft.com/" },
 ];
 
+export const Diamond = ({ size = 10 }: { size?: number }) => (
+  <svg className="dmd" width={size} height={size} viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0.6 9.4 5 5 9.4 0.6 5z" fill="currentColor" /></svg>
+);
+
 export function PlayFrame({ ep, pageUrl, seedUrl }: { ep: Episode; pageUrl: string; seedUrl: string }) {
   const [cfg, setCfg] = useState<ForkConfig>(() => defaultConfig(ep));
-  const [hint, setHint] = useState<number | null>(null);
   const [launch, setLaunch] = useState<null | { copied: boolean }>(null);
   const seedRef = useRef<HTMLTextAreaElement>(null);
-  const key = `ws:${ep.id}`;
+  const key = `alsewhen:${ep.code}:draft`;
 
   useEffect(() => {
     try {
@@ -33,7 +37,6 @@ export function PlayFrame({ ep, pageUrl, seedUrl }: { ep: Episode; pageUrl: stri
   const moment = ep.moments.find((m) => m.id === cfg.momentId) ?? ep.moments[0];
   const at = ep.moments.indexOf(moment);
   const ambition = ep.ambitions.find((a) => a.id === cfg.ambitionId) ?? ep.ambitions[0];
-  const hints = [...(moment.hints ?? []), ...ep.hints];
 
   const pickAmbition = (id: string) => {
     const a = ep.ambitions.find((x) => x.id === id)!;
@@ -51,23 +54,24 @@ export function PlayFrame({ ep, pageUrl, seedUrl }: { ep: Episode; pageUrl: stri
     try {
       if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(seed); copied = true; }
     } catch { copied = false; }
+    addRun({ worldCode: ep.code, moment: moment.title, ambition: ambition.label, move: cfg.move.trim() });
     setLaunch({ copied });
   };
 
   return (
     <figure className="pf ui ui-play">
       <div className="pf__list">
-        <div className="pf__head"><span className="pf__headl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 17c0-6 4-9 12-9" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /><circle cx="6" cy="17" r="2.2" fill="currentColor" /></svg>The record</span><span>Sunday 2 September 1666</span></div>
+        <div className="pf__head"><span className="pf__headl"><Diamond />The record</span><span className="pf__mono">Sun 2 Sep 1666</span></div>
         <ol className="pf__rows">
           {ep.moments.map((m, i) => {
-            const cls = ["pf__row", m.id === moment.id && "is-sel", i > at && "is-after", !m.forkable && "is-end"].filter(Boolean).join(" ");
+            const cls = ["pf__row", m.id === moment.id && "is-sel", i > at && "is-after", i < at && "is-before", !m.forkable && "is-end"].filter(Boolean).join(" ");
             return (
               <li key={m.id} className={cls}>
                 <span className="pf__node" aria-hidden="true" />
                 <button type="button" className="pf__btn" disabled={!m.forkable} aria-pressed={m.forkable ? m.id === moment.id : undefined} onClick={() => set({ momentId: m.id })}>
                   <span className="pf__when">{m.day}{m.time ? `, ${m.time}` : ""}</span>
                   <span className="pf__title">{m.title}</span>
-                  {m.id === moment.id && <span className="pf__sub">{m.detail}</span>}
+                  <span className="pf__sub">{m.detail}</span>
                 </button>
               </li>
             );
@@ -98,15 +102,7 @@ export function PlayFrame({ ep, pageUrl, seedUrl }: { ep: Episode; pageUrl: stri
             {ep.kit.map((k) => <li key={k}>{k}</li>)}
             {cfg.anachronism && <li>{ep.anachronism.label}</li>}
           </ul>
-          <textarea id="move" className="pf__area" maxLength={500} value={cfg.move} onChange={(e) => set({ move: e.target.value })} placeholder="Say exactly what you do. Leave it blank to start in your AI." />
-          {hint === null ? (
-            <div><button type="button" className="pf__link" onClick={() => setHint(0)}>Ask for a question</button></div>
-          ) : (
-            <div className="pf__hint" aria-live="polite">
-              <p>{hints[hint % hints.length]}</p>
-              <button type="button" className="pf__link" onClick={() => setHint(hint + 1)}>Ask another</button>
-            </div>
-          )}
+          <textarea id="move" className="pf__area" maxLength={500} value={cfg.move} onChange={(e) => set({ move: e.target.value })} />
         </div>
 
         <div className="pf__field">
@@ -122,7 +118,7 @@ export function PlayFrame({ ep, pageUrl, seedUrl }: { ep: Episode; pageUrl: stri
 
         <div className="pf__go">
           <button type="button" className="btn btn--primary" onClick={start}>Start this world</button>
-          <span className="pf__status" role="status">{launch ? (launch.copied ? "Seed copied. Paste it into your AI." : "Copy the seed below.") : "Copies your seed, then opens your AI."}</span>
+          <span className="pf__status" role="status">{launch ? (launch.copied ? "Seed copied and saved to My worlds." : "Saved to My worlds. Copy the seed below.") : "Copies your seed for your AI."}</span>
         </div>
 
         {launch && (
@@ -130,7 +126,7 @@ export function PlayFrame({ ep, pageUrl, seedUrl }: { ep: Episode; pageUrl: stri
             <div className="pf__chips">
               {PROVIDERS.map((p) => <a key={p.name} className="link" href={p.href} target="_blank" rel="noopener noreferrer">{p.name}</a>)}
             </div>
-            <p className="pf__status">An AI that reads links can use {seedUrl} instead. It asks you to choose.</p>
+            <p className="pf__status">When it ends, paste the Fork Card into <a className="link" href="#worlds">My worlds</a>. An AI that reads links can use {seedUrl}.</p>
             {!launch.copied && <textarea ref={seedRef} className="pf__seed" readOnly aria-label="Your seed" value={buildSeed(ep, cfg, pageUrl)} onFocus={(e) => e.currentTarget.select()} />}
           </div>
         )}
