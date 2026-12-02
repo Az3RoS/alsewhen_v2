@@ -15,7 +15,7 @@ Decision record: `docs/ADR-001-world-seeds.md`. Product rules: `docs/product-spe
   Run its checks on the built page before finishing:
   `npm run build`, then
   `node .claude/skills/design-taste-frontend/scripts/gate.mjs out/index.html --root out`
-  (arm it first with `gate.mjs --start out/index.html --root out --kind software --category "history game played in your own AI" --primary "Start this world"`).
+  (arm it first with `gate.mjs --start out/index.html --root out --kind software --category "history game played in your own AI" --primary "Open Portal"`).
   It needs Node 22+ and Chromium (`CHROME_PATH=/opt/pw-browsers/chromium-*/chrome-linux/chrome` here).
 - **Code changes: use `ponytail`.** Smallest complete change; no abstraction nobody asked for.
 

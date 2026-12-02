@@ -203,9 +203,10 @@
 
 /* ---- hero: the lattice as a banner behind the heading; the world card on plain paper ---- */
 .hero--centred { position: relative; }
-.hero__banner { position: absolute; left: 0; right: 0; top: 0; height: 62%; z-index: 0; color: color-mix(in oklab, var(--p-ink) 15%, transparent);
+.hero--centred { overflow-x: clip; }
+.hero__banner { --bw: min(1280px, 100vw - 2 * var(--gut)); position: absolute; top: -40px; bottom: -24px; left: calc(50% - var(--bw) / 2); width: var(--bw); z-index: -1; color: color-mix(in oklab, var(--p-ink) 15%, transparent);
   -webkit-mask-image: radial-gradient(70% 90% at 50% 45%, #000 40%, transparent 85%); mask-image: radial-gradient(70% 90% at 50% 45%, #000 40%, transparent 85%); pointer-events: none; }
-.hero--centred .hero__c { position: relative; z-index: 1; }
+.hero--centred .hero__c { position: relative; z-index: 1; isolation: isolate; }
 .hero--centred .hero__window { background: var(--p-surface); color: inherit; }
 .hero--centred h1 { max-width: 20ch; }
 .hero--centred h1 .muted { color: var(--p-muted); }

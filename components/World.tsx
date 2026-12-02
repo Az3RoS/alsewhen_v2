@@ -4,7 +4,7 @@ import { leaderboard } from "@/content/leaderboard";
 import { PlayFrame, Diamond } from "@/components/PlayFrame";
 import { WorldsBoard } from "@/components/WorldsBoard";
 
-const MAIN = "Start this world";
+const MAIN = "Open Portal";
 const ARROW = (
   <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
     <path className="m-arrow__stem" d="M1 6h8" />
@@ -70,11 +70,11 @@ export function World({ ep }: { ep: Episode }) {
       <main id="top">
         <section className="hero hero--centred" data-enter aria-labelledby="hero-h">
           <div className="wrap"><div className="hero-text">
-            <div className="hero__banner" aria-hidden="true"><Lattice /></div>
             <div className="hero__c">
+              <div className="hero__banner" aria-hidden="true"><Lattice /></div>
               <a className="pill" href="#archive"><span>{name}</span><span className="muted">London, {c.year}</span></a>
               <h1 id="hero-h">Let’s play a game of <em className="u-fork">ripples</em>. <span className="muted">Alternatives. Divergences.</span></h1>
-              <p className="hero__lead">alsewhen is a history game for your AI companion. {name} is the Great Fire of London, {c.year}: make your move and your AI referees the ripples.</p>
+              <p className="hero__lead">Make your journey through time, one Alse World at a time.</p>
               <div className="btn-row">
                 <a className="btn btn--primary" href="#play">{MAIN}{ARROW}</a>
                 <a className="btn btn--secondary" href="#archive">Read the sources</a>

@@ -1,30 +1,30 @@
 {
- "start": "2026-12-02T19:55:10.749Z",
+ "start": "2026-12-02T23:24:21.258Z",
  "round": 2,
  "idle": 0,
  "errors": 0,
  "status": "pass",
  "history": [
   {
-   "at": "2026-12-02T19:56:49.974Z",
+   "at": "2026-12-02T23:26:03.101Z",
    "mode": "manual",
    "status": "fail",
-   "fails": 4,
+   "fails": 2,
    "round": 1,
    "reused": false,
    "stopHookActive": false
   },
   {
-   "at": "2026-12-02T19:59:15.608Z",
+   "at": "2026-12-02T23:28:06.427Z",
    "mode": "manual",
    "status": "fail",
-   "fails": 2,
+   "fails": 1,
    "round": 2,
    "reused": false,
    "stopHookActive": false
   },
   {
-   "at": "2026-12-02T20:06:52.862Z",
+   "at": "2026-12-02T23:30:09.783Z",
    "mode": "manual",
    "status": "pass",
    "fails": 0,
@@ -40,37 +40,20 @@
   "root": "out",
   "kind": "software",
   "category": "history game played in your own AI",
-  "primary": "Start this world",
+  "primary": "Open Portal",
   "rounds": 3,
-  "start": "2026-12-02T19:55:10.749Z",
+  "start": "2026-12-02T23:24:21.258Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "roundKey": "77998c3b59f57c7f:bc2c85fa",
+ "roundKey": "8e5a9796c38290e8:bc2c85fa",
  "roundFree": false,
  "idleFree": false,
  "blockKey": null,
- "fp": "0ce16bad8992eaa7",
+ "fp": "42b4b01bec1075fc",
  "page": "out/index.html",
  "found": {
-  "fails": [
-   {
-    "check": "scroll-reveal",
-    "where": "div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary \"Start this world\"",
-    "msg": "starts \"color\" (0.1 s) the moment it is scrolled into view (an IntersectionObserver)",
-    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
-    "widths": [
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "scroll-reveal"
-    ],
-    "wheres": [
-     "div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary \"Start this world\""
-    ]
-   }
-  ],
+  "fails": [],
   "warns": [
    {
     "check": "scroll-reveal",
@@ -134,16 +117,6 @@
     "from": "consistency"
    },
    {
-    "check": "visual-caption",
-    "where": "div.hero__window > div.ly-piece.wc > div.wc__bar > span.wc__title \"Pudding Lane, 1 AM\"",
-    "msg": "a muted 13px line of 1 row sits 5px under the drawing (svg): it reads as a caption: \"Pudding Lane, 1 AM\"; no caption or description under any image, render or visual (house rule)",
-    "fix": "take the line away: no caption or description under, over or on any image, render or visual; a licence credit goes in one footer line",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
     "check": "share-meta",
     "where": "head",
     "msg": "the head lacks og:title, og:description, og:image, twitter:card: a shared link shows no picture or title of its own",
@@ -155,8 +128,8 @@
    },
    {
     "check": "action-repeat",
-    "where": "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"start this world\"",
-    "msg": "\"start this world\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"open portal\"",
+    "msg": "\"open portal\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
     "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
     "widths": [
      1440
@@ -224,10 +197,10 @@
     "from": "consistency"
    },
    {
-    "check": "visual-caption",
-    "where": "div.hero__window > div.ly-piece.wc > div.wc__bar > b \"Alse World JR6\"",
-    "msg": "a muted 13px line of 1 row sits 19px under the drawing (svg): it reads as a caption: \"Alse World JR6\"; no caption or description under any image, render or visual (house rule)",
-    "fix": "take the line away: no caption or description under, over or on any image, render or visual; a licence credit goes in one footer line",
+    "check": "fade-cut",
+    "where": "div.wb__col.ui:nth-of-type(1) > ol.stamps > li.stamp:nth-of-type(7) > span.stamp__place \"Campion, WA\"",
+    "msg": "a line of div.wb__col.ui:nth-of-type(1) fades out under its edge (\"Campion, WA\"): drawn at a fraction of #666058 on #fbf8f2, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
     "widths": [
      390
     ],
@@ -255,30 +228,12 @@
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 92,
-   "layout": 3
+   "consistency": 97,
+   "layout": 4
   }
  },
  "open": [],
- "waived": [
-  {
-   "check": "scroll-reveal",
-   "where": "div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary \"Start this world\"",
-   "msg": "starts \"color\" (0.1 s) the moment it is scrolled into view (an IntersectionObserver)",
-   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
-   "widths": [
-    390
-   ],
-   "from": "consistency",
-   "ids": [
-    "scroll-reveal"
-   ],
-   "wheres": [
-    "div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary \"Start this world\""
-   ],
-   "reason": "the kit's action bar observes this copy of the main action to hide itself; traced in a browser, only the bar transitions and nothing in the footer animates on scroll (the finding also comes and goes between runs on an unchanged page)"
-  }
- ],
- "warnCount": 18,
- "at": "2026-12-02T20:06:52.862Z"
+ "waived": [],
+ "warnCount": 17,
+ "at": "2026-12-02T23:30:09.783Z"
 }

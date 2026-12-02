@@ -191,8 +191,8 @@ export function PlayFrame({ ep, pageUrl }: { ep: Episode; pageUrl: string }) {
         )}
 
         <div className="pf__go">
-          <button type="button" className="btn btn--primary" onClick={start}>Start this world</button>
-          <span className="pf__status" role="status">{launch ? (launch.copied ? "Seed copied. Bring the Fork Card back to My worlds." : "Copy the seed above, then paste it into your AI.") : "Your AI referees. You play."}</span>
+          <button type="button" className="btn btn--primary" onClick={start}>Open Portal</button>
+          <span className="pf__status" role="status">{launch ? (launch.copied ? "Seed copied. Bring the Fork Card back to My worlds." : "Copy the seed above, then paste it into your AI.") : "Copies your seed and opens your AI."}</span>
         </div>
 
       </div>

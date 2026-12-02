@@ -77,7 +77,7 @@ The slate still needs: South Asia, Southeast Asia, West/Central Africa beyond Ma
 
 ## 8. Quality gate
 
-`gate.mjs` runs the kit's checks in a real browser at 1440 and 390, plus copy lint. Current result: **GATE: PASS**, with one waiver:
+`gate.mjs` runs the kit's checks in a real browser at 1440 and 390, plus copy lint. Current result: **GATE: PASS** with no waivers. Earlier runs waived:
 
 * `scroll-reveal` on the footer's "Start this world": the kit's own action bar observes every copy of the main action to hide itself; a browser trace shows only the bar transitions. The finding comes and goes between runs on an unchanged page.
 

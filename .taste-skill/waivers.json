@@ -1,7 +1,1 @@
-[
-  {
-    "check": "scroll-reveal",
-    "target": "close--word",
-    "reason": "the kit's action bar observes this copy of the main action to hide itself; traced in a browser, only the bar transitions and nothing in the footer animates on scroll (the finding also comes and goes between runs on an unchanged page)"
-  }
-]
+[]
