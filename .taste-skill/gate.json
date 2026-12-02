@@ -1,0 +1,277 @@
+{
+ "start": "2026-12-02T14:36:37.604Z",
+ "round": 2,
+ "idle": 0,
+ "errors": 0,
+ "status": "pass",
+ "history": [
+  {
+   "at": "2026-12-02T16:16:56.087Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 4,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-02T16:20:15.891Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 1,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-02T16:22:45.254Z",
+   "mode": "manual",
+   "status": "pass",
+   "fails": 0,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "out/index.html",
+  "url": null,
+  "root": "out",
+  "kind": "software",
+  "category": "history game played in your own AI",
+  "primary": "Start this world",
+  "rounds": 3,
+  "start": "2026-12-02T14:36:37.604Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "1f325af1a438e29d:418c77cc",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "11d32231bbceb605",
+ "page": "out/index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "card-layout",
+    "where": "section#worlds > div.wrap > div.grid:nth-of-type(2) \"Cairo, 1324 You are a money-changer as M\"",
+    "msg": "6 of 6 cards drawn one way (one panel, ground, placement and fragment): copies of one card",
+    "fix": "a card layout at most twice on a page: build the other sections another way",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "card-layout"
+    ],
+    "wheres": [
+     "section#worlds > div.wrap > div.grid:nth-of-type(2) \"Cairo, 1324 You are a money-changer as M\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "scroll-reveal",
+    "where": "section#statement > div.wrap > p.mo-wh__text \"Any AI can tell you how the Great Fire e\"",
+    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#card / section#worlds",
+    "msg": "304px between these sections, +27% against the median 240px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#worlds / section#questions",
+    "msg": "240px between these sections, +26% against the median 190px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > a.nav__logo \"World Seeds\"",
+    "msg": "\"World Seeds\" opens a section headed \"A history game for your own AI\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "section#questions \"Questions\"",
+    "msg": "2 sections over 90 words a screen outside the UI mocks (\"Questions\" 146, \"The next 6 worlds\" 113); 65 words a screen across the page (458 words in 7 screens): a tech page says it in about 80 or fewer",
+    "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-current",
+    "where": "header.nav.nav--split",
+    "msg": "the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-contrast",
+    "where": "div.hero-text > div.hero__c > div.btn-row > a.btn.btn--secondary \"Read the sources\"",
+    "msg": "the button \"Read the sources\" (#181b22) stands only 1.13:1 off the ground around it: it reads as part of the ground, or as switched off",
+    "fix": "give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "share-meta",
+    "where": "head",
+    "msg": "the head lacks og:title, og:description, og:image, twitter:card: a shared link shows no picture or title of its own",
+    "fix": "copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"start this world\"",
+    "msg": "\"start this world\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#archive \"Sources from 1666A newspaper report and \"",
+    "msg": "the content fills 52.3% of the section's height (472 of 900px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#worlds \"The next 6 worlds\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "busy-ground",
+    "where": "article.card.card--row:nth-of-type(2) > div.panel > div.wp.ui > span.wp__year \"Stone for the Great Pyramid\"",
+    "msg": "text over a busy part of a effect (its luminance varies by 0.13 under the words) (and 1 more like it: \"The Dojima rice exchange\")",
+    "fix": "move the text to a calm part of the picture, or put it on a panel",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--centred / section#play",
+    "msg": "118px between these sections, -50% against the median 238px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#play / section#archive",
+    "msg": "328px between these sections, +38% against the median 238px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "figure.pf.ui > div.pf__open > div.pf__moment > span.pf__lab \"You step in at\"",
+    "msg": "a line of figure.pf.ui fades out under its edge (\"You step in at\"): drawn at a fraction of #8891a1 on #131824, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "section#archive \"Sources from 1666\"",
+    "msg": "38% of the section is empty: 576px under its last (dl.outcome.ui), in its 1491px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-two-fragment",
+    "msg": "two-fragment headings \"X. Y.\": 2, budget 1",
+    "fix": "spend it once where it lands hardest; give the other headings a plain label, a claim or the thing they name (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "copy x2: \"Wadi al-Jarf , c. 256...\", \"Andes , c. 1500\"",
+    "exact": false
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 136,
+   "layout": 6
+  }
+ },
+ "open": [],
+ "waived": [
+  {
+   "check": "card-layout",
+   "where": "section#worlds > div.wrap > div.grid:nth-of-type(2) \"Cairo, 1324 You are a money-changer as M\"",
+   "msg": "6 of 6 cards drawn one way (one panel, ground, placement and fragment): copies of one card",
+   "fix": "a card layout at most twice on a page: build the other sections another way",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "card-layout"
+   ],
+   "wheres": [
+    "section#worlds > div.wrap > div.grid:nth-of-type(2) \"Cairo, 1324 You are a money-changer as M\""
+   ],
+   "reason": "six planned worlds are one kind of item, each with an era, a place and a perspective; they are meant to be compared, so they share one card"
+  }
+ ],
+ "warnCount": 17,
+ "at": "2026-12-02T16:22:45.255Z"
+}

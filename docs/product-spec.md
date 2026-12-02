@@ -14,20 +14,23 @@ Companion to [ADR-001](./ADR-001-world-seeds.md). This document changes as we le
 
 ## 2. Episode page (top to bottom)
 
-| # | Block | Purpose |
-| :--- | :--- | :--- |
-| 1 | **Context readout:** Era, Place (with coordinates), You are; local time; period specs (money, light, how news moves, a domain-specific tool) | Grounds the player before any story text |
-| 2 | **Title, hook (1–2 short sentences), "Fork it now" + "Shape your fork"** | One-tap start with defaults |
-| 3 | **The record:** a vertical timeline of 4–6 moments; tapping a forkable moment draws the fork branch, and history after it fades | Real history as the thing you fork |
-| 4 | **Outcome:** 2–3 figures + one curious detail | What history left behind |
-| 5 | **From the archive:** 1–2 primary sources from the time (newspaper, diary, letter, inscription), with links | Authentic voice from the period, never AI-written |
-| 6 | **Your fork:** ambition (one choice), kit, first move (optional), hints on request, rules (tone + 2 twists) | Everything optional; defaults work |
-| 7 | **Hall of Chaos** + example Fork Card + submit link | Community, curated by a person |
-| 8 | **More worlds** | Global slate |
-| — | **Dock** (fixed): current fork summary + "Fork it" | Always one tap from playing |
-| — | **Launch sheet:** copied status, provider links, `seed.md` link, seed preview/fallback | The handoff to the AI |
+The home page shows the latest world; its permanent address is `/worlds/<slug>/`. One kit hero, then one or two screens per section at 1440x900.
 
-**Motion budget.** Movement only marks a state change: the fork branch drawing, history fading, the local-time readout rolling, the selection pill sliding, hints swapping, the sheet sliding up. The page looks complete without JavaScript and respects reduced-motion settings.
+| Section | What it holds |
+| :--- | :--- |
+| Nav | Play, Sources, Worlds, Questions, and the one main action "Start this world" |
+| Hero (`centred`) | Pill (world number and title), h1 "A history game for your own AI", a lead that names the world and its year, two buttons, and the **world card**: Era, Place and You are, large, plus the four forkable moments |
+| Play (`#play`) | One app window: the record as a timeline on the left, and on the right the ambition, the player's own first move with a "Stuck? Ask for a question" hint, the rules, and the main action. Choosing it copies the seed and shows links to ChatGPT, Claude, Gemini and Copilot |
+| Sources (`#archive`) | One newspaper report and one diary entry from the week, each linking to its source, plus what the event left behind |
+| Why play | The one dealt moment (`word-highlight`): a statement that turns to full ink word by word |
+| Fork Card (`#card`) | What the AI prints when the game ends, and how a person picks the best forks |
+| Worlds (`#worlds`) | The next six worlds, each with place, year, the event and who you are |
+| Questions | Five answers, plus the rules the seed gives the AI |
+| Close and footer | The main action again, the name set large, links |
+
+At 390 wide a fixed action bar carries the main action once the hero's button has scrolled away.
+
+**Motion** is the kit's: the hero's entrance, hover and press on every control, and the one scroll moment. Nothing animates on scroll except that moment, and everything rests under reduced motion.
 
 ## 3. Content model
 
@@ -74,17 +77,25 @@ The slate still needs: South Asia, Southeast Asia, West/Central Africa beyond Ma
 * **Weekly:** curation (30–45 min) and distribution (2 h). Early on, distribution matters as much as writing.
 * **Before publishing:** `toVerify` is empty, all dispatches are `verified: true`, the seed passes playtests, and placeholder Hall entries are replaced with real creator runs.
 
-## 8. Measuring
+## 8. Quality gate
 
-* **Primary (qualitative):** watch 5–10 people play without help. Do they pick a moment? Write a move? Finish? Share the card?
+`gate.mjs` runs the kit's checks in a real browser at 1440 and 390, plus copy lint. Current result: **GATE: PASS**, with one waiver:
+
+* `card-layout` on `section#worlds`: six planned worlds are one kind of item and meant to be compared, so they share one card.
+
+Also run by hand and clean: the layout checker at 1440, 1024, 820, 768 and 390; copy lint (0 fail, 0 warn). The full consistency checker still lists spacing warnings and some tablet and phone section-gap findings; the gate does not block on them. Perf: one request reported for `/#g` that a separate network trace of the page could not reproduce.
+
+## 9. Measuring
+
+* **Primary (qualitative):** watch 5 to 10 people play without help. Do they pick a moment, write a move, finish, share the card?
 * **Secondary:** Fork Cards submitted per episode, and returning visitors.
-* **Instrumentation:** `lib/track.ts` events (`quick_fork`, `moment_select`, `copy_seed`, `copy_failed`, `launch_provider`…), wired to GoatCounter or Cloudflare Web Analytics. Never record what the player typed.
-* **Success definition:** *to be decided by the author* (see the ADR's open question).
+* **Instrumentation:** none wired yet. Use GoatCounter or Cloudflare Web Analytics, and never record what the player typed.
+* **Success definition:** to be decided by the author (see the ADR's open question).
 
-## 9. Next
+## 10. Next
 
-1. Check every `toVerify` item and both dispatches against sources (this needs network access to the source sites).
-2. Playtest the seed on ChatGPT, Claude and Gemini. Trim any rule they ignore.
-3. A "share your Fork Card as an image" tool (built in the browser, £0).
-4. Write episodes 2–6 from the slate.
-5. Add the analytics counter and the submission form; replace the placeholder links.
+1. Verify every `toVerify` item and both archive excerpts against their sources (needs network access to the source sites).
+2. Playtest the seed on ChatGPT, Claude and Gemini; trim any rule they ignore.
+3. Real icons for the four AIs and real photographs or facsimiles for the archive (the build environment could not reach the icon CDN or Wikimedia).
+4. A Fork Card submission form and an RSS feed (both are placeholders today).
+5. Write worlds 2 to 6 from the slate, each verified before publishing.

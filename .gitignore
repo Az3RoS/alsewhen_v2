@@ -3,3 +3,9 @@ node_modules/
 out/
 next-env.d.ts
 *.tsbuildinfo
+shots/
+.taste-skill/chrome*
+.taste-skill/consistency.txt
+.taste-skill/gate-blocks.json
+.taste-skill/gate/
+.taste-skill/build.done.json

@@ -32,13 +32,6 @@ export interface Ambition {
   default?: boolean;
 }
 
-export interface HallEntry {
-  category: "most-ingenious" | "most-plausible" | "glorious-disaster" | "biggest-divergence" | "best-anachronism";
-  text: string;
-  meta: string;
-  source: "creator" | "community" | "placeholder";
-}
-
 export interface Episode {
   id: string;
   number: number;
@@ -54,10 +47,8 @@ export interface Episode {
     eraNote: string;
     place: string;
     region: string;
-    coords: string;
     perspective: string;
     perspectiveNote: string;
-    specs: { label: string; value: string }[];
   };
   moments: Moment[];
   outcome: { value: string; label: string }[];
@@ -70,7 +61,6 @@ export interface Episode {
   allowedTones: Tone[];
   anachronism: { label: string; text: string };
   hints: string[];
-  hall: HallEntry[];
   /** Facts in this file that still need checking against a primary or reputable source. */
   toVerify: string[];
 }

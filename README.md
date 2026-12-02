@@ -1,9 +1,10 @@
 # World Seeds
 
-History you can fork. Real moments from around the world; your idea changes them; your own AI plays it out.
+A history game you play in your own AI. Real moments from around the world; your idea changes them; your AI referees.
 
 * Decision record: [`docs/ADR-001-world-seeds.md`](docs/ADR-001-world-seeds.md)
 * Product spec: [`docs/product-spec.md`](docs/product-spec.md)
+* Working rules for Claude sessions: [`CLAUDE.md`](CLAUDE.md)
 
 ## Run locally
 
@@ -11,15 +12,16 @@ History you can fork. Real moments from around the world; your idea changes them
 npm install
 npm run dev          # http://localhost:3000
 npm run build        # static site in ./out
-npm run preview      # serve ./out
+npm run typecheck
 ```
 
 ## Add an episode
 
-1. Copy `content/episodes/great-fire-of-london-1666.ts` to a new file and fill it in.
+1. Copy `content/episodes/great-fire-of-london-1666.ts` and fill it in.
 2. Register it in `content/index.ts`.
 3. Keep `status: "draft"` until `toVerify` is empty and every dispatch is `verified: true`.
+4. Build, then pass the kit gate (see `CLAUDE.md`).
 
 ## Deploy
 
-Push to `main`. `.github/workflows/deploy.yml` builds and publishes to GitHub Pages (enable Pages → "GitHub Actions" in the repo settings). Set `NEXT_PUBLIC_SITE_URL` once you have a domain.
+Push to `main`. `.github/workflows/deploy.yml` builds and publishes to GitHub Pages (Settings, Pages, Source: GitHub Actions). Set `NEXT_PUBLIC_SITE_URL` once there is a domain.

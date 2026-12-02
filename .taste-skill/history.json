@@ -1,0 +1,29 @@
+{
+  "palettes": [
+    "black-crimson",
+    "black-crimson",
+    "blue-black-cornflower"
+  ],
+  "types": [
+    "epilogue",
+    "gabarito",
+    "gabarito"
+  ],
+  "dealt": [
+    "epilogue",
+    "gabarito",
+    "plex"
+  ],
+  "moments": [
+    {
+      "id": "word-highlight",
+      "at": "2026-12-02T14:36:49.707Z",
+      "seed": "8c1ba1d5"
+    },
+    {
+      "id": "line-carries-colour",
+      "at": "2026-12-02T14:36:49.707Z",
+      "seed": "8c1ba1d5"
+    }
+  ]
+}

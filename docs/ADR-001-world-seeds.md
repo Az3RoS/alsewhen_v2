@@ -20,7 +20,8 @@ Constraints:
 2. **The AI is a referee, not a co-author.** The seed forbids the AI from suggesting solutions or listing options. The player's idea is the product.
 3. **Next.js with static export, hosted on GitHub Pages.** It's built by GitHub Actions on every push and once a day for scheduled episodes. Every episode is pre-rendered to HTML, so the content is there without JavaScript. React and the Motion library add interaction and animation on top.
 4. **Content as typed TypeScript files in the repo** (`content/episodes/*.ts`, typed by `content/types.ts`). The type checker validates them at build time. No CMS and no database.
-5. **Community through curation, not accounts.** Players paste the Fork Card their AI prints into a free form. A human picks entries for the Hall of Chaos. Scores the AI gives are for fun and never rank anything.
+5. **The interface is built on a vendored design kit.** `design-taste-frontend` (tasteskill 2.5.1, in `.claude/skills/`, kit in `public/assets/`) sets the grid, one-section-per-screen rhythm, type scale, buttons, nav and motion layer. The look was dealt, not chosen: software page, `centred` hero, palette `blue-black-cornflower`, type `gabarito` (the first pairing failed the kit's headline stress test; the first palette's accent was 2.8:1 on its ground), `tonal` buttons, `sage` lit ground, one `word-highlight` moment. The build must pass the kit's real-browser gate before a page ships.
+6. **Community through curation, not accounts.** Players paste the Fork Card their AI prints into a free form. A human picks entries for the Hall of Chaos. Scores the AI gives are for fun and never rank anything.
 
 ## Alternatives considered
 
@@ -43,6 +44,7 @@ Constraints:
 * *Next.js is heavier than the site needs.* It ships about 150–200 KB of JavaScript, and its frequent releases mean upkeep. → Pin exact versions. Keep the content usable without JS. Review the choice if the bundle or upgrades become a burden.
 * *AI behaviour varies by provider and over time.* → Playtest every seed on 3 AIs before publishing. Keep the rules short (six). Shared rules live in `lib/seed.ts`, so one fix updates every episode.
 * *Handing off from a phone to an AI app is clumsy.* → One-tap "Fork it now", a dock that is always visible, a copy fallback, and links to each provider. Measure how many people get through it.
+* *The kit is strict, and its checks are the spec.* Every section is one or two screens, headings must name a thing, no invented proof, no captions. That shaped the page (for example the Hall of Chaos is only described until real entries exist). One finding is waived with a reason (see `product-spec.md` §8).
 * *GitHub Pages discourages commercial use.* → Fine for Phase 1. The static output can move to another free host.
 * *Manual curation takes time.* → The standard Fork Card format keeps review quick. Automation waits until volume justifies it.
 

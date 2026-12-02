@@ -1,0 +1,3 @@
+[
+  { "check": "card-layout", "target": "section#worlds", "reason": "six planned worlds are one kind of item, each with an era, a place and a perspective; they are meant to be compared, so they share one card" }
+]

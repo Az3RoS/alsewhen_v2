@@ -15,15 +15,8 @@ export const greatFire: Episode = {
     eraNote: "Reign of Charles II · the end of a long, dry summer",
     place: "Pudding Lane",
     region: "City of London, England",
-    coords: "51.510° N · 0.086° W",
     perspective: "A lodging clerk",
     perspectiveNote: "Two doors from the bakery. No title, no influence, and the only person in London who knows what happens next.",
-    specs: [
-      { label: "Money", value: "£ s d · you have 4s" },
-      { label: "Light", value: "Candles, lanterns" },
-      { label: "News moves", value: "On foot, horse, boat" },
-      { label: "Firefighting", value: "Buckets, hand squirts, fire hooks" },
-    ],
   },
 
   moments: [
@@ -132,26 +125,6 @@ export const greatFire: Episode = {
     "What is the smallest change that would matter most?",
   ],
 
-  hall: [
-    {
-      category: "most-ingenious",
-      text: "Started a bucket chain from the river at 1:15 AM by promising every helper a free loaf, charged to the baker's account.",
-      meta: "Save the lane · Balanced",
-      source: "placeholder",
-    },
-    {
-      category: "glorious-disaster",
-      text: "Built a firebreak out of flour sacks from the bakery store. Flour dust.",
-      meta: "Save the lane · Chaotic · Permadeath",
-      source: "placeholder",
-    },
-    {
-      category: "best-anachronism",
-      text: "Showed Pepys his own diary entry from two days later. He buried the parmesan early and lent the player his boat.",
-      meta: "Save Pepys's parmesan · Chaotic · Phone",
-      source: "placeholder",
-    },
-  ],
 
   toVerify: [
     "London Gazette No. 85 excerpt: exact wording and spelling",
@@ -161,6 +134,5 @@ export const greatFire: Episode = {
     "Booksellers storing stock in St Paul's crypt (St Faith's)",
     "~13,200 houses and 87 parish churches",
     "Pepys burying wine and parmesan on 4 Sept",
-    "Coordinates of Pudding Lane",
   ],
 };

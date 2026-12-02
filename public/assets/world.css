@@ -1,0 +1,139 @@
+/* World Seeds: CSS that lives inside the page's own visuals (the hero's world card, the play window,
+   the archive papers, the Fork Card, the world cards). Section boxes, grid, type, buttons and nav are the kit's. */
+
+/* ---- hero: the world card ---- */
+.wc { background: #121212; color: #efefef; border-radius: var(--r-md); overflow: hidden; font: 400 14px/1.4 var(--font-text);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 30px 70px -30px rgb(0 0 0 / .8); text-align: left; }
+.wc__bar { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px; border-bottom: 1px solid rgb(255 255 255 / .08); font-size: 13px; color: #a3a3a3; }
+.wc__bar b { color: #efefef; font-weight: 500; }
+.wc__bar .sp { flex: 1; }
+.wc__dots { display: flex; gap: 6px; } .wc__dots i { width: 10px; height: 10px; border-radius: 50%; background: #3a3a3a; }
+.wc__facts { display: grid; grid-template-columns: 0.8fr 1.2fr 1.2fr; margin: 0; }
+.wc__facts > div { padding: 16px 18px 18px; display: grid; gap: 2px; align-content: start; min-width: 0; }
+.wc__facts > div + div { border-left: 1px solid rgb(255 255 255 / .08); }
+.wc__facts dt { font-size: 13px; font-weight: 500; color: #a3a3a3; }
+.wc__facts dd { margin: 0; font-family: var(--font-display); font-size: 30px; line-height: 1.1; letter-spacing: -0.03em; }
+.wc__facts small { font-size: 14px; color: #a3a3a3; line-height: 1.35; }
+.ui .wc__line { list-style: none; margin: 0; padding: 14px 18px 16px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; border-top: 1px solid rgb(255 255 255 / .08); position: relative; }
+.ui .wc__line li { display: grid; gap: 2px; font-size: 13px; color: #a3a3a3; position: relative; padding-top: 14px; min-width: 0; }
+.ui .wc__line li::before { content: ""; position: absolute; left: 0; top: 0; width: 8px; height: 8px; border-radius: 50%; background: #5a5a5a; }
+.ui .wc__line li:first-child::before { background: var(--p-accent); box-shadow: 0 0 0 4px color-mix(in oklab, var(--p-accent) 35%, transparent); }
+.ui .wc__line b { color: #efefef; font-weight: 500; font-size: 14px; }
+@media (max-width: 639px) {
+  .wc__facts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .wc__facts > div:nth-child(3) { grid-column: 1 / -1; border-left: 0; border-top: 1px solid rgb(255 255 255 / .08); }
+  .wc__facts dd { font-size: 24px; }
+  .ui .wc__line { display: none; }
+}
+
+/* ---- the play window (section 2) ---- */
+.pf { margin-inline: 0; margin-bottom: 0; display: grid; grid-template-columns: calc((100% - 264px) * 6 / 12 + 120px) minmax(0, 1fr); margin-top: var(--s-7); background: var(--card); border: 1px solid var(--line-strong); border-radius: var(--r-lg); overflow: hidden; }
+.pf__list { border-right: 1px solid var(--line); display: grid; align-content: start; min-width: 0; }
+.pf__head { padding: 14px 20px; border-bottom: 1px solid var(--line); font-size: var(--t-label); font-weight: 500; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; }
+.ui .pf__rows { list-style: none; margin: 0; padding: 0; position: relative; }
+.ui .pf__row { position: relative; padding-left: 28px; border-bottom: 1px solid var(--line); }
+.ui .pf__row:last-child { border-bottom: 0; }
+.ui .pf__row::before { content: ""; position: absolute; left: 20px; top: 0; bottom: 0; width: 1px; background: var(--line-strong); }
+.ui .pf__row:first-child::before { top: 28px; } .pf__row:last-child::before { bottom: calc(100% - 28px); }
+.pf__node { position: absolute; left: 16px; top: 22px; width: 9px; height: 9px; border-radius: 50%; background: var(--card); border: 2px solid var(--muted); }
+.ui .pf__row.is-sel::before, .ui .pf__row.is-after::before { background: var(--accent); }
+.ui .pf__row.is-sel .pf__node { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 30%, transparent); }
+.ui .pf__row.is-after .pf__node { border-color: var(--accent); }
+.ui .pf__row.is-end .pf__node { background: var(--muted); }
+.pf__btn { appearance: none; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; width: 100%; cursor: pointer; padding: 14px 20px 14px 12px; display: grid; gap: 2px; min-height: 44px; }
+.pf__btn:disabled { cursor: default; }
+.pf__btn:not(:disabled):hover { background: color-mix(in oklab, var(--ink) 5%, transparent); }
+.ui .pf__row.is-sel .pf__btn { background: color-mix(in oklab, var(--accent) 12%, transparent); }
+.pf__when { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+.pf__title { font-weight: 500; font-size: var(--t-body); }
+.pf__sub { font-size: var(--t-small); color: var(--muted); max-width: 40ch; }
+
+.pf__open { padding: 20px 24px 24px; display: grid; gap: 16px; align-content: start; min-width: 0; }
+.pf__moment { display: grid; gap: 2px; }
+.pf__moment h3 { font-size: var(--t-card); font-weight: 500; line-height: 1.3; margin: 0; }
+.pf__lab { font-size: var(--t-label); font-weight: 500; color: var(--muted); }
+.pf__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pf__chip { appearance: none; cursor: pointer; font: inherit; font-size: var(--t-small); font-weight: 500; color: var(--ink); background: transparent; border: 1px solid var(--line-strong); border-radius: var(--r-btn); padding: 0 14px; min-height: 44px; }
+.pf__chip[aria-checked="true"], .pf__chip[aria-pressed="true"] { background: var(--action); color: var(--action-ink); border-color: var(--action); }
+.pf__chip:hover { border-color: var(--ink); }
+.pf__chip small { font-size: 13px; opacity: .75; font-weight: 400; margin-left: 4px; }
+.pf__field { display: grid; gap: 8px; }
+.pf__area { width: 100%; min-height: 96px; resize: vertical; padding: 12px 14px; font: inherit; font-size: var(--t-body); line-height: 1.5; color: var(--ink); background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--r-md); }
+.pf__area:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+.ui .pf__kit { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.ui .pf__kit li { font-family: var(--font-mono); font-size: 13px; padding: 2px 8px; border-radius: 6px; background: color-mix(in oklab, var(--ink) 8%, transparent); }
+.pf__hint { display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px; border-radius: var(--r-md); background: color-mix(in oklab, var(--accent) 14%, transparent); font-size: var(--t-body); }
+.pf__hint p { margin: 0; flex: 1; }
+.pf__link { appearance: none; background: none; border: 0; color: var(--ink); font: inherit; font-size: var(--t-small); cursor: pointer; padding: 0; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; }
+.pf__go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.pf__status { font-size: var(--t-small); color: var(--muted); }
+.pf__launch { display: grid; gap: 10px; padding-top: 4px; }
+.pf__launch .pf__chips a { display: inline-flex; align-items: center; text-decoration: none; }
+.pf__seed { width: 100%; min-height: 120px; font: 12px/1.5 var(--font-mono); background: var(--bg); color: var(--ink); border: 1px solid var(--line-strong); border-radius: var(--r-md); padding: 10px 12px; }
+@media (min-width: 640px) and (max-width: 1023px) { .pf { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } .ui .pf__sub { display: none; } .pf__btn { padding-block: 10px; } }
+@media (max-width: 639px) {
+  .pf { grid-template-columns: minmax(0, 1fr); }
+  .pf__list { border-right: 0; border-bottom: 1px solid var(--line); }
+  .pf__sub { display: none; }
+  .pf__btn { padding-block: 10px; }
+}
+
+/* ---- archive: two period sources ---- */
+.papers { display: grid; gap: 16px; margin: 0; }
+.figure0 { margin: 0; }
+.ui .paper { background: #f1ead9; color: #231f18; border-radius: var(--r-md); padding: 28px 32px 26px; display: grid; gap: 14px; }
+.paper__head { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: #6a604d; font-weight: 500; }
+.ui .paper blockquote { margin: 0; font-family: var(--font-mono); font-size: 15px; line-height: 1.75; }
+.ui .paper--note { background: #e4dcc6; }
+.ui .paper--note blockquote { font-family: var(--font-text); font-size: 18px; line-height: 1.55; }
+.outcome { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line-strong); border-radius: var(--r-md); overflow: hidden; }
+.outcome > div { padding: 18px 22px; display: grid; gap: 2px; min-width: 0; }
+.outcome > div + div { border-left: 1px solid var(--line); }
+.outcome dd { margin: 0; font-family: var(--font-display); font-size: var(--t-stat); line-height: 1.1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.outcome dt { font-size: var(--t-small); color: var(--muted); order: 2; }
+@media (max-width: 639px) { .paper { padding: 22px 22px 20px; } }
+.ui .paper cite { font-style: normal; font-size: 13px; color: #6a604d; }
+
+/* ---- Fork Card ---- */
+.forkcard { margin: 0; padding: 32px; border-radius: var(--r-md); background: var(--p-bg); color: var(--p-ink); font: 15px/2 var(--font-mono); white-space: pre-wrap; overflow-x: auto; }
+.forksteps { list-style: none; margin: var(--s-7) 0 0; padding: 0; display: grid; gap: var(--s-5); }
+.forksteps li { display: grid; gap: 4px; padding-top: 16px; border-top: 1px solid var(--line-strong); }
+.forksteps b { font-weight: 500; font-size: var(--t-card); }
+@media (max-width: 639px) { .forksteps { gap: var(--s-4); margin-top: var(--s-6); } .forkcard { padding: 22px; font-size: 13px; } }
+
+/* ---- worlds: the year and place set large in each card's panel ---- */
+#worlds .panel { --p-h: 148px; position: relative; }
+.wp { position: absolute; inset: 0; padding: 20px 24px; display: grid; align-content: end; gap: 2px; color: var(--ground-ink); }
+.wp__year { font-family: var(--font-display); font-size: var(--t-stat); line-height: 1.05; letter-spacing: -0.03em; }
+.wp__place { font-size: var(--t-small); color: var(--ground-ink); }
+@media (max-width: 639px) { #worlds .panel { --p-h: 80px; } .close__word { line-height: 1; } .wp__place { display: none; } .wc__bar > span:last-child, .wc__ico { display: none; } .wc__bar { white-space: nowrap; overflow: hidden; } .close__word { font-size: min(14vw, 60px); } .wc__facts small { display: none; } }
+
+/* tablet: the six world cards stack to a full row each and need two screens */
+
+/* running text is the ink at 7:1; the palette's grey is for labels only (system.md Type) */
+.hero--centred .hero__lead { color: var(--ink); }
+/* one look for the main action: the lit footer slab would otherwise redraw it in the ground's ink */
+.footer--statement { --action: var(--p-action); --action-ink: var(--p-action-ink); }
+
+/* hero window: the timeline row needs more height than the frame gives below 1280 */
+@media (max-width: 1279px) { .ui .wc__line { display: none; } }
+/* the seed's rules, shown in the questions section */
+.seedrules { margin: var(--s-6) 0 0; }
+.seedrules pre { margin: 0; padding: 24px 28px; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--line-strong); font: 14px/1.7 var(--font-mono); white-space: pre-wrap; overflow-x: auto; }
+
+.pf__headl, .wc__bar { align-items: center; }
+.pf__headl { display: inline-flex; gap: 8px; color: var(--ink); }
+.wc__ico { color: var(--p-accent); flex: none; }
+/* section heights where the stacked content needs more than one screen (set here, never inline) */
+#play, #archive, #worlds { --hm: 2; }
+@media (min-width: 640px) and (max-width: 1023px) { #worlds { --h: 2; } }
+@media (max-width: 1023px) { .seedrules { display: none; } .faq__ico { display: block; } }
+@media (min-width: 640px) and (max-width: 819px) { .pf__kit, .pf__moment { display: none; } .pf__area { min-height: 64px; } .pf__open { gap: 10px; padding: 16px 20px; } .pf__head { padding-block: 10px; } .pf__btn { padding-block: 6px; } }
+@media (min-width: 1024px) and (max-width: 1279px) { #worlds .panel { --p-h: 112px; } }
+@media (max-width: 819px) { .forksteps { display: none; } }
+
+.footer__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); }
+.faq__ico { display: none; color: var(--accent); margin-top: var(--s-5); }
+@media (max-width: 639px) { .pill { width: 100%; justify-content: center; } }
+
+@media (max-width: 1023px) { .faq__ico { display: block; } }
