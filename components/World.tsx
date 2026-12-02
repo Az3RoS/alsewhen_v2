@@ -12,6 +12,10 @@ const ARROW = (
   </svg>
 );
 const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+/** Period setting for the clippings: the long s (ſ) inside words, as 17th-century printers set it. Display only. */
+const longS = (t: string) => t.replace(/s(?=[a-z])(?![fbk])/g, "ſ");
+/** Period text that screen readers hear in plain spelling. */
+const Period = ({ text }: { text: string }) => (<><span aria-hidden="true">{longS(text)}</span><span className="sr">{text}</span></>);
 
 /** The wordmark: upright "alse", italic "when", and the red diamond as its full stop. */
 export const Wordmark = () => (
@@ -39,7 +43,6 @@ const Lattice = () => (
 
 export function World({ ep }: { ep: Episode }) {
   const pageUrl = `${SITE_URL}${BASE_PATH}/worlds/${ep.slug}/`;
-  const seedUrl = `${pageUrl}seed.md`;
   const [gazette, diary] = ep.dispatches;
   const c = ep.context;
   const name = `Alse World ${ep.code}`;
@@ -67,17 +70,17 @@ export function World({ ep }: { ep: Episode }) {
       <main id="top">
         <section className="hero hero--centred" data-enter aria-labelledby="hero-h">
           <div className="wrap"><div className="hero-text">
+            <div className="hero__banner" aria-hidden="true"><Lattice /></div>
             <div className="hero__c">
               <a className="pill" href="#archive"><span>{name}</span><span className="muted">London, {c.year}</span></a>
-              <h1 id="hero-h">A history game for your AI companion</h1>
-              <p className="hero__lead">{name} is the Great Fire of London, {c.year}. Make your move and your AI referees what changes. Free in ChatGPT, Claude, Gemini or Copilot.</p>
+              <h1 id="hero-h">Let’s play a game of <em className="u-fork">ripples</em>. <span className="muted">Alternatives. Divergences.</span></h1>
+              <p className="hero__lead">alsewhen is a history game for your AI companion. {name} is the Great Fire of London, {c.year}: make your move and your AI referees the ripples.</p>
               <div className="btn-row">
                 <a className="btn btn--primary" href="#play">{MAIN}{ARROW}</a>
                 <a className="btn btn--secondary" href="#archive">Read the sources</a>
               </div>
             </div>
             <div className="hero__window" role="img" aria-label={`${name}. Era ${c.year}. Place ${c.place}, ${c.region}. You are ${lower(c.perspective)}.`}>
-              <Lattice />
               <div className="ly-piece wc ui ui-world-card" aria-hidden="true">
                 <div className="wc__bar"><Diamond /><b>{name}</b><span className="wc__title">{ep.title}</span><span className="sp" /><span className="wc__date">Sun 2 Sep {c.year}</span></div>
                 <dl className="wc__facts">
@@ -98,10 +101,10 @@ export function World({ ep }: { ep: Episode }) {
         <section className="section" id="play" aria-labelledby="play-h">
           <div className="wrap">
             <div className="grid">
-              <h2 id="play-h" className="span-5">Play the fire of {c.year}</h2>
-              <p className="span-6 start-7">The list is the record. Pick where you step in, how big you are thinking and what you do first. It all goes into the seed your AI reads.</p>
+              <h2 id="play-h" className="span-5">Make your move, <em className="u-fork">Grandmaster</em>.</h2>
+              <p className="span-6 start-7">Choose where you step into the record, how big you play, and your opening piece. Your AI plays the board and referees every ripple.</p>
             </div>
-            <PlayFrame ep={ep} pageUrl={pageUrl} seedUrl={seedUrl} />
+            <PlayFrame ep={ep} pageUrl={pageUrl} />
           </div>
         </section>
 
@@ -114,17 +117,18 @@ export function World({ ep }: { ep: Episode }) {
                 <p style={{ marginTop: 24 }}><a className="link" href={gazette.url} target="_blank" rel="noopener noreferrer">Read the Gazette report</a></p>
               </div>
               <figure className="span-6 start-7 papers ui ui-sources">
-                <article className="clip clip--gazette">
-                  <div className="clip__corner"><span>Numb. {gazette.source.replace(/\D+/g, "")}</span><span>{c.year}</span></div>
-                  <p className="clip__mast">The London Gazette.</p>
-                  <p className="clip__auth">Published by Authority.</p>
-                  <p className="clip__date">{gazette.date}</p>
-                  <blockquote className="clip__body"><p><span className="clip__drop">{lead}</span>{rest.join("")}</p></blockquote>
+                <article className="gz">
+                  <p className="gz__num">Numb. {gazette.source.replace(/\D+/g, "")}.</p>
+                  <p className="gz__mast">The London Gazette.</p>
+                  <p className="gz__auth"><Period text="Published by Authority." /></p>
+                  <p className="gz__date">{gazette.date}</p>
+                  <blockquote className="gz__body"><p><span className="gz__init" aria-hidden="true"><span>{lead}</span></span><span className="sr">{lead}</span><Period text={rest.join("")} /></p></blockquote>
                 </article>
-                <article className="clip clip--diary">
-                  <p className="clip__diaryhead">The Diary of Samuel Pepys</p>
-                  <p className="clip__diarydate">Sunday {diary.date}</p>
-                  <blockquote className="clip__note">{diary.excerpt}</blockquote>
+                <article className="bk">
+                  <p className="bk__run"><Period text="Diary of Samuel Pepys" /></p>
+                  <p className="bk__date">{diary.date}.</p>
+                  <blockquote className="bk__body">{diary.excerpt.replace(/\s*\(the Lord Mayor, as recorded by Pepys\)\s*$/, "")}</blockquote>
+                  <p className="bk__who">The Lord Mayor, as Pepys recorded him</p>
                 </article>
                 <dl className="outcome ui ui-outcome">
                   {ep.outcome.map((o) => (<div key={o.label}><dd>{o.value}</dd><dt>{o.label}</dt></div>))}
@@ -156,7 +160,7 @@ export function World({ ep }: { ep: Episode }) {
         <div className="wrap">
           <div className="closing__cta close--word">
             <div className="section-head--split">
-              <div><h2 id="close-h">Every world that almost was.</h2><p className="t-lead">Free, and it plays in your own AI. {name} is open now.</p></div>
+              <div><h2 id="close-h">Every world that almost was.</h2><p className="t-lead">Free, in your own AI. {name} is open now.</p></div>
               <a className="btn btn--primary" href="#play">{MAIN}{ARROW}</a>
             </div>
             <p className="close__word" aria-hidden="true"><Wordmark /></p>

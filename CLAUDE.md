@@ -9,8 +9,9 @@ Decision record: `docs/ADR-001-world-seeds.md`. Product rules: `docs/product-spe
   The page is software, hero `centred`. The look comes from the client's brand, not a deal: paper `#f0ebe1`,
   ink `#2b2722`, one red `#b8141c` (tokens from `start.mjs brand`), Literata for display and text, JetBrains Mono
   for codes and times, IM Fell English only inside period clippings. Radius `sharp`, buttons `solid`, ink footer.
-  Brand pieces: the wordmark (upright "alse", italic "when", red diamond full stop), the compass lattice, and the
-  fork line (history dotted, your fork solid red). No rotated elements: diamonds are drawn with clip-path.
+  Brand pieces: the wordmark (upright "alse", italic "when", red diamond full stop, and the logo's red underline:
+  dots, then a solid line), the compass lattice as a banner behind the hero heading, the fork line (history dotted,
+  your fork solid red), and `.u-fork` for one italic, underlined word in a heading. No rotated elements: diamonds are drawn with clip-path.
   Run its checks on the built page before finishing:
   `npm run build`, then
   `node .claude/skills/design-taste-frontend/scripts/gate.mjs out/index.html --root out`
@@ -25,10 +26,14 @@ Decision record: `docs/ADR-001-world-seeds.md`. Product rules: `docs/product-spe
 - Neutral and global: describe what people did; no modern verdicts, no politics. No invented players,
   quotes or results presented as real.
 - The AI in a seed is a referee. It must never suggest a solution or a list of options.
-- Worlds are named "Alse World <code>", a three-character code fixed once a world is published.
+- Worlds are named "Alse World <code>": three characters with at least one digit, fixed once a world is published.
 - The leaderboard (`content/leaderboard.ts`) holds only real cards a player sent in and agreed to show.
 - "My worlds" lives in the player's browser (`lib/almanac.ts`); nothing about a player leaves their device.
-- The worlds board keeps one height empty or full (fixed slots), so its section never outgrows its screen.
+- The worlds board and the play window keep one height in every state (empty or full, board or own move,
+  before or after Start): new content replaces old in place, so a section never outgrows its screen.
+- Each forkable moment offers four opening moves (`moves` in the episode file), one per piece: queen goes to
+  power, rook goes straight at the problem, bishop works through people, knight jumps somewhere unexpected.
+  Moves are actions, never outcomes; "Play your own move" stays available.
 
 ## Commands
 

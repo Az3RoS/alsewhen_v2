@@ -3,7 +3,7 @@ import type { Episode } from "../types";
 export const greatFire: Episode = {
   id: "ep-001",
   number: 1,
-  code: "JDP",
+  code: "JR6",
   slug: "great-fire-of-london-1666",
   status: "published",
   title: "Pudding Lane, 1 AM",
@@ -30,6 +30,12 @@ export const greatFire: Episode = {
       forkable: true,
       scene: "Open in the player's room as they wake to smoke. The bakery two doors down is alight; the street has not yet woken.",
       hints: ["Who else on the lane is awake at this hour?", "What in your room could carry water, or carry a warning?"],
+      moves: [
+        { piece: "knight", text: "Hammer on every door on the lane" },
+        { piece: "rook", text: "Run your bucket down to the river stairs" },
+        { piece: "bishop", text: "Wake the baker's household and ask what is burning" },
+        { piece: "queen", text: "Run for the parish constable" },
+      ],
     },
     {
       id: "mayor",
@@ -40,6 +46,12 @@ export const greatFire: Episode = {
       forkable: true,
       scene: "Several houses are burning. The Lord Mayor, Sir Thomas Bloodworth, has arrived and is reluctant to order houses pulled down. Open with the player in the crowd near him.",
       hints: ["Pulling a house down means someone loses it. Who pays?", "Who could give an order the Lord Mayor can't ignore?"],
+      moves: [
+        { piece: "queen", text: "Offer the Lord Mayor your employer's warehouse key" },
+        { piece: "bishop", text: "Find the owners of the next three houses and win their consent" },
+        { piece: "rook", text: "Fetch the fire hooks from the parish church" },
+        { piece: "knight", text: "Send word to Whitehall by boat" },
+      ],
     },
     {
       id: "river",
@@ -50,6 +62,12 @@ export const greatFire: Episode = {
       forkable: true,
       scene: "The fire has reached the riverside warehouses and the waterwheels under London Bridge. Open with the player on Thames Street as people crowd towards the river.",
       hints: ["Where else in London is there water?", "Who owns the boats, and what do they want?"],
+      moves: [
+        { piece: "rook", text: "Start a bucket chain from the river stairs" },
+        { piece: "knight", text: "Pay a waterman to carry goods across the river" },
+        { piece: "bishop", text: "Get the warehousemen to roll the tallow barrels clear" },
+        { piece: "queen", text: "Talk the wharf owners into clearing a gap along Thames Street" },
+      ],
     },
     {
       id: "pauls",
@@ -60,6 +78,12 @@ export const greatFire: Episode = {
       forkable: true,
       scene: "The fire is approaching St Paul's Cathedral. Booksellers are carrying stock into the crypt. Open with the player in the churchyard; they have lost their lodgings but kept their kit unless they say otherwise.",
       hints: ["The walls are stone. What about the roof?", "Who would carry a crypt full of books, and for what?"],
+      moves: [
+        { piece: "queen", text: "Persuade the booksellers to move their stock out of the crypt" },
+        { piece: "rook", text: "Pull down the timber scaffolding" },
+        { piece: "bishop", text: "Soak the scaffolding before the sparks reach it" },
+        { piece: "knight", text: "Carry the books out to the open fields north of the wall" },
+      ],
     },
     {
       id: "end",

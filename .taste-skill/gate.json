@@ -1,35 +1,35 @@
 {
- "start": "2026-12-02T18:33:56.031Z",
- "round": 1,
+ "start": "2026-12-02T19:55:10.749Z",
+ "round": 2,
  "idle": 0,
  "errors": 0,
  "status": "pass",
  "history": [
   {
-   "at": "2026-12-02T18:35:33.597Z",
+   "at": "2026-12-02T19:56:49.974Z",
    "mode": "manual",
    "status": "fail",
-   "fails": 1,
+   "fails": 4,
    "round": 1,
    "reused": false,
    "stopHookActive": false
   },
   {
-   "at": "2026-12-02T18:35:36.326Z",
+   "at": "2026-12-02T19:59:15.608Z",
    "mode": "manual",
    "status": "fail",
-   "fails": 1,
-   "round": 1,
-   "reused": true,
+   "fails": 2,
+   "round": 2,
+   "reused": false,
    "stopHookActive": false
   },
   {
-   "at": "2026-12-02T18:35:41.315Z",
+   "at": "2026-12-02T20:06:52.862Z",
    "mode": "manual",
    "status": "pass",
    "fails": 0,
-   "round": 1,
-   "reused": true,
+   "round": 2,
+   "reused": false,
    "stopHookActive": false
   }
  ],
@@ -42,34 +42,18 @@
   "category": "history game played in your own AI",
   "primary": "Start this world",
   "rounds": 3,
-  "start": "2026-12-02T18:33:56.031Z",
+  "start": "2026-12-02T19:55:10.749Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "roundKey": "d735d31b251a0651:2254b37f",
+ "roundKey": "77998c3b59f57c7f:bc2c85fa",
  "roundFree": false,
  "idleFree": false,
  "blockKey": null,
- "fp": "d735d31b251a0651",
+ "fp": "0ce16bad8992eaa7",
  "page": "out/index.html",
  "found": {
   "fails": [
-   {
-    "check": "split-pair",
-    "where": "section#archive > div.wrap > div.grid \"Sources from 1666The official newspaper \"",
-    "msg": "the two columns of the split start 26px apart at the top: a split's columns are top-aligned, 8px either way (SR-8)",
-    "fix": "top-align both columns of the split (align-items: start)",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "split-pair"
-    ],
-    "wheres": [
-     "section#archive > div.wrap > div.grid \"Sources from 1666The official newspaper \""
-    ]
-   },
    {
     "check": "scroll-reveal",
     "where": "div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary \"Start this world\"",
@@ -100,9 +84,39 @@
     "from": "consistency"
    },
    {
+    "check": "copy-headline",
+    "where": "h1#hero-h \"Let’s play a game of ripples. Alternativ\"",
+    "msg": "the h1 has 9 words (2 to 8 read at a glance)",
+    "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-headings",
+    "where": "h2#play-h \"Make your move, Grandmaster.\"",
+    "msg": "\"Make your move, Grandmaster.\" names no product, part, place or section (the one brand line a page may have)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
     "check": "nav-labels",
     "where": "header.nav.nav--split > div.wrap.nav__bar > a.nav__logo \"alse when\"",
-    "msg": "\"alse when\" opens a section headed \"A history game for your AI companion\"",
+    "msg": "\"alse when\" opens a section headed \"Let’s play a game of ripples. Alternatives. Diverg\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(1) > a.nav__link \"Play\"",
+    "msg": "\"Play\" opens a section headed \"Make your move, Grandmaster.\"",
     "fix": "name each nav link after the heading of the section it opens",
     "widths": [
      1440
@@ -114,6 +128,16 @@
     "where": "header.nav.nav--split",
     "msg": "the nav stays on screen with 3 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
     "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "visual-caption",
+    "where": "div.hero__window > div.ly-piece.wc > div.wc__bar > span.wc__title \"Pudding Lane, 1 AM\"",
+    "msg": "a muted 13px line of 1 row sits 5px under the drawing (svg): it reads as a caption: \"Pudding Lane, 1 AM\"; no caption or description under any image, render or visual (house rule)",
+    "fix": "take the line away: no caption or description under, over or on any image, render or visual; a licence credit goes in one footer line",
     "widths": [
      1440
     ],
@@ -162,7 +186,7 @@
    {
     "check": "section-gaps",
     "where": "main#top > section.hero.hero--centred / section#play",
-    "msg": "114px between these sections, -44% against the median 204px",
+    "msg": "114px between these sections, -45% against the median 209px",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      390
@@ -172,7 +196,7 @@
    {
     "check": "section-gaps",
     "where": "section#worlds / footer#contact",
-    "msg": "319px between these sections, +56% against the median 204px of gaps at a change of ground",
+    "msg": "265px between these sections, +27% against the median 209px of gaps at a change of ground",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      390
@@ -191,9 +215,19 @@
    },
    {
     "check": "fade-cut",
-    "where": "div.wb__col.ui:nth-of-type(1) > ol.stamps > li.stamp:nth-of-type(7) > span.stamp__state \"Wed 13 Jan\"",
-    "msg": "a line of div.wb__col.ui:nth-of-type(1) fades out under its edge (\"Wed 13 Jan\"): drawn at a fraction of #666058 on #fbf8f2, half-erased",
+    "where": "ol.pf__rows > li.pf__row:nth-of-type(5) > button.pf__btn > span.pf__when \"Thu 6 Sep\"",
+    "msg": "a line of figure.pf.ui fades out under its edge (\"Thu 6 Sep\"): drawn at a fraction of #666058 on #f0ebe1, half-erased",
     "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "visual-caption",
+    "where": "div.hero__window > div.ly-piece.wc > div.wc__bar > b \"Alse World JR6\"",
+    "msg": "a muted 13px line of 1 row sits 19px under the drawing (svg): it reads as a caption: \"Alse World JR6\"; no caption or description under any image, render or visual (house rule)",
+    "fix": "take the line away: no caption or description under, over or on any image, render or visual; a licence credit goes in one footer line",
     "widths": [
      390
     ],
@@ -202,7 +236,7 @@
    {
     "check": "empty-area",
     "where": "section#archive \"Sources from 1666\"",
-    "msg": "40% of the section is empty: 16px of empty rows between its content, 592px under its last (dl.outcome.ui), in its 1491px of rows (WARN over 35%, FAIL over 50%)",
+    "msg": "37% of the section is empty: 560px under its last (dl.outcome.ui), in its 1491px of rows (WARN over 35%, FAIL over 50%)",
     "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
     "widths": [
      390
@@ -221,29 +255,12 @@
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 94,
+   "consistency": 92,
    "layout": 3
   }
  },
  "open": [],
  "waived": [
-  {
-   "check": "split-pair",
-   "where": "section#archive > div.wrap > div.grid \"Sources from 1666The official newspaper \"",
-   "msg": "the two columns of the split start 26px apart at the top: a split's columns are top-aligned, 8px either way (SR-8)",
-   "fix": "top-align both columns of the split (align-items: start)",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "split-pair"
-   ],
-   "wheres": [
-    "section#archive > div.wrap > div.grid \"Sources from 1666The official newspaper \""
-   ],
-   "reason": "the right column is a newspaper clipping, a picture; its paper starts on the top line and its type sits inside the paper's printed margin, as on a real page"
-  },
   {
    "check": "scroll-reveal",
    "where": "div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary \"Start this world\"",
@@ -262,6 +279,6 @@
    "reason": "the kit's action bar observes this copy of the main action to hide itself; traced in a browser, only the bar transitions and nothing in the footer animates on scroll (the finding also comes and goes between runs on an unchanged page)"
   }
  ],
- "warnCount": 13,
- "at": "2026-12-02T18:35:41.315Z"
+ "warnCount": 18,
+ "at": "2026-12-02T20:06:52.862Z"
 }

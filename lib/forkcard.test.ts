@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { parseForkCard, shareText } from "./forkcard.ts";
 
 const CARD = `=== ALSEWHEN · FORK CARD ===
-World: Alse World JDP · Pudding Lane, 1 AM (1666)
+World: Alse World JR6 · Pudding Lane, 1 AM (1666)
 Fork: The Lord Mayor arrives · Save the City · Balanced
 Your idea: Bucket chain from the river, paid in bread
 Outcome: The lane stands. The baker sends you a bill.
@@ -16,6 +16,7 @@ test("reads a full Fork Card", () => {
   assert.equal(c.idea, "Bucket chain from the river, paid in bread");
   assert.equal(c.fork, "The Lord Mayor arrives · Save the City · Balanced");
   assert.deepEqual([c.ingenuity, c.plausibility, c.divergence, c.turns], [4, 3, 4, 9]);
+  assert.equal(c.code, "JR6");
 });
 
 test("accepts a reworded card with markdown bold", () => {
@@ -30,15 +31,15 @@ test("rejects text that is not a card", () => {
 });
 
 test("share text draws the verdict as diamonds", () => {
-  const t = shareText(parseForkCard(CARD)!, "Alse World JDP", "https://x.example/");
+  const t = shareText(parseForkCard(CARD)!, "Alse World JR6", "https://x.example/");
   assert.match(t, /Ingenuity {3}◆◆◆◆◇/);
-  assert.match(t, /^alsewhen · Alse World JDP/);
+  assert.match(t, /^alsewhen · Alse World JR6/);
 });
 
 import { weekStreak } from "./almanac.ts";
 test("week streak counts consecutive weeks, this week or last", () => {
   const now = new Date("2026-12-02T12:00:00Z"); // a Wednesday
-  const run = (iso: string) => ({ id: iso, worldCode: "JDP", startedAt: iso, moment: "", ambition: "", move: "" });
+  const run = (iso: string) => ({ id: iso, worldCode: "JR6", startedAt: iso, moment: "", ambition: "", move: "" });
   assert.equal(weekStreak([], now), 0);
   assert.equal(weekStreak([run("2026-12-01T10:00:00Z"), run("2026-11-24T10:00:00Z")], now), 2);
   assert.equal(weekStreak([run("2026-11-25T10:00:00Z")], now), 1); // last week still counts

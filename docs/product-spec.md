@@ -14,16 +14,16 @@ Companion to [ADR-001](./ADR-001-world-seeds.md). This document changes as we le
 
 ## 2. Episode page (top to bottom)
 
-The home page shows the latest world; its permanent address is `/worlds/<slug>/`. Each world is named **Alse World** plus a three-character code (Alse World JDP is the Great Fire of London). One kit hero, then one or two screens per section at 1440x900.
+The home page shows the latest world; its permanent address is `/worlds/<slug>/`. Each world is named **Alse World** plus a three-character code with at least one digit (Alse World JR6 is the Great Fire of London). One kit hero, then one or two screens per section at 1440x900.
 
 | Section | What it holds |
 | :--- | :--- |
 | Nav | The wordmark; Play, Sources, Worlds; the one main action "Start this world" |
-| Hero (`centred`) | Pill (world name and year), h1 "A history game for your AI companion", the lead, two buttons, and the **world card** on the compass lattice: Era, Place and You are, large, and the four forkable moments on the fork line |
-| Play (`#play`) | One window: the record as a timeline (history dotted, your fork solid red) on the left; your ambition, your first move, the rules and the main action on the right. Starting copies the seed, links the four AIs, and saves the game to My worlds |
-| Sources (`#archive`) | The London Gazette as a period clipping (masthead, double rule, drop cap, torn edge) and a page of Pepys's diary, plus what the fire left behind |
+| Hero (`centred`) | The compass lattice as a banner behind: pill (world name and year), h1 "Let’s play a game of *ripples*. Alternatives. Divergences." (the client's own words), the lead naming the category, two buttons, then the **world card**: Era, Place and You are, large, and the four forkable moments on the fork line |
+| Play (`#play`), "Make your move, Grandmaster." | One window: the record as a timeline (history dotted, your fork solid red) on the left. On the right: your ambition; the **opening board**, four authored moves as chess squares (queen, rook, bishop, knight) where your piece glides to the one you pick, a knight in an L; "Play your own move" swaps the board for a text box; the rules; **your line** in move notation; Start. Starting copies the seed, saves the game to My worlds, and swaps your line for links: ChatGPT and Claude open with the seed filled in, Gemini and Copilot take a paste |
+| Sources (`#archive`) | The London Gazette set as printed in 1666 (masthead, rules, a hatched factotum initial, the long ſ shown on screen with plain text for screen readers) and a page from a printed edition of Pepys's diary, plus what the fire left behind |
 | Why play | The dealt moment (`word-highlight`) |
-| Season 1 (`#worlds`) | **My worlds** (left): games played, forks filed, weeks in a row, the season's stamps (played, open, the next one with a countdown, then by date), and the latest game with "Add my Fork Card" and "Copy my result". **Leaderboard** (right): your best fork, then Most ingenious, Most plausible and Biggest divergence, each filled only by checked cards |
+| Season 1 (`#worlds`) | **My worlds** (left): games played, forks filed, weeks in a row, the season's stamps (played, open, the next one with a countdown, then by date), and the latest game with "Add my Fork Card" (or "Add a Fork Card" for a game played elsewhere; the card's world code files it), "Paste from clipboard" and "Copy my result". **Leaderboard** (right): your best fork, then Most ingenious, Most plausible and Biggest divergence, each filled only by checked cards |
 | Close and footer | On ink: the brand line "Every world that almost was.", the main action, the wordmark set large |
 
 **Why people come back.** A new world each week with a visible countdown; a weekly streak; stamps that fill a season; pasting the Fork Card back closes each game and builds a personal almanac; one tap copies a result to share; the leaderboard rewards the most ingenious idea, judged by a person.
@@ -77,9 +77,8 @@ The slate still needs: South Asia, Southeast Asia, West/Central Africa beyond Ma
 
 ## 8. Quality gate
 
-`gate.mjs` runs the kit's checks in a real browser at 1440 and 390, plus copy lint. Current result: **GATE: PASS**, with two waivers:
+`gate.mjs` runs the kit's checks in a real browser at 1440 and 390, plus copy lint. Current result: **GATE: PASS**, with one waiver:
 
-* `split-pair` on `section#archive`: the right column is a newspaper clipping; its paper starts on the line and its type sits inside the paper's printed margin.
 * `scroll-reveal` on the footer's "Start this world": the kit's own action bar observes every copy of the main action to hide itself; a browser trace shows only the bar transitions. The finding comes and goes between runs on an unchanged page.
 
 Also run by hand and clean: the layout checker at 1440, 1024, 820, 768 and 390; copy lint (0 fail, 0 warn). The full consistency checker still lists spacing warnings and some tablet and phone section-gap findings; the gate does not block on them. Perf: one request reported for `/#g` that a separate network trace of the page could not reproduce.

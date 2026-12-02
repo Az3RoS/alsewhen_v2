@@ -21,6 +21,7 @@ const ROOT = `:root{
   --font-display:"Literata",Georgia,serif;--font-text:"Literata",Georgia,serif;
   --font-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
   --font-period:"IM Fell English",Georgia,serif;
+  --font-chess:"Noto Sans Symbols 2","Segoe UI Symbol","DejaVu Sans",serif;
   --display-weight:400;--display-tracking:-0.02em;--display-tracking-xl:-0.026em;}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&family=JetBrains+Mono:wght@400;500&family=IM+Fell+English&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Symbols+2&text=%E2%99%9B%E2%99%9C%E2%99%9D%E2%99%9E%E2%99%9F&display=swap" rel="stylesheet" />
         <link rel="stylesheet" href={`${A}/system.css`} />
         <link rel="stylesheet" href={`${A}/ui/cards.css`} />
         <link rel="stylesheet" href={`${A}/motion/motion.css`} />

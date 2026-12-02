@@ -12,6 +12,14 @@ export interface Moment {
   scene?: string;
   /** Questions that prompt thinking at this moment. Never solutions. */
   hints?: string[];
+  /** Opening moves a player can pick instead of writing one. Actions, never outcomes. */
+  moves?: Move[];
+}
+
+export type Piece = "queen" | "rook" | "bishop" | "knight";
+export interface Move {
+  piece: Piece; // queen: goes to power, rook: straight at the problem, bishop: an angle through people, knight: the unexpected jump
+  text: string;
 }
 
 export interface Dispatch {

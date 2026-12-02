@@ -53,6 +53,7 @@ function cardLines(ep: Episode, url: string): string[] {
     "Verdict (for fun): Ingenuity [x/5] · Plausibility [x/5] · Divergence [x/5]",
     `Play it: ${url}`,
     "==============================",
+    `After the card, tell the player in one line to paste it into My worlds at ${url}#worlds to keep it.`,
   ];
 }
 

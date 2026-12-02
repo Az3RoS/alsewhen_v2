@@ -1,43 +1,63 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import type { Episode, Tone } from "@/content/types";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import type { Episode, Piece, Tone } from "@/content/types";
 import { TONES, buildSeed, defaultConfig, type ForkConfig } from "@/lib/seed";
 import { addRun } from "@/lib/almanac";
 
+const GLYPH: Record<Piece | "pawn", string> = { queen: "♛", rook: "♜", bishop: "♝", knight: "♞", pawn: "♟" };
+const PIECE_NAME: Record<Piece | "pawn", string> = { queen: "Queen", rook: "Rook", bishop: "Bishop", knight: "Knight", pawn: "Your own move" };
+
+// ChatGPT and Claude accept a prompt in the address; Gemini and Copilot get the copied seed pasted.
 const PROVIDERS = [
-  { name: "ChatGPT", href: "https://chatgpt.com/" },
-  { name: "Claude", href: "https://claude.ai/new" },
-  { name: "Gemini", href: "https://gemini.google.com/app" },
-  { name: "Copilot", href: "https://copilot.microsoft.com/" },
+  { name: "ChatGPT", href: (q: string) => `https://chatgpt.com/?q=${encodeURIComponent(q)}`, prefill: true },
+  { name: "Claude", href: (q: string) => `https://claude.ai/new?q=${encodeURIComponent(q)}`, prefill: true },
+  { name: "Gemini", href: () => "https://gemini.google.com/app", prefill: false },
+  { name: "Copilot", href: () => "https://copilot.microsoft.com/", prefill: false },
 ];
 
 export const Diamond = ({ size = 10 }: { size?: number }) => (
   <svg className="dmd" width={size} height={size} viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0.6 9.4 5 5 9.4 0.6 5z" fill="currentColor" /></svg>
 );
 
-export function PlayFrame({ ep, pageUrl, seedUrl }: { ep: Episode; pageUrl: string; seedUrl: string }) {
+type Pick = number | "own" | null;
+
+export function PlayFrame({ ep, pageUrl }: { ep: Episode; pageUrl: string }) {
   const [cfg, setCfg] = useState<ForkConfig>(() => defaultConfig(ep));
+  const [pick, setPick] = useState<Pick>(null);
   const [launch, setLaunch] = useState<null | { copied: boolean }>(null);
   const seedRef = useRef<HTMLTextAreaElement>(null);
+  const boardRef = useRef<HTMLDivElement>(null);
+  const pieceRef = useRef<HTMLSpanElement>(null);
+  const lastPos = useRef<{ x: number; y: number } | null>(null);
   const key = `alsewhen:${ep.code}:draft`;
 
   useEffect(() => {
     try {
       const raw = localStorage.getItem(key);
-      if (raw) setCfg((c) => ({ ...c, ...(JSON.parse(raw) as Partial<ForkConfig>) }));
+      if (raw) {
+        const saved = JSON.parse(raw) as Partial<ForkConfig> & { pick?: Pick };
+        setCfg((c) => ({ ...c, ...saved }));
+        if (saved.pick !== undefined) setPick(saved.pick);
+      }
     } catch { /* storage unavailable */ }
   }, [key]);
   useEffect(() => {
-    try { localStorage.setItem(key, JSON.stringify(cfg)); } catch { /* ignore */ }
-  }, [cfg, key]);
+    try { localStorage.setItem(key, JSON.stringify({ ...cfg, pick })); } catch { /* ignore */ }
+  }, [cfg, pick, key]);
   useEffect(() => { if (launch && !launch.copied) seedRef.current?.select(); }, [launch]);
 
   const set = (p: Partial<ForkConfig>) => { setCfg((c) => ({ ...c, ...p })); setLaunch(null); };
   const moment = ep.moments.find((m) => m.id === cfg.momentId) ?? ep.moments[0];
   const at = ep.moments.indexOf(moment);
+  const moves = moment.moves ?? [];
   const ambition = ep.ambitions.find((a) => a.id === cfg.ambitionId) ?? ep.ambitions[0];
+  const chosen = typeof pick === "number" ? moves[pick] : null;
+  const piece: Piece | "pawn" | null = chosen ? chosen.piece : pick === "own" ? "pawn" : null;
 
+  const pickMoment = (id: string) => { set({ momentId: id, move: "" }); setPick(null); lastPos.current = null; };
+  const pickMove = (i: number) => { setPick(i); set({ move: moves[i].text }); };
+  const pickOwn = () => { setPick("own"); set({ move: "" }); };
   const pickAmbition = (id: string) => {
     const a = ep.ambitions.find((x) => x.id === id)!;
     set({ ambitionId: id, ...(a.requiresTone ? { tone: a.requiresTone } : {}) });
@@ -48,11 +68,29 @@ export function PlayFrame({ ep, pageUrl, seedUrl }: { ep: Episode; pageUrl: stri
       ambitionId: ambition.requiresTone && ambition.requiresTone !== t ? (ep.ambitions.find((a) => a.default) ?? ep.ambitions[0]).id : cfg.ambitionId,
     });
 
+  // The piece travels to the chosen square: a knight jumps in an L, the others slide straight.
+  useLayoutEffect(() => {
+    const board = boardRef.current, el = pieceRef.current;
+    if (!board || !el || pick === null || pick === "own") return;
+    const sq = board.querySelector<HTMLElement>(`[data-sq="${pick}"]`);
+    if (!sq) return;
+    const to = { x: sq.offsetLeft + sq.offsetWidth - 46, y: sq.offsetTop + 10 };
+    const from = lastPos.current ?? { x: to.x, y: to.y - 48 };
+    el.style.transform = `translate(${to.x}px, ${to.y}px)`;
+    lastPos.current = to;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !el.animate) return;
+    const t = (p: { x: number; y: number }, s = 1) => `translate(${p.x}px, ${p.y}px) scale(${s})`;
+    const frames = chosen?.piece === "knight"
+      ? [{ transform: t(from) }, { transform: t({ x: to.x, y: from.y }, 1.25), offset: 0.55 }, { transform: t(to) }]
+      : [{ transform: t(from) }, { transform: t({ x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 }, 1.25), offset: 0.5 }, { transform: t(to) }];
+    el.animate(frames, { duration: 520, easing: "cubic-bezier(.2,.8,.2,1)" });
+  }, [pick, chosen?.piece]);
+
+  const seed = () => buildSeed(ep, cfg, pageUrl);
   const start = async () => {
-    const seed = buildSeed(ep, cfg, pageUrl);
     let copied = false;
     try {
-      if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(seed); copied = true; }
+      if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(seed()); copied = true; }
     } catch { copied = false; }
     addRun({ worldCode: ep.code, moment: moment.title, ambition: ambition.label, move: cfg.move.trim() });
     setLaunch({ copied });
@@ -68,7 +106,7 @@ export function PlayFrame({ ep, pageUrl, seedUrl }: { ep: Episode; pageUrl: stri
             return (
               <li key={m.id} className={cls}>
                 <span className="pf__node" aria-hidden="true" />
-                <button type="button" className="pf__btn" disabled={!m.forkable} aria-pressed={m.forkable ? m.id === moment.id : undefined} onClick={() => set({ momentId: m.id })}>
+                <button type="button" className="pf__btn" disabled={!m.forkable} aria-pressed={m.forkable ? m.id === moment.id : undefined} onClick={() => pickMoment(m.id)}>
                   <span className="pf__when">{m.day}{m.time ? `, ${m.time}` : ""}</span>
                   <span className="pf__title">{m.title}</span>
                   <span className="pf__sub">{m.detail}</span>
@@ -80,29 +118,51 @@ export function PlayFrame({ ep, pageUrl, seedUrl }: { ep: Episode; pageUrl: stri
       </div>
 
       <div className="pf__open">
-        <div className="pf__moment">
-          <span className="pf__lab">You step in at</span>
-          <h3>{moment.title}</h3>
-        </div>
-
         <div className="pf__field">
           <span className="pf__lab" id="amb-l">Your ambition</span>
           <div className="pf__chips" role="radiogroup" aria-labelledby="amb-l">
             {ep.ambitions.map((a) => (
               <button key={a.id} type="button" role="radio" aria-checked={a.id === ambition.id} className="pf__chip" onClick={() => pickAmbition(a.id)}>
-                {a.label}{a.requiresTone && <small>{a.requiresTone} only</small>}
+                {a.label}
               </button>
             ))}
           </div>
         </div>
 
         <div className="pf__field">
-          <label className="pf__lab" htmlFor="move">Your first move</label>
-          <ul className="pf__kit" aria-label="You carry">
-            {ep.kit.map((k) => <li key={k}>{k}</li>)}
-            {cfg.anachronism && <li>{ep.anachronism.label}</li>}
-          </ul>
-          <textarea id="move" className="pf__area" maxLength={500} value={cfg.move} onChange={(e) => set({ move: e.target.value })} />
+          <span className="pf__lab" id="move-l">Your opening move at {moment.title.toLowerCase()}</span>
+          {launch && !launch.copied ? (
+            <textarea ref={seedRef} className="pf__seed" readOnly aria-label="Your seed, ready to copy" value={seed()} onFocus={(e) => e.currentTarget.select()} />
+          ) : pick === "own" ? (
+            <div className="ownbox">
+              <label className="pf__lab" htmlFor="move">Your own move</label>
+              <ul className="pf__kit" aria-label="You carry">
+                {ep.kit.map((k) => <li key={k}>{k}</li>)}
+                {cfg.anachronism && <li>{ep.anachronism.label}</li>}
+              </ul>
+              <textarea id="move" className="pf__area" maxLength={500} value={cfg.move} onChange={(e) => set({ move: e.target.value })} />
+            </div>
+          ) : (
+          <div className="board" ref={boardRef} role="radiogroup" aria-labelledby="move-l">
+            {moves.map((mv, i) => (
+              <button key={mv.text} type="button" role="radio" aria-checked={pick === i} data-sq={i} className="sq" onClick={() => pickMove(i)}>
+                <span className="sq__piece" aria-hidden="true">{GLYPH[mv.piece]}</span>
+                <span className="sq__name">{PIECE_NAME[mv.piece]}</span>
+                <span className="sq__text">{mv.text}</span>
+              </button>
+            ))}
+            <span ref={pieceRef} className={`token${typeof pick === "number" ? " is-on" : ""}`} aria-hidden="true">{piece ? GLYPH[piece] : ""}</span>
+          </div>
+          )}
+          {pick === "own" ? (
+            <button type="button" className="own" onClick={() => { setPick(null); set({ move: "" }); lastPos.current = null; }}>
+              <span className="sq__piece" aria-hidden="true">{GLYPH.knight}</span> Choose from the board
+            </button>
+          ) : (
+            <button type="button" className="own" onClick={pickOwn}>
+              <span className="sq__piece" aria-hidden="true">{GLYPH.pawn}</span> Play your own move
+            </button>
+          )}
         </div>
 
         <div className="pf__field">
@@ -116,20 +176,25 @@ export function PlayFrame({ ep, pageUrl, seedUrl }: { ep: Episode; pageUrl: stri
           </div>
         </div>
 
+        {launch ? (
+          <p className="line line--go">
+            <span className="pf__lab">Open</span>
+            {PROVIDERS.map((p) => <a key={p.name} className="link" href={p.href(seed())} target="_blank" rel="noopener noreferrer">{p.name}{p.prefill ? "" : " (paste)"}</a>)}
+          </p>
+        ) : (
+        <p className="line" aria-live="polite">
+          <span className="pf__lab">Your line</span>
+          <span>1. {moment.title}</span>
+          <span>2. {ambition.label}</span>
+          <span>3. {piece ? `${GLYPH[piece]} ` : ""}{cfg.move.trim() || "your move, played in the game"}</span>
+        </p>
+        )}
+
         <div className="pf__go">
           <button type="button" className="btn btn--primary" onClick={start}>Start this world</button>
-          <span className="pf__status" role="status">{launch ? (launch.copied ? "Seed copied and saved to My worlds." : "Saved to My worlds. Copy the seed below.") : "Copies your seed for your AI."}</span>
+          <span className="pf__status" role="status">{launch ? (launch.copied ? "Seed copied. Bring the Fork Card back to My worlds." : "Copy the seed above, then paste it into your AI.") : "Your AI referees. You play."}</span>
         </div>
 
-        {launch && (
-          <div className="pf__launch">
-            <div className="pf__chips">
-              {PROVIDERS.map((p) => <a key={p.name} className="link" href={p.href} target="_blank" rel="noopener noreferrer">{p.name}</a>)}
-            </div>
-            <p className="pf__status">When it ends, paste the Fork Card into <a className="link" href="#worlds">My worlds</a>. An AI that reads links can use {seedUrl}.</p>
-            {!launch.copied && <textarea ref={seedRef} className="pf__seed" readOnly aria-label="Your seed" value={buildSeed(ep, cfg, pageUrl)} onFocus={(e) => e.currentTarget.select()} />}
-          </div>
-        )}
       </div>
     </figure>
   );

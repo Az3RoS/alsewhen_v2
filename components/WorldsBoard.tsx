@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { Episode, LeaderEntry, PlannedWorld } from "@/content/types";
-import { fileCard, onAlmanac, readRuns, weekStreak, type Run } from "@/lib/almanac";
+import { addRun, fileCard, onAlmanac, readRuns, weekStreak, type Run } from "@/lib/almanac";
 import { parseForkCard, shareText } from "@/lib/forkcard";
 import { Diamond } from "@/components/PlayFrame";
 
@@ -50,11 +50,31 @@ export function WorldsBoard({ ep, planned, board, pageUrl }: { ep: Episode; plan
 
   const top = best("ingenuity") ?? best("divergence");
 
+  // "new": a card for a game started outside this page; it becomes a run of its own.
   const save = (id: string) => {
     const card = parseForkCard(draft);
     if (!card) { setError("Paste the whole Fork Card your AI printed, first line to last."); return; }
-    fileCard(id, card); setPasting(null); setDraft(""); setError("");
+    if (id === "new") {
+      const [moment = "", ambition = ""] = card.fork.split("·").map((x) => x.trim());
+      const run = addRun({ worldCode: card.code || ep.code, moment, ambition, move: "" });
+      fileCard(run.id, card);
+    } else fileCard(id, card);
+    setPasting(null); setDraft(""); setError("");
   };
+  const fromClipboard = async () => {
+    try { setDraft(await navigator.clipboard.readText()); setError(""); } catch { setError("This browser kept the clipboard closed. Paste into the box instead."); }
+  };
+  const pasteBox = (id: string) => (
+    <div className="run__paste">
+      <label className="pf__lab" htmlFor={`card-${id}`}>Fork Card</label>
+      <textarea id={`card-${id}`} className="pf__area" value={draft} onChange={(e) => setDraft(e.target.value)} aria-describedby={error ? `err-${id}` : undefined} aria-invalid={!!error} />
+      {error && <p className="run__err" id={`err-${id}`}>{error}</p>}
+      <div className="run__acts">
+        <button type="button" className="pf__link" onClick={fromClipboard}>Paste from clipboard</button>
+        <button type="button" className="pf__link" onClick={() => save(id)}>Save the card</button>
+      </div>
+    </div>
+  );
   const share = async (r: Run) => {
     try { await navigator.clipboard.writeText(shareText(r.card!, worldName, pageUrl)); setCopied(r.id); } catch { setCopied(null); }
   };
@@ -83,9 +103,12 @@ export function WorldsBoard({ ep, planned, board, pageUrl }: { ep: Episode; plan
           ))}
         </ol>
         <div className="run-slot">
-          {recent.length === 0 ? (
-            <p className="wb__empty">Your latest game lands here when you start a world, ready for its Fork Card.</p>
-          ) : recent.map((r) => (
+          {recent.length === 0 ? (pasting === "new" ? pasteBox("new") : (
+            <div className="run">
+              <p className="wb__empty">Your latest game lands here when you start a world, ready for its Fork Card.</p>
+              <button type="button" className="pf__link" onClick={() => { setPasting("new"); setError(""); }}>Add a Fork Card</button>
+            </div>
+          )) : recent.map((r) => (
             <div key={r.id} className="run">
               <div className="run__top"><span className="pf__mono">Alse World {r.worldCode} · {new Date(r.startedAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span><span className="run__fork">{r.moment} · {r.ambition}</span></div>
               {r.card ? (
@@ -94,14 +117,7 @@ export function WorldsBoard({ ep, planned, board, pageUrl }: { ep: Episode; plan
                   <p className="run__dots" aria-label={`Ingenuity ${r.card.ingenuity ?? "?"} of 5, divergence ${r.card.divergence ?? "?"} of 5`}><span>Ingenuity {dots(r.card.ingenuity)}</span><span>Divergence {dots(r.card.divergence)}</span></p>
                   <button type="button" className="pf__link" onClick={() => share(r)}>{copied === r.id ? "Copied. Paste it anywhere." : "Copy my result"}</button>
                 </div>
-              ) : pasting === r.id ? (
-                <div className="run__paste">
-                  <label className="pf__lab" htmlFor={`card-${r.id}`}>Fork Card</label>
-                  <textarea id={`card-${r.id}`} className="pf__area" value={draft} onChange={(e) => setDraft(e.target.value)} aria-describedby={error ? `err-${r.id}` : undefined} aria-invalid={!!error} />
-                  {error && <p className="run__err" id={`err-${r.id}`}>{error}</p>}
-                  <button type="button" className="pf__link" onClick={() => save(r.id)}>Save the card</button>
-                </div>
-              ) : (
+              ) : pasting === r.id ? pasteBox(r.id) : (
                 <button type="button" className="pf__link" onClick={() => { setPasting(r.id); setError(""); }}>Add my Fork Card</button>
               )}
             </div>
@@ -133,8 +149,8 @@ export function WorldsBoard({ ep, planned, board, pageUrl }: { ep: Episode; plan
             );
           })}
         </ol>
-        <p className="wb__note">Each place goes to the first checked card that beats it. A person reads every card; the AI's own scores never decide.</p>
         <p><a className="link" href={`mailto:hello@alsewhen.example?subject=${encodeURIComponent(`Fork Card for ${worldName}`)}`}>Send your Fork Card</a></p>
+        <p className="wb__note">Each place goes to the first checked card that beats it. A person reads every card; the AI's own scores never decide.</p>
       </div>
     </div>
   );

@@ -1,6 +1,8 @@
 /** A Fork Card as the AI prints it at the end of a game (format set in lib/seed.ts). */
 export interface ForkCard {
   world: string;
+  /** The three-character world code, when the card names it ("Alse World JR6"). */
+  code: string;
   fork: string;
   idea: string;
   outcome: string;
@@ -24,6 +26,7 @@ export function parseForkCard(raw: string): ForkCard | null {
   const text = raw.replace(/[*`]/g, ""); // AIs often bold the labels
   const card: ForkCard = {
     world: field(text, "World"),
+    code: (text.match(/Alse World ([A-Z0-9]{3})\b/i)?.[1] ?? "").toUpperCase(),
     fork: field(text, "Fork"),
     idea: field(text, "Your idea"),
     outcome: field(text, "Outcome"),
