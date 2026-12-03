@@ -19,7 +19,7 @@ const field = (text: string, name: string) => {
   return m ? m[1].trim() : "";
 };
 const score = (text: string, name: string) => {
-  const m = text.match(new RegExp(`${name}\\s*:?\\s*([0-5])\\s*/\\s*5`, "i"));
+  const m = text.match(new RegExp(`${name}\\s*:?\\s*\\[?\\s*([0-5])\\s*\\]?\\s*/\\s*5`, "i")); // AIs sometimes keep the template's [x/5]
   return m ? Number(m[1]) : null;
 };
 

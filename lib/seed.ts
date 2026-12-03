@@ -55,7 +55,7 @@ function tierLines(ep: Episode, cfg: ForkConfig): string[] {
     `Goal: ${ep.mythic.goal}`,
     "Keep these facts true whatever the player does:",
     ...ep.mythic.fixedFacts.map((f) => `- ${f}`),
-    `When the fire is over, follow the player's fork forward to ${ep.mythic.until} in three to five jumps, one short paragraph each, going only as far as their choices plausibly reach. Then print the card.`,
+    `When the danger is over, follow the player's fork forward to ${ep.mythic.until} in three to five jumps, one short paragraph each, going only as far as their choices plausibly reach. Where something the player proposed really happened anyway, say so, and count only what is different as their doing. Then print the card.`,
   ];
   return [];
 }
@@ -71,21 +71,21 @@ const RULES = [
   "1. You are a referee, not a co-author. NEVER suggest solutions, plans or a list of options. End every turn with: \"What do you do?\"",
   "2. If the player is stuck or asks for help, give ONE true detail about the world (a person nearby, an object, a rumour). Never an action.",
   "3. If an action is vague, ask once how exactly, then resolve it by what would plausibly happen in the period under the chosen tone. Specific, period-aware ideas beat brute force. Bad ideas fail in interesting ways.",
-  "4. People behave as people of their time and place would. Stay neutral: describe, don't moralise or editorialise.",
+  "4. People behave as people of their time and place would. Stay neutral: describe, don't moralise or editorialise. Blaming or turning a crowd against a group of people never helps the player: it costs time and hands, and you show plainly who is hurt by it.",
   "5. Each turn is 60–120 words and starts with a status line: time · health · money · items · how far the danger has spread. Reach an ending in about 8–12 turns.",
   "6. Keep it PG-13. No graphic injury.",
 ];
 
 function cardLines(ep: Episode, url: string, tier: Tier = "casual"): string[] {
   return [
-    "When the game ends, print this card exactly, filling in the brackets:",
+    "When the game ends, print this card exactly, replacing each [bracket] with its content (no brackets left):",
     "=== ALSEWHEN · FORK CARD ===",
     `World: Alse World ${ep.code} · ${ep.title} (${ep.context.year})`,
     `Tier: ${TIER_LABEL[tier]}`,
     "Fork: [moment] · [ambition or goal] · [tone and twists]",
     "Your idea: [the player's single best idea, under 20 words, in their spirit]",
     "Outcome: [one line: what happened to the place and to the player]",
-    "Verdict (for fun): Ingenuity [x/5] · Plausibility [x/5] · Divergence [x/5]",
+    "Verdict (for fun): Ingenuity [0-5]/5 · Plausibility [0-5]/5 · Divergence [0-5]/5 (Divergence counts only what differs from the record)",
     `Play it: ${url}`,
     "==============================",
     `After the card, tell the player in one line to paste it into My worlds at ${url}#worlds to keep it.`,

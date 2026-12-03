@@ -43,3 +43,8 @@ test("a card's tier line is read back", () => {
   const card = parseForkCard("World: Alse World JR6 · Pudding Lane (1666)\nTier: Heroic\nYour idea: Pay the boatmen in bread\nOutcome: The river front stands.");
   assert.equal(card?.tier, "Heroic");
 });
+
+test("every seed rules out scapegoating and tells Mythic to separate the record from the fork", () => {
+  assert.match(buildSeed(ep, base, url), /Blaming or turning a crowd against a group of people never helps/);
+  assert.match(buildSeed(ep, { ...base, tier: "mythic" }, url), /really happened anyway, say so/);
+});

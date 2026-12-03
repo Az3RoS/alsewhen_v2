@@ -31,7 +31,7 @@ Constraints (unchanged): £0/month; no servers, databases or paid model calls; p
 
    In every tier the AI still never suggests a move. Difficulty comes from rules and resistance, not from taking help away.
 
-   A world's file holds its Heroic content (goal, the two pieces left on the board, fixed facts, opposition) and its Mythic content (the moment, goal, the year the aftermath runs to, fixed facts). JR6 has both as drafts. `content/library.ts` lists a tier for scheduling only once it has been playtested, so JR6 stays Casual-only there for now.
+   A world's file holds its Heroic content (goal, the two pieces left on the board, fixed facts, opposition) and its Mythic content (the moment, goal, the year the aftermath runs to, fixed facts). JR6 has both, playtested on three Claude models ([record](./playtest/alse-world-jr6-tiers.md)). `content/library.ts` lists a tier for scheduling only once three different AIs have played it, so JR6 stays Casual-only there until ChatGPT and Gemini have.
 7. **Worlds repeat, by rule.** A world is checked once and played many times. A daily world never returns within 7 days. The Heroic is a world from another week, never one of that week's dailies. The Mythic can be any earlier world. Each world lists the tiers it has been written and playtested for.
 8. **The schedule is dealt, not drawn live.** `lib/schedule.ts` deals days in order, so every player gets the same world on the same day:
    * Hard rules: no daily repeat within 7 days; never the same era or region two days running; at most one crisis world a week.
@@ -76,7 +76,7 @@ Constraints (unchanged): £0/month; no servers, databases or paid model calls; p
 
 **Bad, and what we do about it**
 * *The library must exist before the season.* The rules need enough worlds across eras and regions. → About 30 checked worlds before 4 January 2027. If they are not ready, move `SEASON.opensOn` rather than bend the rules.
-* *Fact-checking is still blocked.* The source sites cannot be reached from the build environment. → No world is played in the season until its `toVerify` list is empty and every dispatch is `verified: true`.
+* *Some sources cannot be reached from the build environment* (JR6's Gazette page is one). → No world is played in the season until its `toVerify` list is empty and every dispatch is `verified: true`.
 * *Heroic and Mythic need extra writing per world* (opposition, fixed facts, a long aftermath). → A world lists the tiers it supports; the schedule only deals a world at a tier it has.
 * *A static page cannot know the date at build time for every visitor.* → The hub is rebuilt just after 00:00 UTC, and the page reads the visitor's date for what is open.
 * *Next.js is heavier than the site needs.* → Pinned versions; content works without JS.

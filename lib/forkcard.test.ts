@@ -45,3 +45,8 @@ test("week streak counts consecutive weeks, this week or last", () => {
   assert.equal(weekStreak([run("2026-11-25T10:00:00Z")], now), 1); // last week still counts
   assert.equal(weekStreak([run("2026-11-10T10:00:00Z")], now), 0);
 });
+
+test("reads scores an AI left in the template's brackets", () => {
+  const c = parseForkCard("Your idea: Pay the boatmen\nVerdict (for fun): Ingenuity [4/5] · Plausibility [3]/5 · Divergence [2/5]")!;
+  assert.deepEqual([c.ingenuity, c.plausibility, c.divergence], [4, 3, 2]);
+});

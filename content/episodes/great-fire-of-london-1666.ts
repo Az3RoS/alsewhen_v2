@@ -95,9 +95,11 @@ export const greatFire: Episode = {
     },
   ],
 
+  sourcesNote: "The official newspaper and a diarist, writing in the week of the fire. Read how it looked from inside, then change it.",
+  known: "how the Great Fire ended",
   outcome: [
-    { value: "~13,200", label: "houses destroyed" },
-    { value: "87", label: "parish churches" },
+    { value: "13,200+", label: "houses destroyed" },
+    { value: "86–87", label: "parish churches" },
     { value: "1", label: "cathedral" },
   ],
   outcomeNote: "Few deaths were recorded. The true number is unknown.",
@@ -115,12 +117,13 @@ export const greatFire: Episode = {
     },
     {
       kind: "diary",
-      source: "Samuel Pepys, diary",
+      source: "Diary of Samuel Pepys",
       date: "2 September 1666",
       excerpt:
-        "“Lord! what can I do? I am spent: people will not obey me. I have been pulling down houses; but the fire overtakes us faster than we can do it.” (the Lord Mayor, as recorded by Pepys)",
+        "“Lord! what can I do? I am spent: people will not obey me. I have been pulling down houses; but the fire overtakes us faster than we can do it.”",
+      speaker: "The Lord Mayor, as Pepys recorded him",
       url: "https://www.pepysdiary.com/diary/1666/09/02/",
-      verified: false,
+      verified: true,
     },
   ],
 
@@ -158,7 +161,7 @@ export const greatFire: Episode = {
     fixedFacts: [
       "A strong wind blows from the east all of Sunday.",
       "After a dry summer, the lanes are timber houses, and the river front holds stores of oil, tallow and pitch.",
-      "The Lord Mayor holds back from pulling down houses without their owners' consent.",
+      "The Lord Mayor will not have houses pulled down: most are rented, and their owners cannot be found to agree.",
     ],
     opposition: [
       "Householders refuse to see their houses pulled down unless someone pays.",
@@ -172,18 +175,11 @@ export const greatFire: Episode = {
     until: "1716",
     fixedFacts: [
       "A strong wind blows from the east all of Sunday.",
-      "The Lord Mayor holds back from pulling down houses without their owners' consent.",
+      "The Lord Mayor will not have houses pulled down: most are rented, and their owners cannot be found to agree.",
     ],
   },
 
   toVerify: [
-    "Heroic and Mythic fixed facts: east wind through Sunday; the Lord Mayor's reluctance without owners' consent",
-    "London Gazette No. 85 excerpt: exact wording and spelling",
-    "Pepys 2 Sept quote of the Lord Mayor: exact wording",
-    "Farriner's bakery as the origin, around 1 AM on 2 Sept",
-    "Waterwheels under London Bridge lost early on 2 Sept",
-    "Booksellers storing stock in St Paul's crypt (St Faith's)",
-    "~13,200 houses and 87 parish churches",
-    "Pepys burying wine and parmesan on 4 Sept",
+    "London Gazette No. 85 excerpt: exact wording and spelling (the Gazette archive could not be reached)",
   ],
 };

@@ -22,14 +22,21 @@ export interface Move {
   text: string;
 }
 
+/** Printed sources get period settings; anything older gets a plain object frame (ADR-001 §11). */
+export type SourceKind = "newspaper" | "diary" | "letter" | "chronicle" | "papyrus" | "tablet" | "inscription" | "scroll";
+
 export interface Dispatch {
-  kind: "newspaper" | "diary";
+  kind: SourceKind;
   source: string; // "The London Gazette, No. 85"
   date: string; // "3–10 September 1666"
   excerpt: string;
   url: string;
   /** False until the excerpt has been checked word for word against the source. */
   verified: boolean;
+  /** Who speaks in the excerpt, when it is not the writer ("The Lord Mayor, as Pepys recorded him"). */
+  speaker?: string;
+  /** Sources before print: what it is written on, where it is held, and whose translation is quoted. */
+  object?: { material: string; heldAt: string; translator: string };
 }
 
 export interface Ambition {
@@ -61,6 +68,10 @@ export interface Episode {
     perspectiveNote: string;
   };
   moments: Moment[];
+  /** One line under "Sources from …": who wrote these and when. */
+  sourcesNote: string;
+  /** Finishes "Any AI can tell you …": what everyone can look up. */
+  known: string;
   outcome: { value: string; label: string }[];
   outcomeNote: string;
   curiousDetail: string;

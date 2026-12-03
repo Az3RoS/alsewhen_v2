@@ -1,4 +1,4 @@
-import type { Episode } from "@/content/types";
+import type { Dispatch, Episode } from "@/content/types";
 import { BASE_PATH, SITE_URL, library, SEASON } from "@/content";
 import { leaderboard } from "@/content/leaderboard";
 import { PlayFrame, Diamond } from "@/components/PlayFrame";
@@ -16,6 +16,40 @@ const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 const longS = (t: string) => t.replace(/s(?=[a-z])(?![fbk])/g, "ſ");
 /** Period text that screen readers hear in plain spelling. */
 const Period = ({ text }: { text: string }) => (<><span aria-hidden="true">{longS(text)}</span><span className="sr">{text}</span></>);
+
+/** One source, set as its kind was made: a printed newspaper, a printed edition of a diary, or (before print) the object itself. */
+function Source({ d }: { d: Dispatch }) {
+  if (d.kind === "newspaper") {
+    const [lead, ...rest] = d.excerpt.split("");
+    return (
+      <article className="gz">
+        <p className="gz__num">Numb. {d.source.replace(/\D+/g, "")}.</p>
+        <p className="gz__mast">{d.source.replace(/,.*$/, "")}.</p>
+        <p className="gz__auth"><Period text="Published by Authority." /></p>
+        <p className="gz__date">{d.date}</p>
+        <blockquote className="gz__body"><p><span className="gz__init" aria-hidden="true"><span>{lead}</span></span><span className="sr">{lead}</span><Period text={rest.join("")} /></p></blockquote>
+      </article>
+    );
+  }
+  if (d.kind === "diary" || d.kind === "letter") return (
+    <article className="bk">
+      <p className="bk__run"><Period text={d.source} /></p>
+      <p className="bk__date">{d.date}.</p>
+      <blockquote className="bk__body">{d.excerpt}</blockquote>
+      {d.speaker && <p className="bk__who">{d.speaker}</p>}
+    </article>
+  );
+  // Before print: the object, a plain frame, the excerpt in a named translation. No imitation scripts.
+  return (
+    <article className={`af af--${d.kind}`}>
+      <p className="af__kind"><span>{d.kind}</span><span>{d.object?.material}</span></p>
+      <p className="af__src">{d.source}<span>{d.date}</span></p>
+      <blockquote className="af__body">{d.excerpt}</blockquote>
+      {d.speaker && <p className="af__who">{d.speaker}</p>}
+      {d.object && <dl className="af__meta"><div><dt>Held at</dt><dd>{d.object.heldAt}</dd></div><div><dt>Translation</dt><dd>{d.object.translator}</dd></div></dl>}
+    </article>
+  );
+}
 
 /** The wordmark: upright "alse", italic "when", and the red diamond as its full stop. */
 export const Wordmark = () => (
@@ -45,11 +79,10 @@ const seasonDay = new Date(SEASON.opensOn + "T12:00:00Z").toLocaleDateString("en
 
 export function World({ ep }: { ep: Episode }) {
   const pageUrl = `${SITE_URL}${BASE_PATH}/worlds/${ep.slug}/`;
-  const [gazette, diary] = ep.dispatches;
   const c = ep.context;
+  const first = ep.dispatches[0];
   const name = `Alse World ${ep.code}`;
   const forkable = ep.moments.filter((m) => m.forkable);
-  const [lead, ...rest] = gazette.excerpt.split("");
 
   return (
     <>
@@ -74,7 +107,7 @@ export function World({ ep }: { ep: Episode }) {
           <div className="wrap"><div className="hero-text">
             <div className="hero__c">
               <div className="hero__banner" aria-hidden="true"><Lattice /></div>
-              <a className="pill" href="#archive"><span>{name}</span><span className="muted">London, {c.year}</span></a>
+              <a className="pill" href="#archive"><span>{name}</span><span className="muted">{c.place}, {c.year}</span></a>
               <h1 id="hero-h">Let’s play a game of <em className="u-fork">ripples</em>. <span className="muted">Alternatives. Divergences.</span></h1>
               <p className="hero__lead">Make your journey through time, one Alse World at a time.</p>
               <div className="btn-row">
@@ -84,7 +117,7 @@ export function World({ ep }: { ep: Episode }) {
             </div>
             <div className="hero__window" role="img" aria-label={`${name}. Era ${c.year}. Place ${c.place}, ${c.region}. You are ${lower(c.perspective)}.`}>
               <div className="ly-piece wc ui ui-world-card" aria-hidden="true">
-                <div className="wc__bar"><Diamond /><b>{name}</b><span className="wc__title">{ep.title}</span><span className="sp" /><span className="wc__date">Sun 2 Sep {c.year}</span></div>
+                <div className="wc__bar"><Diamond /><b>{name}</b><span className="wc__title">{ep.title}</span><span className="sp" /><span className="wc__date">{ep.moments[0].day} {c.year}</span></div>
                 <dl className="wc__facts">
                   <div><dt>Era</dt><dd>{c.year}</dd><small>{c.eraNote}</small></div>
                   <div><dt>Place</dt><dd>{c.place}</dd><small>{c.region}</small></div>
@@ -115,23 +148,11 @@ export function World({ ep }: { ep: Episode }) {
             <div className="grid">
               <div className="span-5">
                 <h2 id="archive-h">Sources from {c.year}</h2>
-                <p className="t-lead" style={{ marginTop: 24 }}>The official newspaper and a diarist, writing in the week of the fire. Read how it looked from inside, then change it.</p>
-                <p style={{ marginTop: 24 }}><a className="link" href={gazette.url} target="_blank" rel="noopener noreferrer">Read the Gazette report</a></p>
+                <p className="t-lead" style={{ marginTop: 24 }}>{ep.sourcesNote}</p>
+                <p style={{ marginTop: 24 }}><a className="link" href={first.url} target="_blank" rel="noopener noreferrer">Read {first.source.replace(/,.*$/, "")}</a></p>
               </div>
               <figure className="span-6 start-7 papers ui ui-sources">
-                <article className="gz">
-                  <p className="gz__num">Numb. {gazette.source.replace(/\D+/g, "")}.</p>
-                  <p className="gz__mast">The London Gazette.</p>
-                  <p className="gz__auth"><Period text="Published by Authority." /></p>
-                  <p className="gz__date">{gazette.date}</p>
-                  <blockquote className="gz__body"><p><span className="gz__init" aria-hidden="true"><span>{lead}</span></span><span className="sr">{lead}</span><Period text={rest.join("")} /></p></blockquote>
-                </article>
-                <article className="bk">
-                  <p className="bk__run"><Period text="Diary of Samuel Pepys" /></p>
-                  <p className="bk__date">{diary.date}.</p>
-                  <blockquote className="bk__body">{diary.excerpt.replace(/\s*\(the Lord Mayor, as recorded by Pepys\)\s*$/, "")}</blockquote>
-                  <p className="bk__who">The Lord Mayor, as Pepys recorded him</p>
-                </article>
+                {ep.dispatches.map((d) => <Source key={d.source} d={d} />)}
                 <dl className="outcome ui ui-outcome">
                   {ep.outcome.map((o) => (<div key={o.label}><dd>{o.value}</dd><dt>{o.label}</dt></div>))}
                 </dl>
@@ -143,7 +164,7 @@ export function World({ ep }: { ep: Episode }) {
         <section className="section statement" id="statement" data-moment="word-highlight" aria-label="Why play">
           <div className="wrap">
             <p className="t-label">Why play</p>
-            <p className="mo-wh__text">Any AI can tell you how the Great Fire ended. The seed tells yours to referee and never to suggest a move, so what happens next starts with <strong>your idea</strong>.</p>
+            <p className="mo-wh__text">Any AI can tell you {ep.known}. The seed tells yours to referee and never to suggest a move, so what happens next starts with <strong>your idea</strong>.</p>
           </div>
         </section>
 
