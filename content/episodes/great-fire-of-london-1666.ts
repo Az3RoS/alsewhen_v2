@@ -66,7 +66,7 @@ export const greatFire: Episode = {
         { piece: "rook", text: "Start a bucket chain from the river stairs" },
         { piece: "knight", text: "Pay a waterman to carry goods across the river" },
         { piece: "bishop", text: "Get the warehousemen to roll the tallow barrels clear" },
-        { piece: "queen", text: "Talk the wharf owners into clearing a gap along Thames Street" },
+        { piece: "queen", text: "Get the wharf owners to clear a gap along Thames Street" },
       ],
     },
     {

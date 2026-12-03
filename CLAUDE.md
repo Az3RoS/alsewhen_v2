@@ -41,4 +41,4 @@ Decision record: `docs/ADR-001-world-seeds.md`. Product rules: `docs/product-spe
 
 ## Commands
 
-`npm run dev`, `npm run build` (static site in `out/`), `npm run typecheck`, `npm test` (Fork Card parser, schedule rules), `npm run schedule`.
+`npm run dev` (also shows draft worlds, which the build leaves out), `npm run build` (static site in `out/`), `npm run typecheck`, `npm test` (Fork Card parser, schedule rules), `npm run schedule`.

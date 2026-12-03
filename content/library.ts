@@ -10,6 +10,8 @@ export const library: LibraryWorld[] = [
   { code: "BP4", status: "in-the-works", tiers: ["casual"], title: "The dancing plague", place: "Strasbourg", year: "1518", perspective: "A town physician", era: "1400-1800", region: "europe", kind: "crisis" },
   { code: "T7F", status: "in-the-works", tiers: ["casual"], title: "The Inca relay road", place: "Andes", year: "about 1500", perspective: "A relay runner carrying a knotted khipu", era: "1400-1800", region: "americas", kind: "exchange" },
   { code: "CU3", status: "in-the-works", tiers: ["casual"], title: "The Emu War", place: "Campion, WA", year: "1932", perspective: "A wheat farmer as soldiers arrive", era: "1800-1975", region: "oceania", kind: "contest" },
+  { code: "AJ5", status: "in-the-works", tiers: ["casual"], title: "The unfinished hall", place: "Ajanta", year: "about 477 CE", perspective: "A painter's apprentice as the patrons leave", era: "500bce-500", region: "south-asia", kind: "art" },
+  { code: "SY9", status: "in-the-works", tiers: ["casual"], title: "A shadow at noon", place: "Alexandria", year: "about 240 BCE", perspective: "A copyist working for the librarian Eratosthenes", era: "500bce-500", region: "africa", kind: "ideas" },
 ];
 
 /** Season 1 opens on a Monday. Daily worlds change at 00:00 UTC. */

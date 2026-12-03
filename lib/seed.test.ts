@@ -48,3 +48,28 @@ test("every seed rules out scapegoating and tells Mythic to separate the record 
   assert.match(buildSeed(ep, base, url), /Blaming or turning a crowd against a group of people never helps/);
   assert.match(buildSeed(ep, { ...base, tier: "mythic" }, url), /really happened anyway, say so/);
 });
+
+test("A world without a disaster tracks its own pressure and keeps the record's gaps open", async () => {
+  const { ajanta } = await import("../content/episodes/painters-of-ajanta-477.ts");
+  const s = buildSeed(ajanta, defaultConfig(ajanta), url);
+  assert.ok(s.includes(`items · ${ajanta.pressure}.`));
+  assert.match(s, /Open in the record/);
+  for (const g of ajanta.gaps!) assert.ok(s.includes(g));
+  assert.match(buildSeed(ep, base, url), /how far the danger has spread/);
+  assert.doesNotMatch(buildSeed(ep, base, url), /Open in the record/);
+});
+
+test("Every world's moves and ambition labels fit the play window (no longer than JR6's)", async () => {
+  const { ajanta } = await import("../content/episodes/painters-of-ajanta-477.ts");
+  const { measureOfTheEarth } = await import("../content/episodes/measure-of-the-earth-240bce.ts");
+  for (const w of [ep, ajanta, measureOfTheEarth]) {
+    for (const m of w.moments.flatMap((x) => x.moves ?? [])) assert.ok(m.text.length <= 62, `${w.code}: ${m.text}`);
+    assert.ok(w.ambitions.reduce((n, a) => n + a.label.length, 0) <= 64, `${w.code}: ambition labels`);
+  }
+});
+
+test("The seed leaves the player's gender unset and makes vague actions wait for a how", () => {
+  const s = buildSeed(ep, base, url);
+  assert.match(s, /never assume them/);
+  assert.match(s, /do not resolve it yet: ask once how exactly/);
+});

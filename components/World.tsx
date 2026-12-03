@@ -152,7 +152,7 @@ export function World({ ep }: { ep: Episode }) {
                 <p style={{ marginTop: 24 }}><a className="link" href={first.url} target="_blank" rel="noopener noreferrer">Read {first.source.replace(/,.*$/, "")}</a></p>
               </div>
               <figure className="span-6 start-7 papers ui ui-sources">
-                {ep.dispatches.map((d) => <Source key={d.source} d={d} />)}
+                {ep.dispatches.map((d, i) => <Source key={i} d={d} />)}
                 <dl className="outcome ui ui-outcome">
                   {ep.outcome.map((o) => (<div key={o.label}><dd>{o.value}</dd><dt>{o.label}</dt></div>))}
                 </dl>

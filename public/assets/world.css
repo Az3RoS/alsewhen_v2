@@ -360,3 +360,17 @@ a.now__slot:focus-visible { outline: 2px solid var(--red); outline-offset: -2px;
 .af__meta dt { font: 12px var(--font-mono); color: var(--p-muted); }
 .af__meta dd { margin: 0; font-size: var(--t-small); }
 @media (max-width: 639px) { .af { padding: 16px 18px 18px; } .ui .af__body { font-size: 17px; } .af__meta { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
+/* Phone: the play window keeps one height in every tier, moment and move (CLAUDE.md). */
+@media (max-width: 639px) {
+  .ui .pf__row.is-sel .pf__sub { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  #move-l { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .board .sq { height: 112px; min-height: 0; padding: 10px 12px; overflow: hidden; }
+  .board .sq__piece { top: 6px; right: 8px; font-size: 20px; }
+  .board .sq__text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; line-height: 1.25; }
+  .pf__goal { font-size: 15px; }
+}
+/* Phone: the library grows, the board doesn't. Stamps run in two rows that scroll sideways. */
+@media (max-width: 639px) {
+  .ui .stamps { grid-template-columns: none; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: calc((100% - 8px) / 2.3); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: 6px; }
+  .ui .stamp { scroll-snap-align: start; }
+}

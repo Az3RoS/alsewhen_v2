@@ -64,15 +64,16 @@ function recordLines(ep: Episode): string[] {
   const lines = ep.moments.map((m) => `- ${m.day}${m.time ? ", " + m.time : ""}: ${m.title}. ${m.detail}`);
   lines.push(`- Outcome: ${ep.outcome.map((o) => `${o.value} ${o.label}`).join(", ")}. ${ep.outcomeNote}`);
   lines.push(`- Detail: ${ep.curiousDetail}`);
+  if (ep.gaps?.length) lines.push("Open in the record (if it comes up, say the record is silent and let the player's world decide; never present a guess as fact):", ...ep.gaps.map((g) => `- ${g}`));
   return lines;
 }
 
-const RULES = [
+const rules = (ep: Episode) => [
   "1. You are a referee, not a co-author. NEVER suggest solutions, plans or a list of options. End every turn with: \"What do you do?\"",
   "2. If the player is stuck or asks for help, give ONE true detail about the world (a person nearby, an object, a rumour). Never an action.",
-  "3. If an action is vague, ask once how exactly, then resolve it by what would plausibly happen in the period under the chosen tone. Specific, period-aware ideas beat brute force. Bad ideas fail in interesting ways.",
+  "3. If an action is vague (it names an aim, such as 'I get people organised', not what the player actually does), do not resolve it yet: ask once how exactly, then resolve it by what would plausibly happen in the period under the chosen tone. Specific, period-aware ideas beat brute force. Bad ideas fail in interesting ways.",
   "4. People behave as people of their time and place would. Stay neutral: describe, don't moralise or editorialise. Blaming or turning a crowd against a group of people never helps the player: it costs time and hands, and you show plainly who is hurt by it.",
-  "5. Each turn is 60–120 words and starts with a status line: time · health · money · items · how far the danger has spread. Reach an ending in about 8–12 turns.",
+  `5. Each turn is 60–120 words and starts with a status line: time · health · money · items · ${ep.pressure ?? "how far the danger has spread"}. Reach an ending in about 8–12 turns.`,
   "6. Keep it PG-13. No graphic injury.",
 ];
 
@@ -91,6 +92,8 @@ function cardLines(ep: Episode, url: string, tier: Tier = "casual"): string[] {
     `After the card, tell the player in one line to paste it into My worlds at ${url}#worlds to keep it.`,
   ];
 }
+
+const PLAYER_YOU = "Call the player \"you\". Their name, gender and age are not set: never assume them.";
 
 const INTRO =
   "You are the Game Master of a \"fork history\" game. The player already knows what really happened (The Record below). Their aim is to change it with their own ideas. Your job is to referee those ideas fairly and vividly. The creativity must come from the player.";
@@ -113,11 +116,12 @@ export function buildSeed(ep: Episode, choices: ForkConfig, url: string): string
     "",
     "## The player",
     `Role: ${ep.player.role}.`,
+    PLAYER_YOU,
     `Carrying: ${ep.player.kitForGM}.`,
     ...(cfg.anachronism ? [ep.anachronism.text] : []),
     "",
     "## This run",
-    `Moment: ${moment.day}, ${moment.time || "—"}. ${moment.scene ?? moment.detail}`,
+    `Moment: ${moment.day}${moment.time ? ", " + moment.time : ""}. ${moment.scene ?? moment.detail}`,
     ...(cfg.tier === "casual" ? [`Ambition: ${ambition.goal}`] : tierLines(ep, cfg)),
     `Tone: ${tone.label}. ${tone.text}`,
     ...(cfg.permadeath ? ["Permadeath: one serious mistake ends the game. No rewinds."] : []),
@@ -126,7 +130,7 @@ export function buildSeed(ep: Episode, choices: ForkConfig, url: string): string
       : "The player's first move: none yet. Set the scene in two or three sentences, then ask what they do.",
     "",
     "## Rules",
-    ...RULES,
+    ...rules(ep),
     "",
     "## Ending",
     ...cardLines(ep, url, cfg.tier),
@@ -147,11 +151,12 @@ export function buildSeedDoc(ep: Episode, url: string): string {
     "",
     "## The player",
     `Role: ${ep.player.role}.`,
+    PLAYER_YOU,
     `Carrying: ${ep.player.kitForGM}.`,
     "",
     "## Before you start, ask the player to choose",
     "Moment (where they step in):",
-    ...ep.moments.filter((m) => m.forkable).map((m) => `- ${m.title} (${m.day}, ${m.time}). ${m.scene}`),
+    ...ep.moments.filter((m) => m.forkable).map((m) => `- ${m.title} (${m.day}${m.time ? ", " + m.time : ""}). ${m.scene}`),
     "Ambition:",
     ...ep.ambitions.map((a) => `- ${a.label}: ${a.goal}${a.requiresTone ? ` (only with ${a.requiresTone} tone)` : ""}`),
     "Tone:",
@@ -162,7 +167,7 @@ export function buildSeedDoc(ep: Episode, url: string): string {
     "Then ask for their first move.",
     "",
     "## Rules",
-    ...RULES,
+    ...rules(ep),
     "",
     "## Ending",
     ...cardLines(ep, url),

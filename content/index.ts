@@ -1,7 +1,11 @@
 import type { Episode } from "./types";
 import { greatFire } from "./episodes/great-fire-of-london-1666";
+import { ajanta } from "./episodes/painters-of-ajanta-477";
+import { measureOfTheEarth } from "./episodes/measure-of-the-earth-240bce";
 
-export const episodes: Episode[] = [greatFire].filter((e) => e.status === "published");
+// Drafts get a page under `npm run dev` only; a production build leaves them out until checked.
+const showDrafts = process.env.NODE_ENV === "development";
+export const episodes: Episode[] = [greatFire, ajanta, measureOfTheEarth].filter((e) => e.status === "published" || showDrafts);
 
 export function getEpisode(slug: string): Episode | undefined {
   return episodes.find((e) => e.slug === slug);
