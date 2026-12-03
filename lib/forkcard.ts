@@ -4,6 +4,8 @@ export interface ForkCard {
   /** The three-character world code, when the card names it ("Alse World JR6"). */
   code: string;
   fork: string;
+  /** Casual, Heroic or Mythic; cards from before tiers have none. */
+  tier: string;
   idea: string;
   outcome: string;
   ingenuity: number | null;
@@ -28,6 +30,7 @@ export function parseForkCard(raw: string): ForkCard | null {
     world: field(text, "World"),
     code: (text.match(/Alse World ([A-Z0-9]{3})\b/i)?.[1] ?? "").toUpperCase(),
     fork: field(text, "Fork"),
+    tier: field(text, "Tier"),
     idea: field(text, "Your idea"),
     outcome: field(text, "Outcome"),
     ingenuity: score(text, "Ingenuity"),

@@ -151,7 +151,33 @@ export const greatFire: Episode = {
   ],
 
 
+  // Heroic and Mythic are drafts: not yet playtested, so content/library.ts still lists JR6 as Casual only.
+  heroic: {
+    goal: "Keep the fire away from the river front: Thames Street's warehouses still stand at dawn on Monday.",
+    pieces: ["rook", "bishop"],
+    fixedFacts: [
+      "A strong wind blows from the east all of Sunday.",
+      "After a dry summer, the lanes are timber houses, and the river front holds stores of oil, tallow and pitch.",
+      "The Lord Mayor holds back from pulling down houses without their owners' consent.",
+    ],
+    opposition: [
+      "Householders refuse to see their houses pulled down unless someone pays.",
+      "People save their own goods first, and carts block the narrow lanes.",
+      "Boatmen charge what the night will bear.",
+    ],
+  },
+  mythic: {
+    momentId: "mayor",
+    goal: "Change how London meets fire, not only on this night.",
+    until: "1716",
+    fixedFacts: [
+      "A strong wind blows from the east all of Sunday.",
+      "The Lord Mayor holds back from pulling down houses without their owners' consent.",
+    ],
+  },
+
   toVerify: [
+    "Heroic and Mythic fixed facts: east wind through Sunday; the Lord Mayor's reluctance without owners' consent",
     "London Gazette No. 85 excerpt: exact wording and spelling",
     "Pepys 2 Sept quote of the Lord Mayor: exact wording",
     "Farriner's bakery as the origin, around 1 AM on 2 Sept",

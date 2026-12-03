@@ -4,14 +4,11 @@ import { useEffect, useState } from "react";
 import type { LibraryWorld, Tier } from "@/content/types";
 import { TIER } from "@/content/library";
 import { firstOpenings, openOn, type Day } from "@/lib/schedule";
-import { Diamond } from "@/components/PlayFrame";
+import { Marks } from "@/components/Marks";
 
 const fmt = (d: string) => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
 const today = () => new Date().toISOString().slice(0, 10);
 
-export function Marks({ n }: { n: number }) {
-  return <span className="marks" aria-label={`Difficulty ${n} of 3`}>{[1, 2, 3].map((i) => <span key={i} className={i <= n ? "is-on" : ""}><Diamond size={9} /></span>)}</span>;
-}
 
 /** What is open now, by tier. Before the season (or past the dealt schedule) the daily slot shows a preview world. */
 export function Now({ lib, days, opensOn, base, built }: { lib: LibraryWorld[]; days: Day[]; opensOn: string; base: string; built: string }) {
@@ -24,7 +21,7 @@ export function Now({ lib, days, opensOn, base, built }: { lib: LibraryWorld[]; 
   const first = firstOpenings(opensOn);
   const slot = (tier: Tier, w: LibraryWorld | undefined, note: string) => {
     const t = TIER[tier];
-    const href = w?.slug ? `${base}/worlds/${w.slug}/#play` : undefined;
+    const href = w?.slug ? `${base}/worlds/${w.slug}/${tier === "casual" ? "" : `?tier=${tier}`}#play` : undefined;
     const body = (
       <>
         <span className="now__top"><b>{tier === "casual" ? "Today" : tier === "heroic" ? "This week" : "This month"}</b><span>{t.label}</span><Marks n={t.marks} /></span>

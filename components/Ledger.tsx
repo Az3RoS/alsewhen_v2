@@ -23,7 +23,7 @@ export function Ledger({ lib, base }: { lib: LibraryWorld[]; base: string }) {
       <ol className="ledger__last" aria-label="Latest entries">
         {recent.length ? recent.map((r) => (
           <li key={r.id} className="ledger__e">
-            <span className="pf__mono">Alse World {r.worldCode} · {new Date(r.startedAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span>
+            <span className="pf__mono">Alse World {r.worldCode}{r.tier && r.tier !== "casual" ? ` · ${r.tier === "heroic" ? "Heroic" : "Mythic"}` : ""} · {new Date(r.startedAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span>
             <span className="run__idea">{r.card?.idea ?? `${r.moment} · ${r.ambition}`}</span>
             {href(r.worldCode) && <a className="link" href={href(r.worldCode)}>{r.card ? "See the card" : "File its Fork Card"}</a>}
           </li>

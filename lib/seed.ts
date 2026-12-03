@@ -1,6 +1,7 @@
-import type { Episode, Tone } from "@/content/types";
+import type { Episode, Tier, Tone } from "@/content/types";
 
 export interface ForkConfig {
+  tier: Tier;
   momentId: string;
   ambitionId: string;
   tone: Tone;
@@ -17,6 +18,7 @@ export const TONES: { id: Tone; label: string; text: string }[] = [
 
 export function defaultConfig(ep: Episode): ForkConfig {
   return {
+    tier: "casual",
     momentId: ep.moments.find((m) => m.forkable)!.id,
     ambitionId: (ep.ambitions.find((a) => a.default) ?? ep.ambitions[0]).id,
     tone: "balanced",
@@ -24,6 +26,38 @@ export function defaultConfig(ep: Episode): ForkConfig {
     permadeath: false,
     move: "",
   };
+}
+
+export const TIER_LABEL: Record<Tier, string> = { casual: "Casual", heroic: "Heroic", mythic: "Mythic" };
+
+/** Tiers this world has content for. Casual always. */
+export const tiersOf = (ep: Episode): Tier[] => ["casual", ...(ep.heroic ? ["heroic" as const] : []), ...(ep.mythic ? ["mythic" as const] : [])];
+
+/** The choices a tier locks: Heroic forces permadeath and no anachronism; Mythic also forces its moment, Realism and your own move. */
+export function applyTier(ep: Episode, cfg: ForkConfig): ForkConfig {
+  if (cfg.tier === "heroic" && ep.heroic) return { ...cfg, permadeath: true, anachronism: false };
+  if (cfg.tier === "mythic" && ep.mythic) return { ...cfg, momentId: ep.mythic.momentId, tone: "realism", permadeath: true, anachronism: false };
+  return { ...cfg, tier: "casual" };
+}
+
+function tierLines(ep: Episode, cfg: ForkConfig): string[] {
+  if (cfg.tier === "heroic" && ep.heroic) return [
+    "Tier: Heroic.",
+    `Goal (met or missed, nothing between): ${ep.heroic.goal}`,
+    "Keep these facts true whatever the player does:",
+    ...ep.heroic.fixedFacts.map((f) => `- ${f}`),
+    "These people act on their own interests, and against the player when it suits them:",
+    ...ep.heroic.opposition.map((o) => `- ${o}`),
+    "Reach an ending in about 12–16 turns (this replaces the length in rule 5).",
+  ];
+  if (cfg.tier === "mythic" && ep.mythic) return [
+    "Tier: Mythic. One try: no undo, no rewinds, no second attempt in this game.",
+    `Goal: ${ep.mythic.goal}`,
+    "Keep these facts true whatever the player does:",
+    ...ep.mythic.fixedFacts.map((f) => `- ${f}`),
+    `When the fire is over, follow the player's fork forward to ${ep.mythic.until} in three to five jumps, one short paragraph each, going only as far as their choices plausibly reach. Then print the card.`,
+  ];
+  return [];
 }
 
 function recordLines(ep: Episode): string[] {
@@ -42,12 +76,13 @@ const RULES = [
   "6. Keep it PG-13. No graphic injury.",
 ];
 
-function cardLines(ep: Episode, url: string): string[] {
+function cardLines(ep: Episode, url: string, tier: Tier = "casual"): string[] {
   return [
     "When the game ends, print this card exactly, filling in the brackets:",
     "=== ALSEWHEN · FORK CARD ===",
     `World: Alse World ${ep.code} · ${ep.title} (${ep.context.year})`,
-    "Fork: [moment] · [ambition] · [tone and twists]",
+    `Tier: ${TIER_LABEL[tier]}`,
+    "Fork: [moment] · [ambition or goal] · [tone and twists]",
     "Your idea: [the player's single best idea, under 20 words, in their spirit]",
     "Outcome: [one line: what happened to the place and to the player]",
     "Verdict (for fun): Ingenuity [x/5] · Plausibility [x/5] · Divergence [x/5]",
@@ -61,7 +96,8 @@ const INTRO =
   "You are the Game Master of a \"fork history\" game. The player already knows what really happened (The Record below). Their aim is to change it with their own ideas. Your job is to referee those ideas fairly and vividly. The creativity must come from the player.";
 
 /** Prompt copied from the episode page, with the player's choices filled in. */
-export function buildSeed(ep: Episode, cfg: ForkConfig, url: string): string {
+export function buildSeed(ep: Episode, choices: ForkConfig, url: string): string {
+  const cfg = applyTier(ep, choices);
   const moment = ep.moments.find((m) => m.id === cfg.momentId)!;
   const ambition = ep.ambitions.find((a) => a.id === cfg.ambitionId)!;
   const tone = TONES.find((t) => t.id === cfg.tone)!;
@@ -82,7 +118,7 @@ export function buildSeed(ep: Episode, cfg: ForkConfig, url: string): string {
     "",
     "## This run",
     `Moment: ${moment.day}, ${moment.time || "—"}. ${moment.scene ?? moment.detail}`,
-    `Ambition: ${ambition.goal}`,
+    ...(cfg.tier === "casual" ? [`Ambition: ${ambition.goal}`] : tierLines(ep, cfg)),
     `Tone: ${tone.label}. ${tone.text}`,
     ...(cfg.permadeath ? ["Permadeath: one serious mistake ends the game. No rewinds."] : []),
     move
@@ -93,7 +129,7 @@ export function buildSeed(ep: Episode, cfg: ForkConfig, url: string): string {
     ...RULES,
     "",
     "## Ending",
-    ...cardLines(ep, url),
+    ...cardLines(ep, url, cfg.tier),
     "",
     "Begin.",
   ].join("\n");

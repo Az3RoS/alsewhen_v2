@@ -71,6 +71,10 @@ export interface Episode {
   allowedTones: Tone[];
   anachronism: { label: string; text: string };
   hints: string[];
+  /** Heroic: one stated goal, two pieces on the board, fixed facts the referee keeps true, people who push back. */
+  heroic?: { goal: string; pieces: [Piece, Piece]; fixedFacts: string[]; opposition: string[] };
+  /** Mythic: one turning point, your own move only, one try; the referee follows the fork forward to `until`. */
+  mythic?: { momentId: string; goal: string; until: string; fixedFacts: string[] };
   /** Facts in this file that still need checking against a primary or reputable source. */
   toVerify: string[];
 }

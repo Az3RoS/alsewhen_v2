@@ -32,7 +32,7 @@ Companion to [ADR-001](./ADR-001-world-seeds.md). This document changes as we le
 | :--- | :--- |
 | Nav | The wordmark; Play, Sources, Worlds; the one main action "Start this world" |
 | Hero (`centred`) | The compass lattice as a banner behind: pill (world name and year), h1 "Let’s play a game of *ripples*. Alternatives. Divergences." (the client's own words), the lead naming the category, two buttons, then the **world card**: Era, Place and You are, large, and the four forkable moments on the fork line |
-| Play (`#play`), "Make your move, Grandmaster." | One window: the record as a timeline (history dotted, your fork solid red) on the left. On the right: your ambition; the **opening board**, four authored moves as chess squares (queen, rook, bishop, knight) where your piece glides to the one you pick, a knight in an L; "Play your own move" swaps the board for a text box; the rules; **your line** in move notation; Start. Starting copies the seed, saves the game to My worlds, and swaps your line for links: ChatGPT and Claude open with the seed filled in, Gemini and Copilot take a paste |
+| Play (`#play`), "Make your move, Grandmaster." | One window. Across the top of the record, the **tier switch** (Casual, Heroic, Mythic; a tier the world has no content for says "Not written yet"; `?tier=heroic` opens one from the hub). **Heroic** swaps the ambition for its stated goal, closes two squares on the board, and locks Permadeath on and the anachronism off. **Mythic** locks the moment, Realism, Permadeath and your own move. The window keeps one height in every tier and state. Then: the record as a timeline (history dotted, your fork solid red) on the left. On the right: your ambition; the **opening board**, four authored moves as chess squares (queen, rook, bishop, knight) where your piece glides to the one you pick, a knight in an L; "Play your own move" swaps the board for a text box; the rules; **your line** in move notation; Start. Starting copies the seed, saves the game to My worlds, and swaps your line for links: ChatGPT and Claude open with the seed filled in, Gemini and Copilot take a paste |
 | Sources (`#archive`) | The London Gazette set as printed in 1666 (masthead, rules, a hatched factotum initial, the long ſ shown on screen with plain text for screen readers) and a page from a printed edition of Pepys's diary, plus what the fire left behind |
 | Why play | The dealt moment (`word-highlight`) |
 | Season 1 (`#worlds`) | **My worlds** (left): games played, forks filed, weeks in a row, the season's stamps (played, open, the next one with a countdown, then by date), and the latest game with "Add my Fork Card" (or "Add a Fork Card" for a game played elsewhere; the card's world code files it), "Paste from clipboard" and "Copy my result". **Leaderboard** (right): your best fork, then Most ingenious, Most plausible and Biggest divergence, each filled only by checked cards |
@@ -56,7 +56,9 @@ Six rules, kept short on purpose:
 5. 60–120 words per turn with a status line first. End in about 8–12 turns.
 6. PG-13.
 
-The Fork Card labels its scores "Verdict (for fun)". The scores are never used for ranking.
+The Fork Card labels its scores "Verdict (for fun)". The scores are never used for ranking. The card carries a `Tier:` line.
+
+**Tiers in the seed.** Casual sends the ambition. Heroic sends its goal (met or missed), the world's fixed facts, the people who push back, and 12–16 turns. Mythic sends its goal, its fixed facts, "one try", and asks the referee to follow the fork forward to a set year in three to five jumps before the card. Rule 1 (never suggest) holds in every tier; `lib/seed.test.ts` checks it.
 
 ## 5. Content policy
 

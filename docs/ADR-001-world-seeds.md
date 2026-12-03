@@ -30,6 +30,8 @@ Constraints (unchanged): £0/month; no servers, databases or paid model calls; p
    | **Mythic** | Last Saturday of each month | One turning point, your own move only, all rules locked, one try; the referee runs the consequences decades forward |
 
    In every tier the AI still never suggests a move. Difficulty comes from rules and resistance, not from taking help away.
+
+   A world's file holds its Heroic content (goal, the two pieces left on the board, fixed facts, opposition) and its Mythic content (the moment, goal, the year the aftermath runs to, fixed facts). JR6 has both as drafts. `content/library.ts` lists a tier for scheduling only once it has been playtested, so JR6 stays Casual-only there for now.
 7. **Worlds repeat, by rule.** A world is checked once and played many times. A daily world never returns within 7 days. The Heroic is a world from another week, never one of that week's dailies. The Mythic can be any earlier world. Each world lists the tiers it has been written and playtested for.
 8. **The schedule is dealt, not drawn live.** `lib/schedule.ts` deals days in order, so every player gets the same world on the same day:
    * Hard rules: no daily repeat within 7 days; never the same era or region two days running; at most one crisis world a week.

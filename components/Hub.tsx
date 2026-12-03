@@ -4,7 +4,8 @@ import type { Tier } from "@/content/types";
 import type { Day } from "@/lib/schedule";
 import { openOn } from "@/lib/schedule";
 import { Wordmark, Lattice, ARROW } from "@/components/World";
-import { Now, Marks } from "@/components/Now";
+import { Now } from "@/components/Now";
+import { Marks } from "@/components/Marks";
 import { Ledger } from "@/components/Ledger";
 import { Diamond } from "@/components/PlayFrame";
 

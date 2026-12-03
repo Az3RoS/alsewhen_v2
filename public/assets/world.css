@@ -319,3 +319,30 @@ a.now__slot:focus-visible { outline: 2px solid var(--red); outline-offset: -2px;
   #ledger .tiers { display: none; }
   .ui .ledger__last { min-height: 216px; grid-template-rows: repeat(3, 72px); }
 }
+
+/* ---- tiers in the play window: Casual, Heroic, Mythic ---- */
+.pf__tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--ink-24); }
+.pf__tier { appearance: none; font: inherit; color: var(--p-ink); background: transparent; border: 0; cursor: pointer; min-height: 48px; padding: 0 20px; display: flex; align-items: center; gap: 10px; text-align: left; }
+.pf__tier + .pf__tier { border-left: 1px solid var(--ink-12); }
+.pf__tier span:not(.marks):not(.marks *) { font-family: var(--font-display); font-size: 18px; font-style: italic; }
+.pf__tier small { margin-left: auto; font: 12px var(--font-mono); color: var(--p-muted); }
+.pf__tier[aria-checked="true"] { background: var(--p-ink); color: var(--paper-2); }
+.pf__tier[aria-checked="true"] .marks .dmd { color: color-mix(in oklab, var(--paper-2) 35%, transparent); }
+.pf__tier[aria-checked="true"] .marks .is-on .dmd { color: #e0514f; }
+.pf__tier:disabled { cursor: default; color: var(--p-muted); }
+.pf__tier:not(:disabled):not([aria-checked="true"]):hover span { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.pf__goal { margin: 0; min-height: 44px; display: flex; align-items: center; padding: 6px 12px; border-left: 2px solid var(--red); font-family: var(--font-display); font-size: 16px; line-height: 1.35; }
+.sq:disabled { cursor: default; background: repeating-linear-gradient(-45deg, transparent 0 6px, var(--ink-12) 6px 7px), #fbf8f2; }
+.sq:disabled .sq__text { color: var(--p-muted); }
+.sq:disabled:hover .sq__text { text-decoration: none; }
+.own.is-fixed { cursor: default; border: 1.5px solid var(--red); }
+.own.is-fixed .sq__piece { color: var(--red); }
+.pf__chip:disabled { cursor: default; opacity: .72; }
+@media (max-width: 639px) { .pf__tier { padding: 0 10px; gap: 6px; } .pf__tier small { display: none; } .pf__tier span:not(.marks):not(.marks *) { font-size: 16px; } }
+@media (max-width: 639px) {
+  .line { height: 90px; align-content: center; }
+  .pf__open { gap: 10px; padding: 14px 18px 18px; }
+  .line--go { gap: 2px 14px; font-size: 15px; }
+  .pf__open > .pf__field:first-child { min-height: 121px; align-content: start; }
+}
+@media (min-width: 640px) and (max-width: 1023px) { .pf__tier { padding: 0 6px; justify-content: center; } .pf__tier .marks, .pf__tier small { display: none; } .pf__tier span:not(.marks):not(.marks *) { font-size: 16px; } }

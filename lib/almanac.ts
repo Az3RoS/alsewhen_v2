@@ -4,6 +4,8 @@ import type { ForkCard } from "./forkcard";
 export interface Run {
   id: string;
   worldCode: string;
+  /** "casual" when missing: runs from before tiers. */
+  tier?: import("../content/types").Tier;
   startedAt: string; // ISO
   moment: string;
   ambition: string;
