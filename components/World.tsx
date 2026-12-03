@@ -1,11 +1,11 @@
 import type { Episode } from "@/content/types";
-import { BASE_PATH, SITE_URL, planned } from "@/content";
+import { BASE_PATH, SITE_URL, library, SEASON } from "@/content";
 import { leaderboard } from "@/content/leaderboard";
 import { PlayFrame, Diamond } from "@/components/PlayFrame";
 import { WorldsBoard } from "@/components/WorldsBoard";
 
 const MAIN = "Open Portal";
-const ARROW = (
+export const ARROW = (
   <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
     <path className="m-arrow__stem" d="M1 6h8" />
     <path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
@@ -23,7 +23,7 @@ export const Wordmark = () => (
 );
 
 /** The compass lattice from the brand card, drawn once and tiled. */
-const Lattice = () => (
+export const Lattice = () => (
   <svg className="lattice" aria-hidden="true" focusable="false">
     <defs>
       <pattern id="lattice" width="200" height="200" patternUnits="userSpaceOnUse">
@@ -41,6 +41,8 @@ const Lattice = () => (
   </svg>
 );
 
+const seasonDay = new Date(SEASON.opensOn + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long" });
+
 export function World({ ep }: { ep: Episode }) {
   const pageUrl = `${SITE_URL}${BASE_PATH}/worlds/${ep.slug}/`;
   const [gazette, diary] = ep.dispatches;
@@ -54,7 +56,7 @@ export function World({ ep }: { ep: Episode }) {
       <header className="nav nav--split">
         <div className="wrap nav__bar">
           <a className="skip-link" href="#top">Skip to content</a>
-          <a className="nav__logo" href="#top" aria-label="alsewhen, home"><Wordmark /></a>
+          <a className="nav__logo" href={`${BASE_PATH}/`} aria-label="alsewhen, all worlds"><Wordmark /></a>
           <nav className="nav__links" aria-label="Main">
             <div className="nav__item"><a className="nav__link" href="#play">Play</a></div>
             <div className="nav__item"><a className="nav__link" href="#archive">Sources</a></div>
@@ -148,10 +150,10 @@ export function World({ ep }: { ep: Episode }) {
         <section className="section" id="worlds" aria-labelledby="worlds-h">
           <div className="wrap">
             <div className="grid">
-              <h2 id="worlds-h" className="span-6">Season 1. <span className="muted">Your worlds.</span></h2>
-              <p className="span-6 start-7">A new Alse World opens every week. Play it, paste your Fork Card back here, and send your best fork in for the leaderboard.</p>
+              <h2 id="worlds-h" className="span-6">{SEASON.name}. <span className="muted">Your worlds.</span></h2>
+              <p className="span-6 start-7">From {seasonDay}, a new Alse World opens every day. Play it, paste your Fork Card back here, and send your best fork in for the leaderboard.</p>
             </div>
-            <WorldsBoard ep={ep} planned={planned} board={leaderboard} pageUrl={pageUrl} />
+            <WorldsBoard ep={ep} others={library.filter((w) => w.code !== ep.code)} board={leaderboard} pageUrl={pageUrl} />
           </div>
         </section>
       </main>
@@ -168,7 +170,7 @@ export function World({ ep }: { ep: Episode }) {
           <div className="closing__links">
             <div className="grid">
               <div className="span-12 footer__cols">
-                <div className="footer__col"><h3>Play</h3><ul><li><a href="#top">{name}</a></li><li><a href="#worlds">My worlds</a></li></ul></div>
+                <div className="footer__col"><h3>Play</h3><ul><li><a href={`${BASE_PATH}/`}>All worlds</a></li><li><a href="#worlds">My worlds</a></li></ul></div>
                 <div className="footer__col"><h3>Read</h3><ul><li><a href="#archive">Sources</a></li><li><a href="#statement">Why play</a></li></ul></div>
               </div>
             </div>

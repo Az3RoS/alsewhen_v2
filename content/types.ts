@@ -75,15 +75,29 @@ export interface Episode {
   toVerify: string[];
 }
 
-export interface PlannedWorld {
+/** Difficulty a world can be played at: daily Casual, weekly Heroic (bonus), monthly Mythic. */
+export type Tier = "casual" | "heroic" | "mythic";
+/** Era buckets, named by years so no one region's periods label the world's. Nothing after 1975 (the 50-year rule). */
+export type Era = "before-500bce" | "500bce-500" | "500-1400" | "1400-1800" | "1800-1975";
+export type Region = "africa" | "americas" | "east-asia" | "south-asia" | "west-asia" | "europe" | "oceania";
+export type Kind = "crisis" | "invention" | "exchange" | "exploration" | "ideas" | "art" | "contest" | "building";
+
+/** One entry in the world library. The schedule draws only on worlds that are playable. */
+export interface LibraryWorld {
   code: string;
-  /** The author's planned opening date (YYYY-MM-DD). */
-  opensOn: string;
+  title: string;
   place: string;
   year: string;
-  region: string;
+  /** Who the player is: a role, never a named real person. */
   perspective: string;
-  title: string;
+  era: Era;
+  region: Region;
+  kind: Kind;
+  /** Tiers this world has been written and playtested for. Casual always comes first. */
+  tiers: Tier[];
+  status: "playable" | "in-the-works";
+  /** Page slug, once the world has a page. */
+  slug?: string;
 }
 
 /** A Fork Card a person has checked and placed on the board. Only real, submitted cards go here. */

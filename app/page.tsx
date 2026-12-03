@@ -1,12 +1,8 @@
-import type { Metadata } from "next";
-import { BASE_PATH, SITE_URL, episodes } from "@/content";
-import { World } from "@/components/World";
+import days from "@/content/schedule.json";
+import { Hub } from "@/components/Hub";
+import type { Day } from "@/lib/schedule";
 
-const ep = episodes[episodes.length - 1];
-
-// The home page is the latest world; its permanent address is /worlds/<slug>/.
-export const metadata: Metadata = { alternates: { canonical: `${SITE_URL}${BASE_PATH}/worlds/${ep.slug}/` } };
-
+// Built every day just after 00:00 UTC; the page then reads the visitor's own date for what is open.
 export default function Home() {
-  return <World ep={ep} />;
+  return <Hub days={days as Day[]} built={new Date().toISOString().slice(0, 10)} />;
 }

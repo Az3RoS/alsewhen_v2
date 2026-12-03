@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Episode, LeaderEntry, PlannedWorld } from "@/content/types";
+import type { Episode, LeaderEntry, LibraryWorld } from "@/content/types";
 import { addRun, fileCard, onAlmanac, readRuns, weekStreak, type Run } from "@/lib/almanac";
 import { parseForkCard, shareText } from "@/lib/forkcard";
 import { Diamond } from "@/components/PlayFrame";
@@ -12,18 +12,10 @@ const CATEGORIES: { id: LeaderEntry["category"]; label: string; key: "ingenuity"
   { id: "divergent", label: "Biggest divergence", key: "divergence" },
 ];
 
-const day = (iso: string) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
-function until(iso: string, now: number) {
-  const ms = new Date(iso + "T00:00:00Z").getTime() - now;
-  if (ms <= 0) return "Opens today";
-  const d = Math.floor(ms / 864e5), h = Math.floor((ms % 864e5) / 36e5);
-  return `Opens in ${d}d ${h}h`;
-}
 const dots = (n: number | null) => (n === null ? "" : "◆".repeat(n) + "◇".repeat(5 - n));
 
-export function WorldsBoard({ ep, planned, board, pageUrl }: { ep: Episode; planned: PlannedWorld[]; board: LeaderEntry[]; pageUrl: string }) {
+export function WorldsBoard({ ep, others, board, pageUrl }: { ep: Episode; others: LibraryWorld[]; board: LeaderEntry[]; pageUrl: string }) {
   const [runs, setRuns] = useState<Run[]>([]);
-  const [now, setNow] = useState<number | null>(null);
   const [pasting, setPasting] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
   const [error, setError] = useState("");
@@ -32,17 +24,13 @@ export function WorldsBoard({ ep, planned, board, pageUrl }: { ep: Episode; plan
   useEffect(() => {
     const load = () => setRuns(readRuns());
     load();
-    setNow(Date.now());
-    const t = setInterval(() => setNow(Date.now()), 60_000);
-    const off = onAlmanac(load);
-    return () => { clearInterval(t); off(); };
+    return onAlmanac(load);
   }, []);
 
   const worldName = `Alse World ${ep.code}`;
   const played = new Set(runs.map((r) => r.worldCode));
   const filed = runs.filter((r) => r.card);
   const streak = weekStreak(runs);
-  const next = planned.find((w) => now !== null && new Date(w.opensOn + "T00:00:00Z").getTime() > now) ?? planned[0];
   const recent = [...runs].reverse().slice(0, 1);
   const mine = filed.filter((r) => r.worldCode === ep.code);
   const best = (key: "ingenuity" | "plausibility" | "divergence") =>
@@ -88,17 +76,17 @@ export function WorldsBoard({ ep, planned, board, pageUrl }: { ep: Episode; plan
           <div><dd>{filed.length}</dd><dt>forks filed</dt></div>
           <div><dd>{streak}</dd><dt>{streak === 1 ? "week" : "weeks"} in a row</dt></div>
         </dl>
-        <ol className="stamps" aria-label="Season 1 worlds">
+        <ol className="stamps" aria-label="Alse Worlds">
           <li className={`stamp ${played.has(ep.code) ? "is-played" : "is-open"}`}>
             <span className="stamp__code">{ep.code} · {ep.context.year}</span>
             <span className="stamp__place">{ep.context.place}</span>
             <span className="stamp__state">{played.has(ep.code) ? <><Diamond size={9} /> Played</> : "Open now"}</span>
           </li>
-          {planned.map((w) => (
-            <li key={w.code} className={`stamp is-locked${w === next ? " is-next" : ""}`}>
+          {others.map((w) => (
+            <li key={w.code} className={`stamp ${played.has(w.code) ? "is-played" : w.status === "playable" ? "is-open" : "is-locked"}`}>
               <span className="stamp__code">{w.code} · {w.year.replace("about ", "c. ")}</span>
               <span className="stamp__place">{w.place}</span>
-              <span className="stamp__state">{w === next && now !== null ? until(w.opensOn, now) : day(w.opensOn)}</span>
+              <span className="stamp__state">{played.has(w.code) ? <><Diamond size={9} /> Played</> : w.status === "playable" ? "Open" : "In the works"}</span>
             </li>
           ))}
         </ol>

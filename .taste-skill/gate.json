@@ -1,34 +1,16 @@
 {
- "start": "2026-12-02T23:24:21.258Z",
- "round": 2,
+ "start": "2026-12-03T00:30:19.954Z",
+ "round": 0,
  "idle": 0,
  "errors": 0,
  "status": "pass",
  "history": [
   {
-   "at": "2026-12-02T23:26:03.101Z",
-   "mode": "manual",
-   "status": "fail",
-   "fails": 2,
-   "round": 1,
-   "reused": false,
-   "stopHookActive": false
-  },
-  {
-   "at": "2026-12-02T23:28:06.427Z",
-   "mode": "manual",
-   "status": "fail",
-   "fails": 1,
-   "round": 2,
-   "reused": false,
-   "stopHookActive": false
-  },
-  {
-   "at": "2026-12-02T23:30:09.783Z",
+   "at": "2026-12-03T00:31:47.507Z",
    "mode": "manual",
    "status": "pass",
    "fails": 0,
-   "round": 2,
+   "round": 0,
    "reused": false,
    "stopHookActive": false
   }
@@ -42,23 +24,19 @@
   "category": "history game played in your own AI",
   "primary": "Open Portal",
   "rounds": 3,
-  "start": "2026-12-02T23:24:21.258Z",
+  "start": "2026-12-03T00:30:19.954Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "roundKey": "8e5a9796c38290e8:bc2c85fa",
- "roundFree": false,
- "idleFree": false,
- "blockKey": null,
- "fp": "42b4b01bec1075fc",
+ "fp": "5816817b5fcbcc1b",
  "page": "out/index.html",
  "found": {
   "fails": [],
   "warns": [
    {
     "check": "scroll-reveal",
-    "where": "section#statement > div.wrap > p.mo-wh__text \"Any AI can tell you how the Great Fire e\"",
-    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "where": "section#anon > div.wrap > p.mo-wh__text \"Before the first word and after the last\"",
+    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(14) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
     "widths": [
      1440,
@@ -78,11 +56,33 @@
    },
    {
     "check": "copy-headings",
-    "where": "h2#play-h \"Make your move, Grandmaster.\"",
-    "msg": "\"Make your move, Grandmaster.\" names no product, part, place or section (the one brand line a page may have)",
+    "where": "h2#ledger-h \"The Ledger of Almost.\"",
+    "msg": "\"The Ledger of Almost.\" names no product, part, place or section (the one brand line a page may have)",
     "fix": "name the thing in every heading: the product, a part, the place or a section noun",
     "widths": [
      1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--centred / section#season",
+    "msg": "174px between these sections, -42% against the median 303px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#ledger / footer#contact",
+    "msg": "431px between these sections, +42% against the median 303px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
     ],
     "from": "consistency"
    },
@@ -98,8 +98,8 @@
    },
    {
     "check": "nav-labels",
-    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(1) > a.nav__link \"Play\"",
-    "msg": "\"Play\" opens a section headed \"Make your move, Grandmaster.\"",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(1) > a.nav__link \"Today\"",
+    "msg": "\"Today\" opens a section headed \"Let’s play a game of ripples. Alternatives. Diverg\"",
     "fix": "name each nav link after the heading of the section it opens",
     "widths": [
      1440
@@ -137,6 +137,16 @@
     "from": "consistency"
    },
    {
+    "check": "section-air",
+    "where": "section#ledger \"The Ledger of Almost.Every portal you op\"",
+    "msg": "the content fills 52.1% of the section's height (469 of 900px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
     "check": "nav",
     "where": "header.nav.nav--split > div.wrap.nav__bar > button.nav__toggle",
     "msg": "the nav is lopsided: its last item ends 13px inside the content's edge (366px), while its first starts on the other edge",
@@ -147,70 +157,10 @@
     "from": "consistency"
    },
    {
-    "check": "cut-text",
-    "where": "div.wb > div.wb__col.ui:nth-of-type(2) > div.board__row.board__row--you > span.board__idea \"Your best fork shows here once you file \"",
-    "msg": "clamped to 1 lines",
-    "fix": "give the text room: no overflow clipping a line, no line past its box",
-    "widths": [
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "section-gaps",
-    "where": "main#top > section.hero.hero--centred / section#play",
-    "msg": "114px between these sections, -45% against the median 209px",
-    "fix": "use one gap between sections (all within 25% of each other)",
-    "widths": [
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "section-gaps",
-    "where": "section#worlds / footer#contact",
-    "msg": "265px between these sections, +27% against the median 209px of gaps at a change of ground",
-    "fix": "use one gap between sections (all within 25% of each other)",
-    "widths": [
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "proximity",
-    "where": "section#archive > div.wrap > div.grid > figure.span-6.start-7 \"Sources from 1666 The official newspaper\"",
-    "msg": "stacked at this width, the visual starts 23px under the text and buttons above it (\"Sources from 1666 The official\"): it reads glued to them",
-    "fix": "give the stacked split the section's own gap between text and visual (40px or more on a phone)",
-    "widths": [
-     390
-    ],
-    "from": "consistency"
-   },
-   {
     "check": "fade-cut",
-    "where": "ol.pf__rows > li.pf__row:nth-of-type(5) > button.pf__btn > span.pf__when \"Thu 6 Sep\"",
-    "msg": "a line of figure.pf.ui fades out under its edge (\"Thu 6 Sep\"): drawn at a fraction of #666058 on #f0ebe1, half-erased",
+    "where": "ol.span-6.start-7 > li.lib__w:nth-of-type(1) > a > span.lib__state \"Playable\"",
+    "msg": "a line of ol.span-6.start-7 fades out under its edge (\"Playable\"): drawn at a fraction of #b8141c on #f6f2ea, half-erased",
     "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
-    "widths": [
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "fade-cut",
-    "where": "div.wb__col.ui:nth-of-type(1) > ol.stamps > li.stamp:nth-of-type(7) > span.stamp__place \"Campion, WA\"",
-    "msg": "a line of div.wb__col.ui:nth-of-type(1) fades out under its edge (\"Campion, WA\"): drawn at a fraction of #666058 on #fbf8f2, half-erased",
-    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
-    "widths": [
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "empty-area",
-    "where": "section#archive \"Sources from 1666\"",
-    "msg": "37% of the section is empty: 560px under its last (dl.outcome.ui), in its 1491px of rows (WARN over 35%, FAIL over 50%)",
-    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
     "widths": [
      390
     ],
@@ -228,12 +178,12 @@
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 97,
+   "consistency": 83,
    "layout": 4
   }
  },
  "open": [],
  "waived": [],
- "warnCount": 17,
- "at": "2026-12-02T23:30:09.783Z"
+ "warnCount": 14,
+ "at": "2026-12-03T00:31:47.507Z"
 }

@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "17 5 * * *" # daily rebuild so scheduled episodes go live
+    - cron: "7 0 * * *" # daily rebuild just after 00:00 UTC, when the daily world changes
   workflow_dispatch:
 
 permissions:

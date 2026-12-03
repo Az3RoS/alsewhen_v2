@@ -12,9 +12,21 @@ Companion to [ADR-001](./ADR-001-world-seeds.md). This document changes as we le
 6. **Hints are questions, never answers.** The site and the AI may prompt thinking, but neither suggests solutions.
 7. **Quiet design, one bold idea.** The bold element is the timeline where your fork branches off from history. Everything else stays calm.
 
-## 2. Episode page (top to bottom)
+## 2. Pages
 
-The home page shows the latest world; its permanent address is `/worlds/<slug>/`. Each world is named **Alse World** plus a three-character code with at least one digit (Alse World JR6 is the Great Fire of London). One kit hero, then one or two screens per section at 1440x900.
+### The hub (`/`)
+
+| Section | What it holds |
+| :--- | :--- |
+| Nav | The wordmark; Today, Worlds, Ledger; "Open Portal" to today's world |
+| Hero (`centred`) | The lattice banner, a pill with the season and its opening date, the ripples headline and lead, then **what is open now**: three slots, Today (Casual), This week (Heroic) and This month (Mythic), each with its difficulty marks. A slot that has not opened says when it will. Before the season, Today shows a preview world |
+| Season (`#season`) | The three tiers and when they open, and **the library**: every world with its code, title, place and year, region, kind and era, playable or in the works |
+| The Anon | The dealt moment (`word-highlight`): the lore line |
+| Ledger (`#ledger`) | What a Fork Card scores, and **your ledger**: worlds played, forks filed, weeks in a row and the last three entries, each linking back to its world. One fixed height, empty or full |
+| Close and footer | As on a world page |
+
+### A world page (`/worlds/<slug>/`)
+ Each world is named **Alse World** plus a three-character code with at least one digit (Alse World JR6 is the Great Fire of London). One kit hero, then one or two screens per section at 1440x900.
 
 | Section | What it holds |
 | :--- | :--- |
@@ -54,7 +66,11 @@ The Fork Card labels its scores "Verdict (for fun)". The scores are never used f
 * **Sources:** at least two reputable sources per episode, and every primary-source excerpt checked word for word.
 * **Moderation:** a person reviews every submission. There is a takedown link, and requests are handled within 7 days.
 
-## 6. Launch slate (global; facts to verify before writing)
+## 6. The library and the schedule
+
+`content/library.ts` lists every world with its era, region and kind and the tiers it supports. `npm run schedule` deals `content/schedule.json` six weeks ahead under the rules in ADR-001 §8 and refuses if the library is too small. Commit the file. To swap a day by hand, edit its entry; past days never change.
+
+### Launch slate (global; facts to verify before writing)
 
 | World | Place | Year | You are |
 | :--- | :--- | :--- | :--- |
@@ -70,14 +86,14 @@ The slate still needs: South Asia, Southeast Asia, West/Central Africa beyond Ma
 
 ## 7. Operations
 
-* **Cadence:** launch with 6 finished episodes, then one a week. Episodes don't go out of date; the weekly Hall of Chaos digest is the reason to come back.
-* **Per episode (~2.5–3 h):** research and sources (1 h), writing (45 min), playtest 2–3 combinations on 3 AIs (45 min), verification pass (15 min).
+* **Cadence:** a daily Casual world, a Heroic every Saturday, a Mythic on the last Saturday of the month, all from a library that repeats by rule (ADR-001 §6–8). Season 1 needs about 30 checked worlds before it opens on 4 January 2027; after that, a few new worlds a month.
+* **Per Casual world (~3 h):** one perspective and one source, at most 10 facts in `toVerify`, 12 playtest runs (four pieces at three moments). Heroic and Mythic add writing (opposition, fixed facts, aftermath) and their own playtests.
 * **Weekly:** curation (30–45 min) and distribution (2 h). Early on, distribution matters as much as writing.
 * **Before publishing:** `toVerify` is empty, all dispatches are `verified: true`, the seed passes playtests, and placeholder Hall entries are replaced with real creator runs.
 
 ## 8. Quality gate
 
-`gate.mjs` runs the kit's checks in a real browser at 1440 and 390, plus copy lint. Current result: **GATE: PASS** with no waivers. Earlier runs waived:
+`gate.mjs` runs the kit's checks in a real browser at 1440 and 390, plus copy lint. Current result on the hub (3 December 2026): **GATE: PASS** with no waivers, on a second arming: the first three rounds ended with the red underline on two section headings clipped, so those headings now use plain italic. The layout checker is clean at all five sizes on the hub and on the JR6 world page. Earlier runs waived:
 
 * `scroll-reveal` on the footer's "Start this world": the kit's own action bar observes every copy of the main action to hide itself; a browser trace shows only the bar transitions. The finding comes and goes between runs on an unchanged page.
 

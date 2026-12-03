@@ -31,10 +31,14 @@ Decision record: `docs/ADR-001-world-seeds.md`. Product rules: `docs/product-spe
 - "My worlds" lives in the player's browser (`lib/almanac.ts`); nothing about a player leaves their device.
 - The worlds board and the play window keep one height in every state (empty or full, board or own move,
   before or after Start): new content replaces old in place, so a section never outgrows its screen.
+- The home page is the hub (`components/Hub.tsx`): what is open today, this week and this month, the library, your ledger.
+  Daily Casual, Saturday Heroic, last-Saturday Mythic. Worlds repeat by rule and are dealt by `lib/schedule.ts` into
+  `content/schedule.json` (`npm run schedule`; never bend a rule to fit a small library). Every world in `content/library.ts`
+  has an era, region and kind; nothing after 1975; before print, the player is a role, never a named real person.
 - Each forkable moment offers four opening moves (`moves` in the episode file), one per piece: queen goes to
   power, rook goes straight at the problem, bishop works through people, knight jumps somewhere unexpected.
   Moves are actions, never outcomes; "Play your own move" stays available.
 
 ## Commands
 
-`npm run dev`, `npm run build` (static site in `out/`), `npm run typecheck`, `npm test` (Fork Card parser, streak).
+`npm run dev`, `npm run build` (static site in `out/`), `npm run typecheck`, `npm test` (Fork Card parser, schedule rules), `npm run schedule`.
