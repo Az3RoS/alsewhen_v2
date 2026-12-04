@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { Era, Kind, LibraryWorld, Region } from "../content/types";
-import { deal, firstOpenings, openOn } from "./schedule.ts";
+import { deal, firstOpenings, nextOpening, openOn } from "./schedule.ts";
 
 const ERAS: Era[] = ["before-500bce", "500bce-500", "500-1400", "1400-1800", "1800-1975"];
 const REGIONS: Region[] = ["africa", "americas", "east-asia", "south-asia", "west-asia", "europe", "oceania"];
@@ -67,4 +67,12 @@ test("what is open on a day", () => {
 
 test("too small a library is refused, not bent", () => {
   assert.throws(() => deal(lib.slice(0, 3), [], "2027-01-04", "2027-01-31"), /needs more playable worlds/);
+});
+
+test("nextOpening: before the season, then the next Saturday's Heroic", () => {
+  const s = { name: "Season 1", opensOn: "2027-01-04" };
+  assert.equal(nextOpening(s, "2026-12-04"), "Season 1 opens Monday 4 Jan.");
+  assert.equal(nextOpening(s, "2027-01-07"), "A new world tomorrow. The next Heroic opens Saturday 9 Jan, in 2 days.");
+  assert.equal(nextOpening(s, "2027-01-08"), "A new world tomorrow. The next Heroic opens tomorrow.");
+  assert.equal(nextOpening(s, "2027-01-09"), "A new world tomorrow. The next Heroic opens Saturday 16 Jan, in 7 days.");
 });

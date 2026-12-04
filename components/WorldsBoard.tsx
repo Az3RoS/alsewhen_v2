@@ -7,6 +7,7 @@ import { parseForkCard, shareText, type ForkCard } from "@/lib/forkcard";
 import { encodeFork } from "@/lib/forklink";
 import { Diamond } from "@/components/PlayFrame";
 import { REPO_URL } from "@/content";
+import { Feedback } from "@/components/Feedback";
 
 const CATEGORIES: { id: LeaderEntry["category"]; label: string; key: "ingenuity" | "plausibility" | "divergence" }[] = [
   { id: "ingenious", label: "Most ingenious", key: "ingenuity" },
@@ -33,6 +34,9 @@ export function WorldsBoard({ ep, others, board, pageUrl }: { ep: Episode; other
   const [draft, setDraft] = useState("");
   const [error, setError] = useState("");
   const [copied, setCopied] = useState<string | null>(null);
+  // The run whose card was just filed: its slot asks two quick questions, then shows the card stamped.
+  const [asking, setAsking] = useState<string | null>(null);
+  const [stamped, setStamped] = useState<string | null>(null);
 
   const worldName = `Alse World ${ep.code}`;
   const played = new Set(runs.map((r) => r.worldCode));
@@ -53,7 +57,8 @@ export function WorldsBoard({ ep, others, board, pageUrl }: { ep: Episode; other
       const [moment = "", ambition = ""] = card.fork.split("·").map((x) => x.trim());
       const run = addRun({ worldCode: card.code || ep.code, moment, ambition, move: "" });
       fileCard(run.id, card);
-    } else fileCard(id, card);
+      setAsking(run.id);
+    } else { fileCard(id, card); setAsking(id); }
     setPasting(null); setDraft(""); setError("");
   };
   const fromClipboard = async () => {
@@ -118,8 +123,10 @@ export function WorldsBoard({ ep, others, board, pageUrl }: { ep: Episode; other
               <p className="wb__empty">Your latest game lands here when you start a world, ready for its Fork Card.</p>
               <button type="button" className="pf__link" onClick={() => { setPasting("new"); setError(""); }}>Add a Fork Card</button>
             </div>
-          )) : recent.map((r) => (
-            <div key={r.id} className="run">
+          )) : recent.map((r) => asking === r.id ? (
+            <div key={r.id} className="run"><Feedback run={r} onDone={() => { setAsking(null); setStamped(r.id); }} /></div>
+          ) : (
+            <div key={r.id} className={`run${stamped === r.id ? " is-stamped" : ""}`}>
               <div className="run__top"><span className="pf__mono">Alse World {r.worldCode} · {new Date(r.startedAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span><span className="run__fork">{r.moment} · {r.ambition}</span></div>
               {r.card ? (
                 <div className="run__card">

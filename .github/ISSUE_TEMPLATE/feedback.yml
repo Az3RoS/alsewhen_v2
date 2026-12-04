@@ -1,0 +1,24 @@
+name: Feedback
+description: Tell alsewhen how a game went. Everything you send here is public on GitHub.
+title: "Feedback: "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thank you. This issue is public: anyone can read it. Please leave out anything personal."
+  - type: input
+    id: world
+    attributes:
+      label: World
+  - type: input
+    id: companion
+    attributes:
+      label: How it went with your AI companion
+  - type: input
+    id: fun
+    attributes:
+      label: Did you have fun?
+  - type: textarea
+    id: message
+    attributes:
+      label: Anything you want us to know?

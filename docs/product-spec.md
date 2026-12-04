@@ -97,12 +97,16 @@ The slate still needs: South Asia, Southeast Asia, West/Central Africa beyond Ma
 
 A world's board holds only Heroic and Mythic cards that players send in (ADR-001 decision 12). It runs entirely on GitHub; there is no server.
 
-1. **Send.** On a saved Heroic or Mythic card, My worlds shows "Send to the board". It opens the `fork-card` issue form on GitHub with the card filled in. The player adds a handle (24 characters, no links or @names), the category they are proudest of, and ticks consent: the card and handle are public on GitHub as soon as the issue is sent, and on the site once approved.
+1. **Send.** On a saved Heroic or Mythic card, My worlds shows "To the board". It opens the `fork-card` issue form on GitHub with the card filled in. The player adds a handle (24 characters, no links or @names), the category they are proudest of, and ticks consent: the card and handle are public on GitHub as soon as the issue is sent, and on the site once approved.
 2. **Check.** `.github/workflows/board.yml` runs `scripts/board.ts check` on every open and edit. The card must name a world in `content/library.ts`, be Heroic or Mythic, and have its Fork, Idea, Outcome and Verdict parts. The bot comments the result and labels the issue `card:valid` or `card:invalid`.
 3. **Approve.** A person reads the card, then adds the label `card:approved`. The workflow checks the label was added by someone with write access, adds the entry to `content/leaderboard.json` (the same issue twice is one entry), commits to main as the Actions bot, closes the issue with a thank-you and dispatches the deploy workflow.
 4. **Remove.** A player asks by commenting on their issue or opening a new one. A maintainer adds `card:remove` to the original issue; the entry (found by its `issue` number) is deleted and the site redeploys. The issue text stays public on GitHub until the player or a maintainer deletes it.
 
 Labels to create once: `fork-card`, `card:valid`, `card:invalid`, `card:approved`, `card:remove`. Repo settings: Actions workflow permissions "Read and write", Pages source "GitHub Actions", and the default branch must accept pushes from the Actions bot. The board shows the handle and the card's idea, says players sent them in, and says how to ask for removal.
+
+## After a card is filed
+
+Saving a Fork Card in My worlds asks two optional questions in the card's own slot, one at a time, then shows the card again with a short stamp: "How was it with your AI?" (Fought, Quarrelled, Reasoned, Brainstormed, Ignored it) and "Did you have fun?" (Not at all, Not really, Ya, a bit, Yes, of course, You bet). Each is a five-step slider; Skip is always there. The answers are kept with the run in this browser (`Run.feel`) and the ledger shows them back ("Mostly brainstormed with your AI"). The last step says what opens next and offers "Leave us a note": sending opens the public `feedback` issue form on GitHub with the answers and note filled in. Nothing is sent unless the player presses Send. Label to create once: `feedback`.
 
 ## 8. Quality gate
 

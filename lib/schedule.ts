@@ -81,3 +81,13 @@ export function firstOpenings(from: string) {
   }
   return { heroic, mythic };
 }
+
+const fmtDay = (d: string) => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "short" });
+
+/** One line on what opens next, by the season's rules (shown after a card is filed). */
+export function nextOpening(season: { name: string; opensOn: string }, today = new Date().toISOString().slice(0, 10)): string {
+  if (today < season.opensOn) return `${season.name} opens ${fmtDay(season.opensOn)}.`;
+  const { heroic } = firstOpenings(iso(time(today) + DAY));
+  const n = Math.round((time(heroic) - time(today)) / DAY);
+  return `A new world tomorrow. The next Heroic opens ${n === 1 ? "tomorrow" : `${fmtDay(heroic)}, in ${n} days`}.`;
+}

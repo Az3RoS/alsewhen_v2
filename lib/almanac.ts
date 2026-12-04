@@ -12,6 +12,8 @@ export interface Run {
   ambition: string;
   move: string;
   card?: ForkCard;
+  /** The player's own answers after filing a card: indexes into AI_FEEL and FUN (components/Feedback.tsx). */
+  feel?: { ai?: number; fun?: number };
 }
 
 const KEY = "alsewhen:almanac";
@@ -39,6 +41,10 @@ export function addRun(r: Omit<Run, "id" | "startedAt">): Run {
 
 export function fileCard(id: string, card: ForkCard) {
   write(readRuns().map((r) => (r.id === id ? { ...r, card } : r)));
+}
+
+export function rateRun(id: string, feel: Run["feel"]) {
+  write(readRuns().map((r) => (r.id === id ? { ...r, feel: { ...r.feel, ...feel } } : r)));
 }
 
 export function onAlmanac(fn: () => void): () => void {

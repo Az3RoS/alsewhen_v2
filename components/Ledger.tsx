@@ -2,6 +2,7 @@
 
 import type { LibraryWorld } from "@/content/types";
 import { useRuns, weekStreak } from "@/lib/almanac";
+import { AI_FEEL } from "@/components/Feedback";
 
 /** The player's own ledger, read from this browser. One fixed-height panel, empty or full; a skeleton until the browser is read. */
 export function Ledger({ lib, base }: { lib: LibraryWorld[]; base: string }) {
@@ -12,11 +13,15 @@ export function Ledger({ lib, base }: { lib: LibraryWorld[]; base: string }) {
   const played = new Set(runs.map((r) => r.worldCode));
   const filed = runs.filter((r) => r.card).length;
   const recent = runs.slice(-3).reverse();
+  // How the player says their games with the AI usually go, from their own answers after filing a card.
+  const feels = runs.map((r) => r.feel?.ai).filter((x): x is number => x !== undefined);
+  const mode = feels.length ? [...feels].sort((a, b) => feels.filter((x) => x === b).length - feels.filter((x) => x === a).length)[0] : undefined;
+  const style = mode === undefined ? "Kept in this browser" : `${feels.length > 1 ? `Mostly ${AI_FEEL[mode].toLowerCase()}` : AI_FEEL[mode]} with your AI`;
   const href = (code: string) => { const w = lib.find((x) => x.code === code); return w?.slug ? `${base}/worlds/${w.slug}/#worlds` : undefined; };
   return (
     <div className="ledger ui ui-ledger" aria-busy={pending}>
       {pending && <span className="sr-only" role="status">Loading your ledger</span>}
-      <div className="wb__head"><h3>Your ledger</h3><span className="pf__mono">Kept in this browser</span></div>
+      <div className="wb__head"><h3>Your ledger</h3><span className="pf__mono ledger__style">{pending ? "Kept in this browser" : style}</span></div>
       <dl className="wb__stats">
         <div><dd>{pending ? bar : <>{played.size}<small>/{lib.length}</small></>}</dd><dt>worlds played</dt></div>
         <div><dd>{pending ? bar : filed}</dd><dt>forks filed</dt></div>
