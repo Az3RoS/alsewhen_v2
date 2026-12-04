@@ -111,9 +111,10 @@ export const greatFire: Episode = {
       source: "The London Gazette, No. 85",
       date: "3–10 September 1666",
       excerpt:
-        "On the second instant, at one of the clock in the Morning, there hapned to break out, a sad and deplorable Fire, in Pudding-lane, neer New Fish-street…",
+        "On the second instant at one of the clock in the Morning there hapned to break out a sad & deplorable Fire, in Pudding-lane neer New Fishstreet…",
       url: "https://www.thegazette.co.uk/London/issue/85/page/1",
-      verified: false,
+      // Checked against the page scan (data.pdf) on 4 Dec 2026; the long s is written as s.
+      verified: true,
     },
     {
       kind: "diary",
@@ -179,7 +180,5 @@ export const greatFire: Episode = {
     ],
   },
 
-  toVerify: [
-    "London Gazette No. 85 excerpt: exact wording and spelling (the Gazette archive could not be reached)",
-  ],
+  toVerify: [],
 };
