@@ -31,6 +31,8 @@ jobs:
         env:
           # Remove this line once a custom domain is set up.
           NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+          # Share and fork links use this origin; change it with the custom domain.
+          NEXT_PUBLIC_SITE_URL: https://${{ github.repository_owner }}.github.io
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
