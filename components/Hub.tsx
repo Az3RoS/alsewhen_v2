@@ -1,4 +1,6 @@
 import { BASE_PATH, library, SEASON } from "@/content";
+import { divergent } from "@/content/divergent";
+import { encodeFork } from "@/lib/forklink";
 import { ERA_LABEL, KIND_LABEL, REGION_LABEL, TIER } from "@/content/library";
 import type { Tier } from "@/content/types";
 import type { Day } from "@/lib/schedule";
@@ -82,6 +84,22 @@ export function Hub({ days, built }: { days: Day[]; built: string }) {
                   return (
                     <li key={w.code} className={`lib__w${w.status === "playable" ? " is-open" : ""}`}>
                       {w.slug ? <a href={`${BASE_PATH}/worlds/${w.slug}/`}>{body}</a> : <div>{body}</div>}
+                    </li>
+                  );
+                })}
+                {divergent.map((d) => {
+                  const parent = library.find((w) => w.code === d.parent);
+                  const tier = (["casual", "heroic", "mythic"] as const).find((t) => t === d.tier.toLowerCase()) ?? "casual";
+                  if (!parent?.slug) return null;
+                  return (
+                    <li key={d.code} className="lib__w is-open is-divergent">
+                      <a href={`${BASE_PATH}/worlds/${parent.slug}/#${encodeFork({ code: d.parent, tier, moment: d.moment, idea: d.idea, outcome: d.outcome, handle: d.player })}`}>
+                        <span className="lib__code">Alse World {d.code}<span>From {d.parent}</span></span>
+                        <span className="lib__title">{d.outcome}</span>
+                        <span className="lib__place">{parent.place}, {parent.year.replace("about ", "c. ")}</span>
+                        <span className="lib__tags">Divergent · by {d.player}</span>
+                        <span className="lib__state"><Diamond size={9} /> Play on from here</span>
+                      </a>
                     </li>
                   );
                 })}

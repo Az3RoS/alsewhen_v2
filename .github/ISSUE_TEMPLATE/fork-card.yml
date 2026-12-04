@@ -1,5 +1,5 @@
-name: Send a Fork Card to the board
-description: Put your Heroic or Mythic Fork Card on a world's leaderboard. A person reads it first.
+name: Send a Fork Card to alsewhen
+description: Send your Fork Card. A person reads it; Heroic and Mythic cards can take a board place, and the best outcomes become divergent worlds others play on from.
 title: "Fork Card: "
 labels: ["fork-card"]
 body:
@@ -7,7 +7,7 @@ body:
     id: card
     attributes:
       label: Fork Card
-      description: The whole card your AI printed, first line to last. Heroic or Mythic cards only.
+      description: The whole card your AI printed, first line to last. Any tier.
       render: text
     validations:
       required: true
@@ -33,5 +33,5 @@ body:
     attributes:
       label: Consent
       options:
-        - label: "I understand that my card and handle are public on GitHub as soon as I send this issue, and appear on the alsewhen site once a maintainer approves it. To have it removed later, I will comment on this issue or open a new one."
+        - label: "I understand that my card and handle are public on GitHub as soon as I send this issue, and appear on the alsewhen site if a maintainer picks it for the board or as a divergent world. To have it removed later, I will comment on this issue or open a new one."
           required: true

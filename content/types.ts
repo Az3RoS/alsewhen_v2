@@ -129,3 +129,17 @@ export interface LeaderEntry {
   addedOn: string; // YYYY-MM-DD
   issue?: number; // the GitHub issue the card came in on, so a removal request can be traced
 }
+
+/** A player's outcome, sent in and chosen by a person, that others can play on from. Fixed once published. */
+export interface DivergentWorld {
+  code: string; // "Alse World <code>": three characters, at least one digit; never reused
+  parent: string; // the world it forks from
+  tier: string;
+  moment: string; // the Fork line's moment
+  idea: string;
+  outcome: string;
+  from?: string; // whose idea: you, your AI, together
+  player: string; // the handle the player gave, with their consent
+  addedOn: string; // YYYY-MM-DD
+  issue: number;
+}

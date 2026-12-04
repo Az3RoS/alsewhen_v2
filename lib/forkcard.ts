@@ -17,7 +17,7 @@ export interface ForkCard {
 }
 
 const field = (text: string, name: string) => {
-  const m = text.match(new RegExp(`^\\s*${name}\\s*:\\s*(.+)$`, "im"));
+  const m = text.match(new RegExp(`^[ \\t]*${name}[ \\t]*:[ \\t]*(.+)$`, "im")); // a blank field never reads the next line
   return m ? m[1].trim() : "";
 };
 const score = (text: string, name: string) => {

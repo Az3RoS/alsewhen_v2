@@ -17,7 +17,7 @@ const CATEGORIES: { id: LeaderEntry["category"]; label: string; key: "ingenuity"
 
 /** A card as the AI printed it, rebuilt from what was parsed, so the issue form can be pre-filled. */
 const cardText = (c: ForkCard) => [
-  "=== ALSEWHEN · FORK CARD ===", `World: ${c.world}`, `Tier: ${c.tier}`, `Fork: ${c.fork}`, `Your idea: ${c.idea}`, `Outcome: ${c.outcome}`,
+  "=== ALSEWHEN · FORK CARD ===", `World: ${c.world}`, `Tier: ${c.tier}`, `Fork: ${c.fork}`, `Your idea: ${c.idea}`, c.from ? `Idea from: ${c.from}` : "", `Outcome: ${c.outcome}`,
   `Verdict (for fun): Ingenuity ${c.ingenuity ?? "?"}/5 · Plausibility ${c.plausibility ?? "?"}/5 · Divergence ${c.divergence ?? "?"}/5`,
   c.turns ? `Turns: ${c.turns}` : "", "==============================",
 ].filter(Boolean).join("\n");
@@ -135,7 +135,7 @@ export function WorldsBoard({ ep, others, board, pageUrl }: { ep: Episode; other
                   <div className="run__acts">
                     <button type="button" className="pf__link" onClick={() => share(r)}>{copied === r.id ? "Copied" : "Copy result"}</button>
                     <button type="button" className="pf__link" onClick={() => shareFork(r)} title="Copies a link that lets someone play on from your world">{copied === "fork:" + r.id ? "Copied" : "Fork link"}</button>
-                    {/^(heroic|mythic)$/i.test(r.card.tier) && <a className="pf__link pf__link--send" href={sendUrl(r.card)} target="_blank" rel="noopener noreferrer" title="Opens GitHub. Your card becomes public there.">To the board</a>}
+                    <a className="pf__link pf__link--send" href={sendUrl(r.card)} target="_blank" rel="noopener noreferrer" title="Opens GitHub, where your card becomes public. A person reads it for the board and the library.">Send it</a>
                   </div>
                 </div>
               ) : pasting === r.id ? pasteBox(r.id) : (
@@ -172,7 +172,7 @@ export function WorldsBoard({ ep, others, board, pageUrl }: { ep: Episode; other
             );
           })}
         </ol>
-        <p className="wb__note">Only Heroic and Mythic cards that players sent in are shown, with the handle they chose. A person reads each one first, and each place goes to the first checked card that beats it; the AI's own scores never decide. <a className="link" href={`${REPO_URL}/issues/new?template=fork-card.yml`} target="_blank" rel="noopener noreferrer">Send a card</a> (opens GitHub, where it becomes public). To have yours removed, comment on its issue or open a new one.</p>
+        <p className="wb__note">Only Heroic and Mythic cards that players sent in are shown, with the handle they chose; the best outcomes of any tier become divergent worlds in the library. A person reads each one first, and each place goes to the first checked card that beats it; the AI's own scores never decide. <a className="link" href={`${REPO_URL}/issues/new?template=fork-card.yml`} target="_blank" rel="noopener noreferrer">Send a card</a> (opens GitHub, where it becomes public). To have yours removed, comment on its issue or open a new one.</p>
       </div>
     </div>
   );

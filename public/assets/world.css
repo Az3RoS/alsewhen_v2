@@ -514,3 +514,6 @@ html[data-motion="off"] .portal-btn[data-hold]::before { transition: none; }
 .jr--quiet .jr__day { transition: none; }
 .jr--quiet * { transition-property: opacity !important; }
 .jr--quiet .jr__end { transform: none; }
+
+/* ---- divergent worlds in the library: player-made, so the title is italic and the state is red ---- */
+.lib__w.is-divergent .lib__title { font-style: italic; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }

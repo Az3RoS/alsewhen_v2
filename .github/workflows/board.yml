@@ -44,7 +44,7 @@ jobs:
           VALID: ${{ steps.check.outputs.valid }}
 
   apply:
-    if: github.event.action == 'labeled' && contains(github.event.issue.labels.*.name, 'fork-card') && (github.event.label.name == 'card:approved' || github.event.label.name == 'card:remove')
+    if: github.event.action == 'labeled' && contains(github.event.issue.labels.*.name, 'fork-card') && (github.event.label.name == 'card:approved' || github.event.label.name == 'card:world' || github.event.label.name == 'card:remove')
     runs-on: ubuntu-latest
     permissions:
       contents: write # commit the JSON to main
@@ -68,9 +68,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Add or remove the entry
+      - name: Add, keep as a world, or remove
         run: |
-          if [ "$LABEL" = "card:approved" ]; then CMD=add; else CMD=remove; fi
+          case "$LABEL" in card:approved) CMD=add ;; card:world) CMD=world ;; *) CMD=remove ;; esac
           node --experimental-strip-types scripts/board.ts "$CMD"
         env:
           LABEL: ${{ github.event.label.name }}
@@ -80,18 +80,18 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet content/leaderboard.json; then
-            git add content/leaderboard.json
+          if ! git diff --quiet content/leaderboard.json content/divergent.json; then
+            git add content/leaderboard.json content/divergent.json
             git commit -m "Board: $LABEL for issue #$ISSUE_NUMBER"
             git pull --rebase origin main
             git push origin HEAD:main
             gh workflow run deploy.yml --ref main
           fi
-          if [ "$LABEL" = "card:approved" ]; then
-            gh issue close "$ISSUE_NUMBER" --comment "Thank you. Your card is on the board now; the site updates within a few minutes. To take it off, comment here or open a new issue."
-          else
-            gh issue close "$ISSUE_NUMBER" --comment "Your card is off the board; the site updates within a few minutes."
-          fi
+          case "$LABEL" in
+            card:approved) gh issue comment "$ISSUE_NUMBER" --body "Thank you. Your card is on the board now; the site updates within a few minutes. To take it off, comment here or open a new issue." ;;
+            card:world) gh issue comment "$ISSUE_NUMBER" --body "Thank you. Your outcome is now a divergent world in the library, and others can play on from it; the site updates within a few minutes. To take it off, comment here or open a new issue." ;;
+            *) gh issue close "$ISSUE_NUMBER" --comment "Your card is off the board and out of the library; the site updates within a few minutes." ;;
+          esac
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}

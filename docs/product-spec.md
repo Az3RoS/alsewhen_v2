@@ -93,16 +93,17 @@ The slate still needs: South Asia, Southeast Asia, West/Central Africa beyond Ma
 * **Weekly:** curation (30–45 min) and distribution (2 h). Early on, distribution matters as much as writing.
 * **Before publishing:** `toVerify` is empty, all dispatches are `verified: true`, the seed passes playtests, and placeholder Hall entries are replaced with real creator runs.
 
-## Board submissions
+## Board submissions and divergent worlds
 
-A world's board holds only Heroic and Mythic cards that players send in (ADR-001 decision 12). It runs entirely on GitHub; there is no server.
+Players send only the cards they choose; nothing comes back otherwise. A person reads every card. Heroic and Mythic cards can take a place on a world's board (ADR-001 decision 12); a card of any tier can become a **divergent world** in the library, which others play on from. It all runs on GitHub; there is no server.
 
-1. **Send.** On a saved Heroic or Mythic card, My worlds shows "To the board". It opens the `fork-card` issue form on GitHub with the card filled in. The player adds a handle (24 characters, no links or @names), the category they are proudest of, and ticks consent: the card and handle are public on GitHub as soon as the issue is sent, and on the site once approved.
-2. **Check.** `.github/workflows/board.yml` runs `scripts/board.ts check` on every open and edit. The card must name a world in `content/library.ts`, be Heroic or Mythic, and have its Fork, Idea, Outcome and Verdict parts. The bot comments the result and labels the issue `card:valid` or `card:invalid`.
-3. **Approve.** A person reads the card, then adds the label `card:approved`. The workflow checks the label was added by someone with write access, adds the entry to `content/leaderboard.json` (the same issue twice is one entry), commits to main as the Actions bot, closes the issue with a thank-you and dispatches the deploy workflow.
-4. **Remove.** A player asks by commenting on their issue or opening a new one. A maintainer adds `card:remove` to the original issue; the entry (found by its `issue` number) is deleted and the site redeploys. The issue text stays public on GitHub until the player or a maintainer deletes it.
+1. **Send.** Every saved card in My worlds has "Send it". It opens the `fork-card` issue form on GitHub with the card filled in. The player adds a handle (24 characters, no links or @names), the category they are proudest of, and ticks consent: the card and handle are public on GitHub as soon as the issue is sent, and on the site if a maintainer picks it.
+2. **Check.** `.github/workflows/board.yml` runs `scripts/board.ts check` on every open and edit. The card must name a world in `content/library.ts` and have its Tier, Fork, Idea, Outcome and Verdict parts. The bot comments the result and labels the issue `card:valid` or `card:invalid`.
+3. **Board.** A maintainer adds `card:approved` (Heroic and Mythic only). The workflow checks the label was added by someone with write access, adds the entry to `content/leaderboard.json` (the same issue twice is one entry), commits to main as the Actions bot, comments and dispatches the deploy workflow.
+4. **Divergent world.** A maintainer adds `card:world`. The outcome is kept in `content/divergent.json` with a new code ("Alse World <code>": two base-36 characters from the issue number and a digit, never one in use, fixed once published). It shows in the hub library as "From <world>", and "Play on from here" opens the parent world with the outcome as a fork link, so the seed starts from it.
+5. **Remove.** A player asks by commenting on their issue or opening a new one. A maintainer adds `card:remove` to the original issue: the entry and any divergent world from it (found by its `issue` number) are deleted, the issue is closed and the site redeploys. The issue text stays public on GitHub until the player or a maintainer deletes it.
 
-Labels to create once: `fork-card`, `card:valid`, `card:invalid`, `card:approved`, `card:remove`. Repo settings: Actions workflow permissions "Read and write", Pages source "GitHub Actions", and the default branch must accept pushes from the Actions bot. The board shows the handle and the card's idea, says players sent them in, and says how to ask for removal.
+Labels to create once: `fork-card`, `card:valid`, `card:invalid`, `card:approved`, `card:world`, `card:remove`. Repo settings: Actions workflow permissions "Read and write", Pages source "GitHub Actions", and the default branch must accept pushes from the Actions bot.
 
 ## After a card is filed
 

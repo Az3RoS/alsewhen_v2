@@ -1,12 +1,12 @@
 {
- "start": "2026-12-04T18:32:55.430Z",
+ "start": "2026-12-04T18:37:04.220Z",
  "round": 0,
  "idle": 0,
  "errors": 0,
  "status": "pass",
  "history": [
   {
-   "at": "2026-12-04T18:34:20.437Z",
+   "at": "2026-12-04T18:38:28.982Z",
    "mode": "manual",
    "status": "pass",
    "fails": 0,
@@ -24,11 +24,11 @@
   "category": "history game played in your own AI",
   "primary": "Open Portal",
   "rounds": 3,
-  "start": "2026-12-04T18:32:55.430Z",
+  "start": "2026-12-04T18:37:04.220Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "fp": "a91e2c5a4f08449a",
+ "fp": "9ecfaa65d63451cc",
  "page": "out/index.html",
  "found": {
   "fails": [
@@ -220,5 +220,5 @@
   }
  ],
  "warnCount": 14,
- "at": "2026-12-04T18:34:20.437Z"
+ "at": "2026-12-04T18:38:28.983Z"
 }
