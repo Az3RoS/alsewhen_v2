@@ -126,9 +126,9 @@ export function WorldsBoard({ ep, others, board, pageUrl }: { ep: Episode; other
                   <p className="run__idea">{r.card.idea}</p>
                   <p className="run__dots" aria-label={`Ingenuity ${r.card.ingenuity ?? "?"} of 5, divergence ${r.card.divergence ?? "?"} of 5`}><span>Ingenuity {dots(r.card.ingenuity)}</span><span>Divergence {dots(r.card.divergence)}</span></p>
                   <div className="run__acts">
-                    <button type="button" className="pf__link" onClick={() => share(r)}>{copied === r.id ? "Copied. Paste it anywhere." : "Copy my result"}</button>
-                    <button type="button" className="pf__link" onClick={() => shareFork(r)}>{copied === "fork:" + r.id ? "Copied" : "Share fork link"}</button>
-                    {/^(heroic|mythic)$/i.test(r.card.tier) && <a className="pf__link pf__link--send" href={sendUrl(r.card)} target="_blank" rel="noopener noreferrer" title="Opens GitHub. Your card becomes public there.">Send to the board</a>}
+                    <button type="button" className="pf__link" onClick={() => share(r)}>{copied === r.id ? "Copied" : "Copy result"}</button>
+                    <button type="button" className="pf__link" onClick={() => shareFork(r)} title="Copies a link that lets someone play on from your world">{copied === "fork:" + r.id ? "Copied" : "Fork link"}</button>
+                    {/^(heroic|mythic)$/i.test(r.card.tier) && <a className="pf__link pf__link--send" href={sendUrl(r.card)} target="_blank" rel="noopener noreferrer" title="Opens GitHub. Your card becomes public there.">To the board</a>}
                   </div>
                 </div>
               ) : pasting === r.id ? pasteBox(r.id) : (

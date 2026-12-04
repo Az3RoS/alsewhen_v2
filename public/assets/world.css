@@ -238,6 +238,7 @@
 .own.is-on .sq__piece { color: var(--red); }
 .line { margin: 0; display: flex; gap: 4px 14px; align-items: baseline; padding: 8px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-top: 1px dotted var(--ink-24); border-bottom: 1px dotted var(--ink-24); font-family: var(--font-display); font-style: italic; }
 .run__acts { display: flex; flex-wrap: wrap; gap: 0 20px; }
+@media (max-width: 639px) { .run__acts { gap: 0 16px; } }
 @media (max-width: 639px) { .sq { min-height: 92px; padding: 10px 40px 10px 12px; } .sq__text { font-size: 15px; } .sq__piece { font-size: 24px; right: 8px; } }
 
 .pf__open { gap: 14px; }
