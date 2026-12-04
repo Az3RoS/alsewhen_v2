@@ -1,0 +1,12 @@
+/* The client's own colours through scripts/start.mjs brand (paper, ink and the red of the logo), type literata
+   (forced: the wordmark is a serif). Text is set in Literata too; JetBrains Mono for codes and times. */
+:root{
+  --p-bg:#f0ebe1;--p-surface:#e8e2d6;--p-ink:#2b2722;--p-muted:#666058;
+  --p-accent:#b8141c;--p-accent-ink:#f0ebe1;--p-action:#b8141c;--p-action-ink:#f0ebe1;
+  --p-inv-bg:#2b2722;--p-inv-surface:#37332d;--p-inv-ink:#f0ebe1;--p-inv-muted:#a5a098;
+  --p-inv-accent:#f0ebe1;--p-inv-accent-ink:#2b2722;--p-inv-action:#f0ebe1;--p-inv-action-ink:#2b2722;
+  --font-display:"Literata",Georgia,serif;--font-text:"Literata",Georgia,serif;
+  --font-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --font-period:"IM Fell English",Georgia,serif;
+  --font-chess:"Noto Sans Symbols 2","Segoe UI Symbol","DejaVu Sans",serif;
+  --display-weight:400;--display-tracking:-0.02em;--display-tracking-xl:-0.026em;}

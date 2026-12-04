@@ -101,6 +101,22 @@ The slate still needs: South Asia, Southeast Asia, West/Central Africa beyond Ma
 
 Also run by hand and clean: the layout checker at 1440, 1024, 820, 768 and 390; copy lint (0 fail, 0 warn). The full consistency checker still lists spacing warnings and some tablet and phone section-gap findings; the gate does not block on them. Perf: one request reported for `/#g` that a separate network trace of the page could not reproduce.
 
+### Performance and privacy
+
+* **Nothing leaves the site.** Fonts are self-hosted woff2 in `public/fonts` (latin and latin-ext only; Literata cut to wght 400–700, the chess glyphs cut to U+265B–265F), declared in `public/assets/fonts.css`. No request goes to Google or any other host until the player clicks a link to their AI.
+* **One render-blocking file.** `public/assets/site.css` imports fonts, the kit, the brand tokens (`brand.css`) and `world.css`, in that order; `npm run build` inlines it without comments into `out/assets/site.css` (`scripts/postbuild.mjs`). `backgrounds.js` is deferred: its result for this palette is written on `<html>` up front. Only the hero's roman Literata is preloaded; the moments load after hydration. The gate's `motion-layer` check looks for motion.css by file name, so it is waived (motion.css is inside site.css, unchanged).
+* **Content-Security-Policy** as a `<meta>` on every page (GitHub Pages sets no headers): scripts only from the site and the exact inline scripts of the build (sha256, written by `scripts/postbuild.mjs`), no `unsafe-inline` or `unsafe-eval` for scripts; fonts, images and fetches only from the site; `object-src 'none'`, `base-uri` and `form-action 'self'`. Referrer policy `strict-origin-when-cross-origin`.
+* **Measured 4 December 2026** (phone 390x844, slow 4G 1.6 Mbps / 150 ms, 4x CPU; hub, then the JR6 world page):
+
+  | | FCP | LCP | CLS | render-blocking | requests |
+  |---|---|---|---|---|---|
+  | before, HTTP/1 no gzip | 2.6 / 3.2 s | 3.6 / 3.7 s | 0.021 / 0.007 | 10 | 24 |
+  | after, HTTP/1 no gzip | 2.5 / 2.7 s | 3.5 / 3.5 s | 0.008 / 0.007 | 1 | 20 / 22 |
+  | before, HTTP/2 + gzip (as Pages serves) | 1.3 / 1.3 s | 2.2–2.3 / 2.2–2.4 s | 0.021 | 10 | 24 |
+  | after, HTTP/2 + gzip | 1.1 / 1.1 s | 1.9 / 1.9–2.0 s | 0.011 / 0.010 | 1 | 20 / 22 |
+
+  Without compression the page is bound by bytes: about 600 KB of JavaScript (most of it Next and React) shares the link with the 197 KB stylesheet. LCP trails FCP by about 0.8 s by design: the hero heading waits for its entrance (motion.js, or the 700 ms mark and a 400 ms fade).
+
 ## 9. Measuring
 
 * **Primary (qualitative):** watch 5 to 10 people play without help. Do they pick a moment, write a move, finish, share the card?

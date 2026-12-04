@@ -1,0 +1,11 @@
+/* The page's one stylesheet. In `npm run dev` the browser follows these imports; `npm run build` inlines them,
+   in this order, into out/assets/site.css (scripts/postbuild.mjs), so the built page has one render-blocking file. */
+@import url("fonts.css");
+@import url("system.css");
+@import url("ui/cards.css");
+@import url("motion/motion.css");
+@import url("backgrounds/backgrounds.css");
+@import url("layout/layout.css");
+@import url("icons/icon.css");
+@import url("brand.css");
+@import url("world.css");
