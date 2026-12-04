@@ -1,49 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
+import { Journey, type JourneyTo } from "@/components/Journey";
 
 const HOLD_MS = 800;
-const ROLL_MS = 620;
-
-/** "1666" → 1666, "about 240 BCE" → -240, "about 468–480 CE" → 468. */
-export const worldYear = (year: string) => {
-  const n = Number(year.match(/\d+/)?.[0] ?? new Date().getFullYear());
-  return /\bBC/.test(year) ? -n : n;
-};
-const show = (y: number) => (y <= 0 ? `${Math.max(1, -y)} BCE` : String(y));
-const still = () => typeof window === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-/** The threshold: the year rolls back to the world's, the logo's underline draws across. Decoration only. */
-function Threshold({ year, onDone }: { year: number; onDone: () => void }) {
-  const out = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    const from = new Date().getFullYear();
-    const t0 = performance.now();
-    let raf = 0;
-    const tick = (t: number) => {
-      const p = Math.min(1, (t - t0) / ROLL_MS), e = 1 - (1 - p) ** 3;
-      if (out.current) out.current.textContent = show(Math.round(from + (year - from) * e));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [year]);
-  return (
-    <div className="portal" aria-hidden="true" onAnimationEnd={(e) => { if (e.target === e.currentTarget) onDone(); }}>
-      <span className="portal__year" ref={out}>{new Date().getFullYear()}</span>
-      <span className="portal__line" />
-    </div>
-  );
-}
 
 /**
  * The Open Portal button. Casual: one click. Heroic and Mythic: press and hold until the fill completes,
  * then let go; letting go early cancels. The commit runs inside the release (pointerup/keyup), so the
  * clipboard write keeps its user activation.
  */
-export function PortalButton({ hold, year, onCommit }: { hold: boolean; year: string; onCommit: () => void }) {
+export function PortalButton({ hold, to, onCommit }: { hold: boolean; to: JourneyTo; onCommit: () => Promise<boolean> }) {
   const [state, setState] = useState<"idle" | "holding" | "ready">("idle");
-  const [run, setRun] = useState(0); // threshold plays while > 0; the key restarts it
+  const [run, setRun] = useState(0); // the journey plays while > 0; the key restarts it
+  const [copied, setCopied] = useState(true);
   const timer = useRef<number | undefined>(undefined);
   const keyDown = useRef(false);
 
@@ -51,8 +21,8 @@ export function PortalButton({ hold, year, onCommit }: { hold: boolean; year: st
   useEffect(() => { setState("idle"); window.clearTimeout(timer.current); }, [hold]);
 
   const commit = () => {
-    onCommit(); // first, inside the gesture
-    if (!still()) setRun((r) => r + 1);
+    onCommit().then(setCopied); // first, inside the gesture
+    setRun((r) => r + 1); // reduced motion still gets the journey, as fades
   };
   const begin = () => {
     window.clearTimeout(timer.current);
@@ -105,7 +75,7 @@ export function PortalButton({ hold, year, onCommit }: { hold: boolean; year: st
         Open Portal
       </button>
       {hold && <span id="portal-hint" className="sr">Press and hold to commit</span>}
-      {run > 0 && <Threshold key={run} year={worldYear(year)} onDone={() => setRun(0)} />}
+      {run > 0 && <Journey key={run} to={to} copied={copied} onClose={() => setRun(0)} />}
     </>
   );
 }

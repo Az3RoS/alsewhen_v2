@@ -422,22 +422,9 @@ a.now__slot:focus-visible { outline: 2px solid var(--red); outline-offset: -2px;
 .portal-btn[data-hold="holding"]::before { transform: scaleX(1); transition: transform 800ms linear; }
 .portal-btn[data-hold="ready"]::before { transform: scaleX(1); transition: none; }
 
-/* The threshold after Open Portal: the year rolls back to the world's and the logo's underline draws, inside the play window, 900 ms. */
-.portal { position: absolute; inset: 0; z-index: 5; display: grid; place-content: center; justify-items: center; gap: 18px; pointer-events: none;
-  background: color-mix(in oklab, var(--bg) 94%, transparent); animation: portal-veil 900ms linear both; }
-.portal__year { font: 500 clamp(56px, 8vw, 104px)/1 var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; color: var(--p-ink); min-width: 7ch; text-align: center; animation: portal-rise 260ms cubic-bezier(.2, .7, .2, 1) both; }
-.portal__line { width: min(320px, 60vw); height: 8px; clip-path: inset(0 100% 0 0); animation: portal-draw 560ms 160ms cubic-bezier(.6, 0, .2, 1) forwards;
-  background-image: radial-gradient(circle, var(--red) 45%, transparent 52%), radial-gradient(circle, var(--red) 45%, transparent 52%), radial-gradient(circle, var(--red) 45%, transparent 52%), linear-gradient(var(--red), var(--red));
-  background-repeat: no-repeat; background-size: 8px 8px, 8px 8px, 8px 8px, calc(100% - 50px) 4px; background-position: 0 50%, 14px 50%, 28px 50%, 100% 50%; }
-@media (max-width: 639px) { .portal { align-content: end; padding-bottom: 112px; } }   /* the phone's window is tall: the year sits just above the button, where the thumb is */
-@keyframes portal-veil { 0% { opacity: 0; } 12%, 78% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes portal-rise { from { opacity: 0; transform: translateY(10px); } }
-@keyframes portal-draw { to { clip-path: inset(0 0 0 0); } }
 @media (prefers-reduced-motion: reduce) {
-  .portal { display: none; }
   .portal-btn[data-hold]::before { transition: none; }
 }
-html[data-motion="off"] .portal { display: none; }
 html[data-motion="off"] .portal-btn[data-hold]::before { transition: none; }
 
 /* ---- feedback after a card is filed: in the card's own slot, one question at a time ---- */
@@ -476,3 +463,54 @@ html[data-motion="off"] .portal-btn[data-hold]::before { transition: none; }
 @keyframes fb-word { from { opacity: 0; transform: translateY(8px); } }
 @keyframes fb-stamp { from { opacity: 0; transform: scale(1.06); } }
 @media (prefers-reduced-motion: reduce) { .fb, .fb__word > span, .run.is-stamped .run__card { animation: none; } .fb__range::-webkit-slider-thumb { transition: none; } }
+
+/* ---- journey: through the portal ---- */
+/* After Open Portal: today's date turns back to the world's, the fork line draws (history dotted, your fork red),
+   then the world, the place and who you are arrive. Full screen, over the page; nothing under it moves. */
+.jr { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 24px 16px; background: var(--p-bg, #f0ebe1); color: var(--p-ink);
+  cursor: pointer; animation: jr-veil .45s cubic-bezier(.2,.7,.2,1) both; overflow: hidden; }
+.jr::before { content: ""; position: absolute; inset: -10%; pointer-events: none; opacity: .5;
+  background: radial-gradient(circle at 50% 46%, transparent 0 30%, color-mix(in oklab, var(--p-ink) 7%, transparent) 30.2% 30.4%, transparent 30.6% 44%, color-mix(in oklab, var(--p-ink) 5%, transparent) 44.2% 44.4%, transparent 44.6%);
+  animation: jr-ring 5s cubic-bezier(.2,.7,.2,1) both; }
+.jr__skip { position: absolute; top: 16px; right: 16px; appearance: none; border: 0; background: none; font: 13px var(--font-mono); color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px; padding: 0 8px; }
+.jr__stage { position: relative; display: grid; justify-items: center; text-align: center; width: min(720px, 100%); }
+.jr p { margin: 0; }
+.jr__when { font: 500 15px/1 var(--font-mono); letter-spacing: .02em; color: var(--muted); height: 20px; overflow: hidden; }
+.jr__day { display: grid; transition: transform .6s cubic-bezier(.6,0,.2,1); }
+.jr__day > span { height: 20px; line-height: 20px; }
+.jr__day.is-turned { transform: translateY(-20px); color: var(--red); }
+.jr__year { display: flex; align-items: baseline; justify-content: center; margin-top: 10px; font-family: var(--font-display); font-weight: 400; font-size: clamp(88px, 18vw, 184px); line-height: 1; letter-spacing: -.02em; font-variant-numeric: lining-nums tabular-nums; }
+.jr__col { display: inline-block; height: 1em; overflow: hidden; width: .62em; transition: opacity .3s, width .3s; }
+.jr__col > span { display: grid; will-change: transform; }
+.jr__col > span > span { height: 1em; line-height: 1; }
+.jr__era { font-size: .28em; margin-left: .2em; color: var(--muted); letter-spacing: .04em; font-family: var(--font-mono); }
+.jr__fork { width: min(560px, 90vw); height: 40px; margin: 18px 0 26px; overflow: visible; }
+.jr__fork path { fill: none; vector-effect: non-scaling-stroke; }
+.jr__past { stroke: var(--p-ink); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; clip-path: inset(0 100% 0 0); animation: jr-wipe 2.4s .2s cubic-bezier(.4,0,.2,1) forwards; }
+.jr__then { stroke: var(--p-ink); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; opacity: .25; clip-path: inset(0 100% 0 0); }
+.jr__mine { stroke: var(--red); stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.jr__mine { stroke-dasharray: 300; stroke-dashoffset: 300; }
+[data-stage] .jr__code, [data-stage] .jr__place, [data-stage] .jr__you { opacity: 0; }
+.jr__code { font: 500 14px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+.jr__place { margin-top: 8px !important; font-family: var(--font-display); font-style: italic; font-size: clamp(30px, 5vw, 52px); line-height: 1.2; padding-bottom: .12em; clip-path: inset(0 0 100% 0); }
+.jr__you { margin-top: 14px !important; font: 400 15px var(--font-mono); color: var(--muted); }
+.jr__you span { color: var(--red); }
+.jr[data-stage="1"] .jr__mine, .jr[data-stage="2"] .jr__mine, .jr[data-stage="3"] .jr__mine, .jr[data-stage="4"] .jr__mine { stroke-dashoffset: 0; transition: stroke-dashoffset .7s cubic-bezier(.6,0,.2,1); }
+.jr:is([data-stage="1"], [data-stage="2"], [data-stage="3"], [data-stage="4"]) .jr__then { clip-path: inset(0 0 0 0); transition: clip-path .7s ease; }
+.jr:is([data-stage="2"], [data-stage="3"], [data-stage="4"]) .jr__code { opacity: 1; transition: opacity .4s; }
+.jr:is([data-stage="2"], [data-stage="3"], [data-stage="4"]) .jr__place { opacity: 1; clip-path: inset(0 0 0 0); transition: clip-path .7s .15s cubic-bezier(.2,.7,.2,1), opacity .2s .15s; }
+.jr:is([data-stage="3"], [data-stage="4"]) .jr__you { opacity: 1; transition: opacity .5s; }
+.jr__end { position: absolute; left: 16px; right: 16px; bottom: max(32px, 6vh); display: grid; justify-items: center; gap: 14px; text-align: center; opacity: 0; transform: translateY(10px); transition: opacity .4s, transform .4s cubic-bezier(.2,.7,.2,1); pointer-events: none; }
+.jr__end p { font-size: 17px; }
+.jr[data-stage="4"] .jr__end { opacity: 1; transform: none; pointer-events: auto; }
+@keyframes jr-veil { from { opacity: 0; } }
+@keyframes jr-wipe { to { clip-path: inset(0 0 0 0); } }
+@keyframes jr-ring { from { transform: scale(1.35); opacity: 0; } }
+@media (max-height: 640px) { .jr__year { font-size: clamp(64px, 14vw, 120px); } .jr__fork { margin: 10px 0 14px; } }
+/* Reduced motion: the same frames, faded in one after another; nothing rolls, wipes or grows. */
+.jr--quiet, .jr--quiet::before, .jr--quiet .jr__past { animation: none; }
+.jr--quiet .jr__past, .jr--quiet .jr__then, .jr--quiet .jr__place { clip-path: none; }
+.jr--quiet .jr__mine { stroke-dashoffset: 0; }
+.jr--quiet .jr__day { transition: none; }
+.jr--quiet * { transition-property: opacity !important; }
+.jr--quiet .jr__end { transform: none; }

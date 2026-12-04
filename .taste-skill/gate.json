@@ -1,26 +1,18 @@
 {
- "start": "2026-12-04T09:07:58.851Z",
+ "start": "2026-12-04T18:32:55.430Z",
  "round": 0,
  "idle": 0,
  "errors": 0,
  "status": "pass",
  "history": [
   {
-   "at": "2026-12-04T09:09:24.614Z",
+   "at": "2026-12-04T18:34:20.437Z",
    "mode": "manual",
    "status": "pass",
    "fails": 0,
    "round": 0,
    "reused": false,
    "stopHookActive": false
-  },
-  {
-   "at": "2026-12-04T09:09:31.467Z",
-   "mode": "hook",
-   "host": "claude",
-   "decision": "allow",
-   "reason": "no build is active here",
-   "stopHookActive": true
   }
  ],
  "max": 3,
@@ -32,11 +24,11 @@
   "category": "history game played in your own AI",
   "primary": "Open Portal",
   "rounds": 3,
-  "start": "2026-12-04T09:07:58.851Z",
+  "start": "2026-12-04T18:32:55.430Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "fp": "0b4ed4202484264c",
+ "fp": "a91e2c5a4f08449a",
  "page": "out/index.html",
  "found": {
   "fails": [
@@ -203,7 +195,7 @@
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 82,
+   "consistency": 81,
    "layout": 3
   }
  },
@@ -228,5 +220,5 @@
   }
  ],
  "warnCount": 14,
- "at": "2026-12-04T09:09:24.614Z"
+ "at": "2026-12-04T18:34:20.437Z"
 }

@@ -112,6 +112,7 @@ export function PlayFrame({ ep, pageUrl }: { ep: Episode; pageUrl: string }) {
     } catch { copied = false; }
     addRun({ worldCode: ep.code, tier, moment: moment.title, ambition: goal ? `${TIER_LABEL[tier]} goal` : ambition.label, move: cfg.move.trim() });
     setLaunch({ copied });
+    return copied;
   };
 
   return (
@@ -224,7 +225,7 @@ export function PlayFrame({ ep, pageUrl }: { ep: Episode; pageUrl: string }) {
         )}
 
         <div className="pf__go">
-          <PortalButton hold={tier !== "casual"} year={ep.context.year} onCommit={start} />
+          <PortalButton hold={tier !== "casual"} to={{ code: ep.code, year: ep.context.year, day: moment.day, time: moment.time, place: ep.context.place, region: ep.context.region, role: ep.context.perspective }} onCommit={start} />
           <span className="pf__status" role="status">{launch ? (launch.copied ? "Seed copied. Paste it into your AI." : "Copy the seed above into your AI.") : tier !== "casual" ? "Hold to commit, then let go." : "Copies your seed and opens your AI."}</span>
         </div>
 
