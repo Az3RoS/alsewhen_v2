@@ -93,6 +93,17 @@ The slate still needs: South Asia, Southeast Asia, West/Central Africa beyond Ma
 * **Weekly:** curation (30–45 min) and distribution (2 h). Early on, distribution matters as much as writing.
 * **Before publishing:** `toVerify` is empty, all dispatches are `verified: true`, the seed passes playtests, and placeholder Hall entries are replaced with real creator runs.
 
+## Board submissions
+
+A world's board holds only Heroic and Mythic cards that players send in (ADR-001 decision 12). It runs entirely on GitHub; there is no server.
+
+1. **Send.** On a saved Heroic or Mythic card, My worlds shows "Send to the board". It opens the `fork-card` issue form on GitHub with the card filled in. The player adds a handle (24 characters, no links or @names), the category they are proudest of, and ticks consent: the card and handle are public on GitHub as soon as the issue is sent, and on the site once approved.
+2. **Check.** `.github/workflows/board.yml` runs `scripts/board.ts check` on every open and edit. The card must name a world in `content/library.ts`, be Heroic or Mythic, and have its Fork, Idea, Outcome and Verdict parts. The bot comments the result and labels the issue `card:valid` or `card:invalid`.
+3. **Approve.** A person reads the card, then adds the label `card:approved`. The workflow checks the label was added by someone with write access, adds the entry to `content/leaderboard.json` (the same issue twice is one entry), commits to main as the Actions bot, closes the issue with a thank-you and dispatches the deploy workflow.
+4. **Remove.** A player asks by commenting on their issue or opening a new one. A maintainer adds `card:remove` to the original issue; the entry (found by its `issue` number) is deleted and the site redeploys. The issue text stays public on GitHub until the player or a maintainer deletes it.
+
+Labels to create once: `fork-card`, `card:valid`, `card:invalid`, `card:approved`, `card:remove`. Repo settings: Actions workflow permissions "Read and write", Pages source "GitHub Actions", and the default branch must accept pushes from the Actions bot. The board shows the handle and the card's idea, says players sent them in, and says how to ask for removal.
+
 ## 8. Quality gate
 
 `gate.mjs` runs the kit's checks in a real browser at 1440 and 390, plus copy lint. Current result on the hub (3 December 2026): **GATE: PASS** with no waivers, on a second arming: the first three rounds ended with the red underline on two section headings clipped, so those headings now use plain italic. The layout checker is clean at all five sizes on the hub and on the JR6 world page. Earlier runs waived:

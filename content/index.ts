@@ -12,6 +12,8 @@ export function getEpisode(slug: string): Episode | undefined {
 }
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://alsewhen.example").replace(/\/$/, "");
+/** The repository that takes board submissions (issue form `fork-card`). One place to change. */
+export const REPO_URL = "https://github.com/Az3RoS/alsewhen_v2";
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export { library, SEASON } from "./library";

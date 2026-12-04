@@ -403,3 +403,6 @@ a.now__slot:focus-visible { outline: 2px solid var(--red); outline-offset: -2px;
 .pf__from > span { flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .pf__from .pf__link { flex: none; position: relative; min-height: 0; font: inherit; color: var(--red); }
 .pf__from .pf__link::before { content: ""; position: absolute; inset: -12px -6px; }
+
+/* ---- board submissions ---- */
+.run__card .pf__link--send { display: inline-flex; align-items: center; }

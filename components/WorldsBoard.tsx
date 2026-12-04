@@ -3,15 +3,24 @@
 import { useState } from "react";
 import type { Episode, LeaderEntry, LibraryWorld } from "@/content/types";
 import { addRun, fileCard, useRuns, weekStreak, type Run } from "@/lib/almanac";
-import { parseForkCard, shareText } from "@/lib/forkcard";
+import { parseForkCard, shareText, type ForkCard } from "@/lib/forkcard";
 import { encodeFork } from "@/lib/forklink";
 import { Diamond } from "@/components/PlayFrame";
+import { REPO_URL } from "@/content";
 
 const CATEGORIES: { id: LeaderEntry["category"]; label: string; key: "ingenuity" | "plausibility" | "divergence" }[] = [
   { id: "ingenious", label: "Most ingenious", key: "ingenuity" },
   { id: "plausible", label: "Most plausible", key: "plausibility" },
   { id: "divergent", label: "Biggest divergence", key: "divergence" },
 ];
+
+/** A card as the AI printed it, rebuilt from what was parsed, so the issue form can be pre-filled. */
+const cardText = (c: ForkCard) => [
+  "=== ALSEWHEN · FORK CARD ===", `World: ${c.world}`, `Tier: ${c.tier}`, `Fork: ${c.fork}`, `Your idea: ${c.idea}`, `Outcome: ${c.outcome}`,
+  `Verdict (for fun): Ingenuity ${c.ingenuity ?? "?"}/5 · Plausibility ${c.plausibility ?? "?"}/5 · Divergence ${c.divergence ?? "?"}/5`,
+  c.turns ? `Turns: ${c.turns}` : "", "==============================",
+].filter(Boolean).join("\n");
+const sendUrl = (c: ForkCard) => `${REPO_URL}/issues/new?template=fork-card.yml&title=${encodeURIComponent(`Fork Card: Alse World ${c.code}`)}&card=${encodeURIComponent(cardText(c))}`;
 
 const dots = (n: number | null) => (n === null ? "" : "◆".repeat(n) + "◇".repeat(5 - n));
 
@@ -119,6 +128,7 @@ export function WorldsBoard({ ep, others, board, pageUrl }: { ep: Episode; other
                   <div className="run__acts">
                     <button type="button" className="pf__link" onClick={() => share(r)}>{copied === r.id ? "Copied. Paste it anywhere." : "Copy my result"}</button>
                     <button type="button" className="pf__link" onClick={() => shareFork(r)}>{copied === "fork:" + r.id ? "Copied" : "Share fork link"}</button>
+                    {/^(heroic|mythic)$/i.test(r.card.tier) && <a className="pf__link pf__link--send" href={sendUrl(r.card)} target="_blank" rel="noopener noreferrer" title="Opens GitHub. Your card becomes public there.">Send to the board</a>}
                   </div>
                 </div>
               ) : pasting === r.id ? pasteBox(r.id) : (
@@ -155,8 +165,7 @@ export function WorldsBoard({ ep, others, board, pageUrl }: { ep: Episode; other
             );
           })}
         </ol>
-        <p><a className="link" href={`mailto:hello@alsewhen.example?subject=${encodeURIComponent(`Fork Card for ${worldName}`)}`}>Send your Fork Card</a></p>
-        <p className="wb__note">Each place goes to the first checked card that beats it. A person reads every card; the AI's own scores never decide.</p>
+        <p className="wb__note">Only Heroic and Mythic cards that players sent in are shown, with the handle they chose. A person reads each one first, and each place goes to the first checked card that beats it; the AI's own scores never decide. <a className="link" href={`${REPO_URL}/issues/new?template=fork-card.yml`} target="_blank" rel="noopener noreferrer">Send a card</a> (opens GitHub, where it becomes public). To have yours removed, comment on its issue or open a new one.</p>
       </div>
     </div>
   );
