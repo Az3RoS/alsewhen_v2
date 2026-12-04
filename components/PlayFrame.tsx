@@ -5,6 +5,7 @@ import type { Episode, Piece, Tier, Tone } from "@/content/types";
 import { TIER_LABEL, TONES, applyTier, buildSeed, defaultConfig, tiersOf, type ForkConfig } from "@/lib/seed";
 import { Marks } from "@/components/Marks";
 import { addRun } from "@/lib/almanac";
+import { decodeFork } from "@/lib/forklink";
 
 const GLYPH: Record<Piece | "pawn", string> = { queen: "♛", rook: "♜", bishop: "♝", knight: "♞", pawn: "♟" };
 const PIECE_NAME: Record<Piece | "pawn", string> = { queen: "Queen", rook: "Rook", bishop: "Bishop", knight: "Knight", pawn: "Your own move" };
@@ -44,10 +45,13 @@ export function PlayFrame({ ep, pageUrl }: { ep: Episode; pageUrl: string }) {
       // A link from the hub opens a tier: /worlds/<slug>/?tier=heroic
       const t = new URLSearchParams(location.search).get("tier") as Tier | null;
       if (t && tiersOf(ep).includes(t)) { setCfg((c) => ({ ...c, tier: t })); setPick(t === "mythic" ? "own" : null); }
+      // A fork link: /worlds/<slug>/#fork=... starts this run from another player's outcome
+      const from = decodeFork(location.hash, ep.code);
+      if (from) setCfg((c) => ({ ...c, from }));
     } catch { /* storage unavailable */ }
   }, [key, ep]);
   useEffect(() => {
-    try { localStorage.setItem(key, JSON.stringify({ ...cfg, pick })); } catch { /* ignore */ }
+    try { localStorage.setItem(key, JSON.stringify({ ...cfg, from: undefined, pick })); } catch { /* ignore */ }
   }, [cfg, pick, key]);
   useEffect(() => { if (launch && !launch.copied) seedRef.current?.select(); }, [launch]);
 
@@ -97,6 +101,7 @@ export function PlayFrame({ ep, pageUrl }: { ep: Episode; pageUrl: string }) {
     el.animate(frames, { duration: 520, easing: "cubic-bezier(.2,.8,.2,1)" });
   }, [pick, chosen?.piece]);
 
+  const clearFork = () => { set({ from: undefined }); try { history.replaceState(null, "", location.pathname + location.search); } catch { /* ignore */ } };
   const seed = () => buildSeed(ep, eff, pageUrl);
   const start = async () => {
     let copied = false;
@@ -136,9 +141,14 @@ export function PlayFrame({ ep, pageUrl }: { ep: Episode; pageUrl: string }) {
 
       <div className="pf__open">
         <div className="pf__field">
-          <span className="pf__lab" id="amb-l">{goal ? `Your ${TIER_LABEL[tier]} goal` : "Your ambition"}</span>
+          {cfg.from ? (
+            <div className="pf__from" id="amb-l" title={cfg.from.outcome}>
+              <span>Playing on from {cfg.from.handle || "another player"}&apos;s world: {cfg.from.outcome}</span>
+              <button type="button" className="pf__link" onClick={clearFork}>Back to the record</button>
+            </div>
+          ) : <span className="pf__lab" id="amb-l">{goal ? `Your ${TIER_LABEL[tier]} goal` : "Your ambition"}</span>}
           {goal ? <p className="pf__goal">{goal}</p> : (
-          <div className="pf__chips" role="radiogroup" aria-labelledby="amb-l">
+          <div className="pf__chips" role="radiogroup" aria-label="Your ambition">
             {ep.ambitions.map((a) => (
               <button key={a.id} type="button" role="radio" aria-checked={a.id === ambition.id} className="pf__chip" onClick={() => pickAmbition(a.id)}>
                 {a.label}

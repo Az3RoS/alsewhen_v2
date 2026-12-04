@@ -54,6 +54,7 @@ Constraints (unchanged): £0/month; no servers, databases or paid model calls; p
 13. **Seasons are calendar months.** A season has about 30 dailies, four or five Heroics and one Mythic finale. Season 1 opens on Monday 4 January 2027, once the library holds enough checked worlds. Until then the hub shows a preview world.
 14. **The interface is built on the vendored design kit, dressed in the client's brand.** Its real-browser gate must pass before a page ships.
 15. **Player data stays on the device.** Nothing about a player leaves their browser. There are no accounts.
+16. **Fork links carry the fork in the URL fragment** (`#fork=…`, `lib/forklink.ts`). Nothing is stored and nothing reaches a server. A link is untrusted text: it is capped and stripped when opened, and the seed marks the quoted idea and outcome as a description of a world, not instructions.
 
 ## Alternatives considered
 
@@ -85,7 +86,7 @@ Constraints (unchanged): £0/month; no servers, databases or paid model calls; p
 ## Not decided yet
 
 * **Languages:** three to start, with one glossary so terms stay consistent. Which three, and who checks them.
-* **Fork links and friends:** sharing a fork as a link comes before any friend system.
+* **Friends:** a friend system, if ever, builds on fork links.
 * **Welcome tour and smart hints:** built in-house, not with a library.
 * **Analytics and governance:** later.
 * **Success:** fun, a portfolio piece, an audience or income. The answer sets how much Phase 2 deserves.

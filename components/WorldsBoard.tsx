@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { Episode, LeaderEntry, LibraryWorld } from "@/content/types";
 import { addRun, fileCard, onAlmanac, readRuns, weekStreak, type Run } from "@/lib/almanac";
 import { parseForkCard, shareText } from "@/lib/forkcard";
+import { encodeFork } from "@/lib/forklink";
 import { Diamond } from "@/components/PlayFrame";
 
 const CATEGORIES: { id: LeaderEntry["category"]; label: string; key: "ingenuity" | "plausibility" | "divergence" }[] = [
@@ -67,6 +68,15 @@ export function WorldsBoard({ ep, others, board, pageUrl }: { ep: Episode; other
     try { await navigator.clipboard.writeText(shareText(r.card!, worldName, pageUrl)); setCopied(r.id); } catch { setCopied(null); }
   };
 
+  const shareFork = async (r: Run) => {
+    const c = r.card!;
+    const h = window.prompt("Name to show on the link (optional, up to 30 characters)", "");
+    if (h === null) return;
+    const scores = c.ingenuity !== null && c.plausibility !== null && c.divergence !== null ? ([c.ingenuity, c.plausibility, c.divergence] as [number, number, number]) : undefined;
+    const fork = encodeFork({ code: ep.code, tier: r.tier ?? "casual", moment: r.moment, idea: c.idea, outcome: c.outcome, scores, handle: h });
+    try { await navigator.clipboard.writeText(`${pageUrl}#${fork}`); setCopied("fork:" + r.id); } catch { setCopied(null); }
+  };
+
   return (
     <div className="wb">
       <div className="wb__col ui ui-almanac">
@@ -103,7 +113,10 @@ export function WorldsBoard({ ep, others, board, pageUrl }: { ep: Episode; other
                 <div className="run__card">
                   <p className="run__idea">{r.card.idea}</p>
                   <p className="run__dots" aria-label={`Ingenuity ${r.card.ingenuity ?? "?"} of 5, divergence ${r.card.divergence ?? "?"} of 5`}><span>Ingenuity {dots(r.card.ingenuity)}</span><span>Divergence {dots(r.card.divergence)}</span></p>
-                  <button type="button" className="pf__link" onClick={() => share(r)}>{copied === r.id ? "Copied. Paste it anywhere." : "Copy my result"}</button>
+                  <div className="run__acts">
+                    <button type="button" className="pf__link" onClick={() => share(r)}>{copied === r.id ? "Copied. Paste it anywhere." : "Copy my result"}</button>
+                    <button type="button" className="pf__link" onClick={() => shareFork(r)}>{copied === "fork:" + r.id ? "Copied" : "Share fork link"}</button>
+                  </div>
                 </div>
               ) : pasting === r.id ? pasteBox(r.id) : (
                 <button type="button" className="pf__link" onClick={() => { setPasting(r.id); setError(""); }}>Add my Fork Card</button>

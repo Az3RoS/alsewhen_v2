@@ -374,3 +374,10 @@ a.now__slot:focus-visible { outline: 2px solid var(--red); outline-offset: -2px;
   .ui .stamps { grid-template-columns: none; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: calc((100% - 8px) / 2.3); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: 6px; }
   .ui .stamp { scroll-snap-align: start; }
 }
+
+/* ---- fork links ---- */
+/* The banner takes the place of the ambition label: one line, same height. */
+.pf__from { display: flex; align-items: baseline; gap: 12px; height: 17px; overflow: hidden; font: 500 13px var(--font-mono); color: var(--p-ink); }
+.pf__from > span { flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.pf__from .pf__link { flex: none; position: relative; min-height: 0; font: inherit; color: var(--red); }
+.pf__from .pf__link::before { content: ""; position: absolute; inset: -12px -6px; }
