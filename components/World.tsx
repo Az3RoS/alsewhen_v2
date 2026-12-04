@@ -148,7 +148,7 @@ export function World({ ep }: { ep: Episode }) {
           <div className="wrap">
             <div className="grid">
               <h2 id="play-h" className="span-5">Make your move, <em className="u-fork">Grandmaster</em>.</h2>
-              <p className="span-6 start-7">Choose where you step into the record, how big you play, and your opening piece. Your AI plays the board and referees every ripple.</p>
+              <p className="span-6 start-7">Choose where you step into the record, how big you play, and your opening piece. Your AI thinks it through with you and plays out every ripple.</p>
             </div>
             <PlayFrame ep={ep} pageUrl={pageUrl} />
           </div>
@@ -175,7 +175,7 @@ export function World({ ep }: { ep: Episode }) {
         <section className="section statement" id="statement" data-moment="word-highlight" aria-label="Why play">
           <div className="wrap">
             <p className="t-label">Why play</p>
-            <p className="mo-wh__text">Any AI can tell you {ep.known}. The seed tells yours to referee and never to suggest a move, so what happens next starts with <strong>your idea</strong>.</p>
+            <p className="mo-wh__text">Any AI can tell you {ep.known}. The seed makes yours a companion that thinks with you and runs a world that plays fair, so what happens next is <strong>what you two decide</strong>.</p>
           </div>
         </section>
 

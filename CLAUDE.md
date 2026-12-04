@@ -25,7 +25,11 @@ Decision record: `docs/ADR-001-world-seeds.md`. Product rules: `docs/product-spe
   every dispatch has `verified: true`. Never publish an episode while either is open.
 - Neutral and global: describe what people did; no modern verdicts, no politics. No invented players,
   quotes or results presented as real.
-- The AI in a seed is a referee. It must never suggest a solution or a list of options.
+- The AI in a seed is the player's companion: it may suggest, argue and brainstorm freely, but the player decides what they do.
+  The world it runs plays fair (actions play through to results; good ideas still cost something) and never bends the
+  record without saying so. The card records whose idea it was ("Idea from"); the AI's help never raises a score.
+- Results come back only when the player sends them. A person reviews each one: the best go on the board, and the best
+  outcomes become divergent worlds in the library (`content/divergent.json`), played on from that outcome.
 - Worlds are named "Alse World <code>": three characters with at least one digit, fixed once a world is published.
 - The leaderboard (`content/leaderboard.ts`) holds only real cards a player sent in and agreed to show.
 - "My worlds" lives in the player's browser (`lib/almanac.ts`); nothing about a player leaves their device.

@@ -9,7 +9,7 @@ Companion to [ADR-001](./ADR-001-world-seeds.md). This document changes as we le
 3. **Global.** Worlds come from every region and era. No region should get more than about a third of the episodes in any quarter.
 4. **Neutral.** Describe; don't judge. No political framing, no modern verdicts on historical people, no loaded adjectives. Present events through what people at the time did and recorded.
 5. **No AI slop.** Every fact is sourced and checked by a person. Every hook and moment is written by a person. Every seed is playtested. Writing is short and specific, without filler.
-6. **Hints are questions, never answers.** The site and the AI may prompt thinking, but neither suggests solutions.
+6. **Your AI is your companion.** It may suggest anything the player asks for; the site's hints stay questions. The world plays fair, and the card says whose idea it was.
 7. **Quiet design, one bold idea.** The bold element is the timeline where your fork branches off from history. Everything else stays calm.
 
 ## 2. Pages
@@ -49,16 +49,16 @@ Defined in `content/types.ts`. Per episode: context, moments (with per-moment sc
 ## 4. The seed (`lib/seed.ts`)
 
 Six rules, kept short on purpose:
-1. Referee, not co-author. Never suggest solutions or options. End each turn with "What do you do?"
-2. If the player is stuck, give one true detail about the world, never an action.
-3. Ask once about vague actions. Resolve by period plausibility under the tone; specific ideas beat brute force; bad ideas fail in interesting ways.
+1. Two parts: the player's companion (suggests, argues, brainstorms as asked; never chooses for the player) and the world (describes what happens). End each turn with "What do you do?"
+2. The world plays fair, whoever had the idea: each action plays through to its result in the same turn, with the status updated; specific, period-aware ideas beat brute force; good ideas still cost something. Ask how (or work it out together) when an action only names an aim.
+3. Never bend the record without saying so; where it is silent, say so.
 4. People act as people of their time and place. Stay neutral; don't moralise.
 5. 60–120 words per turn with a status line first. End in about 8–12 turns.
 6. PG-13.
 
 The Fork Card labels its scores "Verdict (for fun)". The scores are never used for ranking. The card carries a `Tier:` line.
 
-**Tiers in the seed.** Casual sends the ambition. Heroic sends its goal (met or missed), the world's fixed facts, the people who push back, and 12–16 turns. Mythic sends its goal, its fixed facts, "one try", and asks the referee to follow the fork forward to a set year in three to five jumps before the card. Rule 1 (never suggest) holds in every tier; `lib/seed.test.ts` checks it.
+**Tiers in the seed.** Casual sends the ambition. Heroic sends its goal (met or missed), the world's fixed facts, the people who push back, and 12–16 turns. Mythic sends its goal, its fixed facts, "one try", and asks the referee to follow the fork forward to a set year in three to five jumps before the card. The companion and fair-world rules hold in every tier; `lib/seed.test.ts` checks them.
 
 ## 5. Content policy
 

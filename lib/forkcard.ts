@@ -7,6 +7,8 @@ export interface ForkCard {
   /** Casual, Heroic or Mythic; cards from before tiers have none. */
   tier: string;
   idea: string;
+  /** Whose idea it was: "you", "your AI" or "together", as the AI wrote it; empty on older cards. */
+  from: string;
   outcome: string;
   ingenuity: number | null;
   plausibility: number | null;
@@ -32,6 +34,7 @@ export function parseForkCard(raw: string): ForkCard | null {
     fork: field(text, "Fork"),
     tier: field(text, "Tier"),
     idea: field(text, "Your idea"),
+    from: field(text, "Idea from").slice(0, 20),
     outcome: field(text, "Outcome"),
     ingenuity: score(text, "Ingenuity"),
     plausibility: score(text, "Plausibility"),

@@ -4,7 +4,7 @@ import { BASE_PATH } from "@/content";
 
 export const metadata: Metadata = {
   title: "alsewhen: a history game for your AI companion",
-  description: "Every world that almost was. Pick a real moment in history, write your own move, and your AI referees what changes.",
+  description: "Every world that almost was. Pick a real moment in history, make your move, and play out what changes with your own AI.",
   icons: { icon: `${BASE_PATH}/favicon.svg` },
   referrer: "strict-origin-when-cross-origin",
 };

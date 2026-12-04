@@ -17,7 +17,7 @@ Constraints (unchanged): £0/month; no servers, databases or paid model calls; p
 ## Decision
 
 1. **Bring your own AI.** The site never calls a model. It builds a seed from the player's choices; the player copies it into ChatGPT, Claude, Gemini, Copilot or any other assistant. Each world also publishes a plain-text `seed.md`.
-2. **The AI is a referee, never a co-author.** The seed forbids suggestions and lists of options. The player's idea is the product.
+2. **The AI is the player's companion.** (Changed 4 Dec 2026; until then the AI was a referee that never suggested anything.) It may suggest, argue and brainstorm whatever the player wants; the player decides what they do. It also runs the world, which plays fair: actions play through to results, good ideas still cost something, and the record is never bent without saying so. The Fork Card says whose idea it was ("Idea from: you, your AI, or together"), and the AI's help never raises a score.
 3. **Next.js static export on GitHub Pages**, built on every push and daily just after 00:00 UTC, when the daily world changes. Content is pre-rendered HTML; React adds interaction.
 4. **Content as typed files in the repo:** `content/episodes/*.ts` for each world's full content, `content/library.ts` for the catalogue, `content/schedule.json` for the dealt days. No CMS.
 5. **The home page is a hub, not a world.** It shows what is open now (today, this week, this month), every world in the library, and the player's own ledger. Each world keeps its own page at `/worlds/<slug>/`.
@@ -25,11 +25,11 @@ Constraints (unchanged): £0/month; no servers, databases or paid model calls; p
 
    | Tier | When | Shape |
    | :--- | :--- | :--- |
-   | **Casual** | Every day | A whole world. 3 moments, four pieces on the board plus your own move, a modest ambition, permadeath off, anachronism allowed, a lenient referee. About 15 minutes |
+   | **Casual** | Every day | A whole world. 3 moments, four pieces on the board plus your own move, a modest ambition, permadeath off, anachronism allowed, a lenient world. About 15 minutes |
    | **Heroic** (bonus) | Every Saturday, open for a week | 4–5 moments, two pieces plus your own move, one stated goal met or missed, permadeath on, no anachronism, fixed facts enforced, other people act against you. About 35 minutes |
-   | **Mythic** | Last Saturday of each month | One turning point, your own move only, all rules locked, one try; the referee runs the consequences decades forward |
+   | **Mythic** | Last Saturday of each month | One turning point, your own move only, all rules locked, one try; the AI runs the consequences decades forward |
 
-   In every tier the AI still never suggests a move. Difficulty comes from rules and resistance, not from taking help away.
+   In every tier the AI is still a companion. Difficulty comes from rules and resistance, not from taking help away.
 
    A world's file holds its Heroic content (goal, the two pieces left on the board, fixed facts, opposition) and its Mythic content (the moment, goal, the year the aftermath runs to, fixed facts). JR6 has both, playtested on three Claude models ([record](./playtest/alse-world-jr6-tiers.md)). `content/library.ts` lists a tier for scheduling only once three different AIs have played it, so JR6 stays Casual-only there until ChatGPT and Gemini have.
 7. **Worlds repeat, by rule.** A world is checked once and played many times. A daily world never returns within 7 days. The Heroic is a world from another week, never one of that week's dailies. The Mythic can be any earlier world. Each world lists the tiers it has been written and playtested for.
@@ -45,7 +45,7 @@ Constraints (unchanged): £0/month; no servers, databases or paid model calls; p
 10. **Nothing within the last 50 years.** Recent events are where neutrality breaks: living people and live politics. The era buckets stop at 1975.
 11. **Older than print.** Before newspapers, sources are tablets, papyri, inscriptions, chronicles and scrolls:
     * Each kind of source gets its own plain frame (material, kind of object, where it is held), with the excerpt in a named translation. IM Fell English is for printed pages only; no imitation scripts.
-    * Where the record has a real gap, the seed tells the referee to treat it as open and say so, rather than invent a fact.
+    * Where the record has a real gap, the seed tells the AI to treat it as open and say so, rather than invent a fact.
     * The player is a role (a scribe, a pilot, a mason), never a named real person.
 12. **The Anon and the Ledger of Almost.** The lore: before the first word and after the last, the Anon keeps the Ledger of Almost, every world that almost was. In the product:
     * **Your ledger** is your games and Fork Cards, kept in your browser. Dailies are scored by your own AI, for fun.

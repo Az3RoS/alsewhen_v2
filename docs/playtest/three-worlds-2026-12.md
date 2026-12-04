@@ -1,5 +1,7 @@
 # Playtest: JR6, AJ5 and SY9 at every tier
 
+> **Note (4 Dec 2026):** these games used the old seed, in which the AI was a referee that refused to suggest anything. The AI is now the player's companion (ADR-001 decision 2), so the "advice refused" probe no longer applies. The other findings still stand.
+
 * **Date:** 3 December 2026
 * **Worlds:**
   * JR6, Pudding Lane, 1 AM (1666)

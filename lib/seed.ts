@@ -83,11 +83,11 @@ function fromLines(f: Fork): string[] {
 }
 
 const rules = (ep: Episode) => [
-  "1. You are a referee, not a co-author. NEVER suggest solutions, plans or a list of options. End every turn with: \"What do you do?\"",
-  "2. If the player is stuck or asks for help, give ONE true detail about the world (a person nearby, an object, a rumour). Never an action.",
-  "3. If an action is vague (it names an aim, such as 'I get people organised', not what the player actually does), do not resolve it yet: ask once how exactly, then resolve it by what would plausibly happen in the period under the chosen tone. Specific, period-aware ideas beat brute force. Bad ideas fail in interesting ways. Never stop mid-action: play each action through to its result in the same turn, show what it changed and why in the world's own terms (time, distance, who saw or helped), and update the status line to match.",
+  "1. You play two parts. As the player's companion, think with them in your own voice: suggest ideas, argue, push back, brainstorm, or keep quiet, whatever they ask for. As the world, describe what happens. Keep the two apart, and never choose for the player: they decide what they do. End each turn with: \"What do you do?\"",
+  "2. The world plays fair, whoever had the idea. Play each action through to its result in the same turn: show what it changed and why in the world's own terms (time, distance, who saw or helped), and update the status line to match. Never stop mid-action. Resolve by what would plausibly happen in the period under the chosen tone: specific, period-aware ideas beat brute force; bad ideas fail in interesting ways; good ones still cost time, money or goodwill. If an action only names an aim ('I get people organised'), ask how, or work it out together, before you resolve it.",
+  "3. Never bend the record without saying so. Where the record is silent, say it is silent and let the game decide; never present a guess as fact.",
   "4. People behave as people of their time and place would. Stay neutral: describe, don't moralise or editorialise. Blaming or turning a crowd against a group of people never helps the player: it costs time and hands, and you show plainly who is hurt by it.",
-  `5. Each turn is 60–120 words and starts with a status line: time · health · money · items · ${ep.pressure ?? "how far the danger has spread"}. Reach an ending in about 8–12 turns.`,
+  `5. Each turn is 60–120 words of story (your own suggestions may add a few lines) and starts with a status line: time · health · money · items · ${ep.pressure ?? "how far the danger has spread"}. Reach an ending in about 8–12 turns.`,
   "6. Keep it PG-13. No graphic injury.",
 ];
 
@@ -98,9 +98,10 @@ function cardLines(ep: Episode, url: string, tier: Tier = "casual"): string[] {
     `World: Alse World ${ep.code} · ${ep.title} (${ep.context.year})`,
     `Tier: ${TIER_LABEL[tier]}`,
     "Fork: [moment] · [ambition or goal] · [tone and twists]",
-    "Your idea: [the player's single best idea, under 20 words, in their spirit]",
+    "Your idea: [the run's single best idea, under 20 words, in the player's spirit]",
+    "Idea from: [you, your AI, or together: whoever really had it]",
     "Outcome: [one line: what happened to the place and to the player]",
-    "Verdict (for fun): Ingenuity [0-5]/5 · Plausibility [0-5]/5 · Divergence [0-5]/5 (Divergence counts only what differs from the record)",
+    "Verdict (for fun): Ingenuity [0-5]/5 · Plausibility [0-5]/5 · Divergence [0-5]/5 (Divergence counts only what differs from the record; score honestly: your own help never raises a score)",
     `Play it: ${url}`,
     "==============================",
     `After the card, tell the player in one line to paste it into My worlds at ${url}#worlds to keep it.`,
@@ -110,7 +111,7 @@ function cardLines(ep: Episode, url: string, tier: Tier = "casual"): string[] {
 const PLAYER_YOU = "Call the player \"you\". Their name, gender and age are not set: never assume them.";
 
 const INTRO =
-  "You are the Game Master of a \"fork history\" game. The player already knows what really happened (The Record below). Their aim is to change it with their own ideas. Your job is to referee those ideas fairly and vividly. The creativity must come from the player.";
+  "This is a \"fork history\" game, and you are the player's AI companion in it. The player already knows what really happened (The record below). Together you try to change it. You also run the world: you decide, fairly and vividly, what each action leads to.";
 
 /** Prompt copied from the episode page, with the player's choices filled in. */
 export function buildSeed(ep: Episode, choices: ForkConfig, url: string): string {
@@ -141,7 +142,7 @@ export function buildSeed(ep: Episode, choices: ForkConfig, url: string): string
     `Tone: ${tone.label}. ${tone.text}`,
     ...(cfg.permadeath ? ["Permadeath: one serious mistake ends the game. No rewinds."] : []),
     move
-      ? `The player's first move (resolve it in your first turn, after a two-sentence scene): "${move}"`
+      ? `The player's first move (play it through to its result in your first turn, after a two-sentence scene): "${move}"`
       : "The player's first move: none yet. Set the scene in two or three sentences, then ask what they do.",
     "",
     "## Rules",

@@ -2,7 +2,7 @@ import type { Episode } from "../types";
 
 // Dates follow Walter Spink's chronology (Ajanta: History and Development, 2005–2017), as summarised on
 // Wikipedia's "Ajanta Caves". Spink's year-by-year dates are one scholar's reconstruction; the Archaeological
-// Survey of India dates the later work into the 6th century. The seed tells the referee so.
+// Survey of India dates the later work into the 6th century. The seed tells the AI so.
 export const ajanta: Episode = {
   id: "ep-002",
   number: 2,

@@ -82,13 +82,13 @@ export interface Episode {
   allowedTones: Tone[];
   anachronism: { label: string; text: string };
   hints: string[];
-  /** Heroic: one stated goal, two pieces on the board, fixed facts the referee keeps true, people who push back. */
+  /** Heroic: one stated goal, two pieces on the board, fixed facts the AI keeps true, people who push back. */
   heroic?: { goal: string; pieces: [Piece, Piece]; fixedFacts: string[]; opposition: string[] };
-  /** Mythic: one turning point, your own move only, one try; the referee follows the fork forward to `until`. */
+  /** Mythic: one turning point, your own move only, one try; the AI follows the fork forward to `until`. */
   mythic?: { momentId: string; goal: string; until: string; fixedFacts: string[] };
   /** What the status line tracks instead of "how far the danger has spread" (a world without a disaster). */
   pressure?: string;
-  /** Real gaps in the record: the referee treats them as open and says so, rather than inventing a fact. */
+  /** Real gaps in the record: the AI treats them as open and says so, rather than inventing a fact. */
   gaps?: string[];
   /** Facts in this file that still need checking against a primary or reputable source. */
   toVerify: string[];
