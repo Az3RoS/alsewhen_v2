@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import type { ForkCard } from "./forkcard";
 
 /** One game a player started, kept in their own browser. Nothing leaves the device. */
@@ -45,6 +46,13 @@ export function onAlmanac(fn: () => void): () => void {
   window.addEventListener(EVENT, h);
   window.addEventListener("storage", h);
   return () => { window.removeEventListener(EVENT, h); window.removeEventListener("storage", h); };
+}
+
+/** The player's runs, or undefined until this browser is read (server and first render): show a skeleton, never "nothing played". */
+export function useRuns(): Run[] | undefined {
+  const [runs, setRuns] = useState<Run[]>();
+  useEffect(() => { const load = () => setRuns(readRuns()); load(); return onAlmanac(load); }, []);
+  return runs;
 }
 
 /** Consecutive ISO weeks, ending this week or last, with at least one game started. */

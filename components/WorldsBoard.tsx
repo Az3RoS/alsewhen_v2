@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { Episode, LeaderEntry, LibraryWorld } from "@/content/types";
-import { addRun, fileCard, onAlmanac, readRuns, weekStreak, type Run } from "@/lib/almanac";
+import { addRun, fileCard, useRuns, weekStreak, type Run } from "@/lib/almanac";
 import { parseForkCard, shareText } from "@/lib/forkcard";
 import { Diamond } from "@/components/PlayFrame";
 
@@ -15,17 +15,14 @@ const CATEGORIES: { id: LeaderEntry["category"]; label: string; key: "ingenuity"
 const dots = (n: number | null) => (n === null ? "" : "◆".repeat(n) + "◇".repeat(5 - n));
 
 export function WorldsBoard({ ep, others, board, pageUrl }: { ep: Episode; others: LibraryWorld[]; board: LeaderEntry[]; pageUrl: string }) {
-  const [runs, setRuns] = useState<Run[]>([]);
+  const loaded = useRuns();
+  const pending = !loaded;
+  const runs = loaded ?? [];
+  const bar = <span className="sk" aria-hidden="true" />;
   const [pasting, setPasting] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
   const [error, setError] = useState("");
   const [copied, setCopied] = useState<string | null>(null);
-
-  useEffect(() => {
-    const load = () => setRuns(readRuns());
-    load();
-    return onAlmanac(load);
-  }, []);
 
   const worldName = `Alse World ${ep.code}`;
   const played = new Set(runs.map((r) => r.worldCode));
@@ -69,29 +66,35 @@ export function WorldsBoard({ ep, others, board, pageUrl }: { ep: Episode; other
 
   return (
     <div className="wb">
-      <div className="wb__col ui ui-almanac">
-        <div className="wb__head"><h3>My worlds</h3><span className="pf__mono">{runs.length > 1 ? `${runs.length} games in this browser` : "Kept in this browser"}</span></div>
+      <div className="wb__col ui ui-almanac" aria-busy={pending}>
+        {pending && <span className="sr-only" role="status">Loading your worlds</span>}
+        <div className="wb__head"><h3>My worlds</h3><span className="pf__mono">{runs.length > 1 ? `${runs.length} games kept here` : "Kept in this browser"}</span></div>
         <dl className="wb__stats">
-          <div><dd>{played.size}</dd><dt>worlds played</dt></div>
-          <div><dd>{filed.length}</dd><dt>forks filed</dt></div>
-          <div><dd>{streak}</dd><dt>{streak === 1 ? "week" : "weeks"} in a row</dt></div>
+          <div><dd>{pending ? bar : played.size}</dd><dt>worlds played</dt></div>
+          <div><dd>{pending ? bar : filed.length}</dd><dt>forks filed</dt></div>
+          <div><dd>{pending ? bar : streak}</dd><dt>{streak === 1 ? "week" : "weeks"} in a row</dt></div>
         </dl>
         <ol className="stamps" aria-label="Alse Worlds">
           <li className={`stamp ${played.has(ep.code) ? "is-played" : "is-open"}`}>
             <span className="stamp__code">{ep.code} · {ep.context.year}</span>
             <span className="stamp__place">{ep.context.place}</span>
-            <span className="stamp__state">{played.has(ep.code) ? <><Diamond size={9} /> Played</> : "Open now"}</span>
+            <span className="stamp__state">{pending ? bar : played.has(ep.code) ? <><Diamond size={9} /> Played</> : "Open now"}</span>
           </li>
           {others.map((w) => (
             <li key={w.code} className={`stamp ${played.has(w.code) ? "is-played" : w.status === "playable" ? "is-open" : "is-locked"}`}>
               <span className="stamp__code">{w.code} · {w.year.replace("about ", "c. ")}</span>
               <span className="stamp__place">{w.place}</span>
-              <span className="stamp__state">{played.has(w.code) ? <><Diamond size={9} /> Played</> : w.status === "playable" ? "Open" : "In the works"}</span>
+              <span className="stamp__state">{pending ? bar : played.has(w.code) ? <><Diamond size={9} /> Played</> : w.status === "playable" ? "Open" : "In the works"}</span>
             </li>
           ))}
         </ol>
         <div className="run-slot">
-          {recent.length === 0 ? (pasting === "new" ? pasteBox("new") : (
+          {pending ? (
+            <div className="run" aria-hidden="true">
+              <span className="sk sk--row" /><span className="sk sk--row" /><span className="sk sk--row" />
+              <noscript><style>{".sk{display:none}"}</style><span className="sk-nojs">Your worlds live in this browser and need JavaScript.</span></noscript>
+            </div>
+          ) : recent.length === 0 ? (pasting === "new" ? pasteBox("new") : (
             <div className="run">
               <p className="wb__empty">Your latest game lands here when you start a world, ready for its Fork Card.</p>
               <button type="button" className="pf__link" onClick={() => { setPasting("new"); setError(""); }}>Add a Fork Card</button>
@@ -115,7 +118,9 @@ export function WorldsBoard({ ep, others, board, pageUrl }: { ep: Episode; other
 
       <div className="wb__col ui ui-board">
         <div className="wb__head"><h3>Leaderboard</h3><span className="pf__mono">{worldName}</span></div>
-        {top?.card ? (
+        {pending ? (
+          <div className="board__row board__row--you" aria-hidden="true"><span className="board__rank">You</span><span className="board__idea"><span className="sk" style={{ width: "60%" }} /></span></div>
+        ) : top?.card ? (
           <div className="board__row board__row--you"><span className="board__rank">You</span><span className="board__idea">{top.card.idea}</span><span className="board__score">{dots(top.card.ingenuity)}</span></div>
         ) : (
           <div className="board__row board__row--you is-empty"><span className="board__rank">You</span><span className="board__idea">Your best fork shows here once you file a card.</span></div>
