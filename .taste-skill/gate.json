@@ -1,33 +1,17 @@
 {
- "start": "2026-12-04T08:47:14.168Z",
+ "start": "2026-12-04T08:58:38.595Z",
  "round": 0,
  "idle": 0,
  "errors": 0,
  "status": "pass",
  "history": [
   {
-   "at": "2026-12-04T08:48:42.260Z",
+   "at": "2026-12-04T09:00:04.168Z",
    "mode": "manual",
    "status": "pass",
    "fails": 0,
    "round": 0,
    "reused": false,
-   "stopHookActive": false
-  },
-  {
-   "at": "2026-12-04T08:48:57.550Z",
-   "mode": "hook",
-   "host": "claude",
-   "decision": "allow",
-   "reason": "no build is active here",
-   "stopHookActive": true
-  },
-  {
-   "at": "2026-12-04T08:54:35.108Z",
-   "mode": "hook",
-   "host": "claude",
-   "decision": "allow",
-   "reason": "no build is active here",
    "stopHookActive": false
   }
  ],
@@ -40,14 +24,31 @@
   "category": "history game played in your own AI",
   "primary": "Open Portal",
   "rounds": 3,
-  "start": "2026-12-04T08:47:14.168Z",
+  "start": "2026-12-04T08:58:38.595Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "fp": "59c9cec549c5a79e",
+ "fp": "9bc3ce8c49967a0f",
  "page": "out/index.html",
  "found": {
-  "fails": [],
+  "fails": [
+   {
+    "check": "motion-layer",
+    "where": "html[data-motion]",
+    "msg": "the page marks <html data-motion> but motion.css is not loaded: buttons, links, cards and photos answer nothing on hover",
+    "fix": "link assets/motion/motion.css after cards.css and keep data-motion on <html> (both, or neither)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "motion-layer"
+    ],
+    "wheres": [
+     "html[data-motion]"
+    ]
+   }
+  ],
   "warns": [
    {
     "check": "scroll-reveal",
@@ -194,12 +195,30 @@
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 84,
+   "consistency": 82,
    "layout": 4
   }
  },
  "open": [],
- "waived": [],
+ "waived": [
+  {
+   "check": "motion-layer",
+   "where": "html[data-motion]",
+   "msg": "the page marks <html data-motion> but motion.css is not loaded: buttons, links, cards and photos answer nothing on hover",
+   "fix": "link assets/motion/motion.css after cards.css and keep data-motion on <html> (both, or neither)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "motion-layer"
+   ],
+   "wheres": [
+    "html[data-motion]"
+   ],
+   "reason": "motion.css is loaded, inlined unchanged into assets/site.css by scripts/postbuild.mjs (one render-blocking stylesheet); the checker finds it only by its file name"
+  }
+ ],
  "warnCount": 14,
- "at": "2026-12-04T08:48:42.260Z"
+ "at": "2026-12-04T09:00:04.168Z"
 }
