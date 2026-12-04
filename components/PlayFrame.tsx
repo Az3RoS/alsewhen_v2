@@ -7,6 +7,8 @@ import { Marks } from "@/components/Marks";
 import { addRun } from "@/lib/almanac";
 import { decodeFork } from "@/lib/forklink";
 
+import { PortalButton } from "@/components/Portal";
+
 const GLYPH: Record<Piece | "pawn", string> = { queen: "♛", rook: "♜", bishop: "♝", knight: "♞", pawn: "♟" };
 const PIECE_NAME: Record<Piece | "pawn", string> = { queen: "Queen", rook: "Rook", bishop: "Bishop", knight: "Knight", pawn: "Your own move" };
 
@@ -222,8 +224,8 @@ export function PlayFrame({ ep, pageUrl }: { ep: Episode; pageUrl: string }) {
         )}
 
         <div className="pf__go">
-          <button type="button" className="btn btn--primary" onClick={start}>Open Portal</button>
-          <span className="pf__status" role="status">{launch ? (launch.copied ? "Seed copied. Paste it into your AI." : "Copy the seed above into your AI.") : "Copies your seed and opens your AI."}</span>
+          <PortalButton hold={tier !== "casual"} year={ep.context.year} onCommit={start} />
+          <span className="pf__status" role="status">{launch ? (launch.copied ? "Seed copied. Paste it into your AI." : "Copy the seed above into your AI.") : tier !== "casual" ? "Hold to commit, then let go." : "Copies your seed and opens your AI."}</span>
         </div>
 
       </div>
