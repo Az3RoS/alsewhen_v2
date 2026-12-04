@@ -56,10 +56,21 @@ export const Wordmark = () => (
   <span className="wm"><span className="wm__alse">alse</span><span className="wm__when">when</span><span className="wm__dot" aria-hidden="true" /></span>
 );
 
+/** The lattice arrives in patches: a 100px mask grid, each 2x2 block given a scattered delay (deterministic, so the server and client agree). */
+const CELL = 100, COLS = 13, ROWS = 7; // covers the banner: at most 1280 wide, about 420 tall
+const PATCHES = Array.from({ length: COLS * ROWS }, (_, i) => {
+  const x = i % COLS, y = Math.floor(i / COLS);
+  const h = (a: number, b: number) => (((a * 73856093) ^ (b * 19349663)) >>> 0) % 997 / 997;
+  return { x: x * CELL, y: y * CELL, d: Math.round(h(x >> 1, y >> 1) * 820 + h(x, y) * 160) };
+});
+
 /** The compass lattice from the brand card, drawn once and tiled. */
 export const Lattice = () => (
   <svg className="lattice" aria-hidden="true" focusable="false">
     <defs>
+      <mask id="lattice-m" maskUnits="userSpaceOnUse" x="0" y="0" width={COLS * CELL} height={ROWS * CELL}>
+        {PATCHES.map((c) => <rect key={`${c.x}-${c.y}`} className="lattice__patch" x={c.x} y={c.y} width={CELL} height={CELL} fill="#fff" style={{ animationDelay: `${c.d}ms` }} />)}
+      </mask>
       <pattern id="lattice" width="200" height="200" patternUnits="userSpaceOnUse">
         <g fill="none" stroke="currentColor" strokeWidth="1">
           <circle cx="0" cy="0" r="100" /><circle cx="200" cy="0" r="100" /><circle cx="0" cy="200" r="100" /><circle cx="200" cy="200" r="100" /><circle cx="100" cy="100" r="100" />
@@ -71,7 +82,7 @@ export const Lattice = () => (
         </g>
       </pattern>
     </defs>
-    <rect width="100%" height="100%" fill="url(#lattice)" />
+    <rect width="100%" height="100%" fill="url(#lattice)" mask="url(#lattice-m)" />
   </svg>
 );
 

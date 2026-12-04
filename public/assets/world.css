@@ -374,3 +374,35 @@ a.now__slot:focus-visible { outline: 2px solid var(--red); outline-offset: -2px;
   .ui .stamps { grid-template-columns: none; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: calc((100% - 8px) / 2.3); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: 6px; }
   .ui .stamp { scroll-snap-align: start; }
 }
+
+/* ---- motion ---- */
+/* The lattice arrives in patches: each cell of its mask fades in on its own delay (World.tsx Lattice), all done by 1.4 s. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) .lattice__patch { animation: lattice-in 420ms cubic-bezier(.2, .7, .2, 1) both; }
+}
+@keyframes lattice-in { from { opacity: 0; } }
+
+/* Hold to commit (Heroic, Mythic): a deep red fills the button left to right over 800 ms; let go early and it drains. */
+.pf { position: relative; }
+.portal-btn[data-hold] { position: relative; isolation: isolate; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.portal-btn[data-hold]::before { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in oklab, var(--action) 58%, var(--p-ink)); transform: scaleX(0); transform-origin: left; transition: transform 220ms cubic-bezier(.2, .7, .2, 1); }
+.portal-btn[data-hold="holding"]::before { transform: scaleX(1); transition: transform 800ms linear; }
+.portal-btn[data-hold="ready"]::before { transform: scaleX(1); transition: none; }
+
+/* The threshold after Open Portal: the year rolls back to the world's and the logo's underline draws, inside the play window, 900 ms. */
+.portal { position: absolute; inset: 0; z-index: 5; display: grid; place-content: center; justify-items: center; gap: 18px; pointer-events: none;
+  background: color-mix(in oklab, var(--bg) 94%, transparent); animation: portal-veil 900ms linear both; }
+.portal__year { font: 500 clamp(56px, 8vw, 104px)/1 var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; color: var(--p-ink); min-width: 7ch; text-align: center; animation: portal-rise 260ms cubic-bezier(.2, .7, .2, 1) both; }
+.portal__line { width: min(320px, 60vw); height: 8px; clip-path: inset(0 100% 0 0); animation: portal-draw 560ms 160ms cubic-bezier(.6, 0, .2, 1) forwards;
+  background-image: radial-gradient(circle, var(--red) 45%, transparent 52%), radial-gradient(circle, var(--red) 45%, transparent 52%), radial-gradient(circle, var(--red) 45%, transparent 52%), linear-gradient(var(--red), var(--red));
+  background-repeat: no-repeat; background-size: 8px 8px, 8px 8px, 8px 8px, calc(100% - 50px) 4px; background-position: 0 50%, 14px 50%, 28px 50%, 100% 50%; }
+@media (max-width: 639px) { .portal { align-content: end; padding-bottom: 112px; } }   /* the phone's window is tall: the year sits just above the button, where the thumb is */
+@keyframes portal-veil { 0% { opacity: 0; } 12%, 78% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes portal-rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes portal-draw { to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .portal { display: none; }
+  .portal-btn[data-hold]::before { transition: none; }
+}
+html[data-motion="off"] .portal { display: none; }
+html[data-motion="off"] .portal-btn[data-hold]::before { transition: none; }
