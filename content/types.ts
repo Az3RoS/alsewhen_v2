@@ -127,4 +127,5 @@ export interface LeaderEntry {
   idea: string;
   outcome: string;
   addedOn: string; // YYYY-MM-DD
+  issue?: number; // the GitHub issue the card came in on, so a removal request can be traced
 }

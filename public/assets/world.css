@@ -374,3 +374,6 @@ a.now__slot:focus-visible { outline: 2px solid var(--red); outline-offset: -2px;
   .ui .stamps { grid-template-columns: none; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: calc((100% - 8px) / 2.3); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: 6px; }
   .ui .stamp { scroll-snap-align: start; }
 }
+
+/* ---- board submissions ---- */
+.run__card .pf__link--send { display: inline-flex; align-items: center; margin-left: 20px; }
