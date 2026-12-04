@@ -1,16 +1,25 @@
 {
- "start": "2026-12-04T18:37:04.220Z",
- "round": 0,
+ "start": "2026-12-04T18:53:41.714Z",
+ "round": 1,
  "idle": 0,
  "errors": 0,
  "status": "pass",
  "history": [
   {
-   "at": "2026-12-04T18:38:28.982Z",
+   "at": "2026-12-04T18:55:07.846Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 2,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-04T18:56:55.651Z",
    "mode": "manual",
    "status": "pass",
    "fails": 0,
-   "round": 0,
+   "round": 1,
    "reused": false,
    "stopHookActive": false
   }
@@ -24,11 +33,15 @@
   "category": "history game played in your own AI",
   "primary": "Open Portal",
   "rounds": 3,
-  "start": "2026-12-04T18:37:04.220Z",
+  "start": "2026-12-04T18:53:41.714Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "fp": "9ecfaa65d63451cc",
+ "roundKey": "b77271f7208f4c75:6a461535",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "94c1ab6facf18154",
  "page": "out/index.html",
  "found": {
   "fails": [
@@ -46,6 +59,22 @@
     ],
     "wheres": [
      "html[data-motion]"
+    ]
+   },
+   {
+    "check": "hero-enter",
+    "where": "main#top > section.hero.hero--centred",
+    "msg": "the hero does not enter on load: no data-enter on the hero (motion.md, The hero's entrance)",
+    "fix": "put data-enter on the hero <section> and keep the head line from starter.html that sets html.m-enter",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-enter"
+    ],
+    "wheres": [
+     "main#top > section.hero.hero--centred"
     ]
    }
   ],
@@ -84,7 +113,7 @@
    {
     "check": "section-gaps",
     "where": "main#top > section.hero.hero--centred / section#season",
-    "msg": "174px between these sections, -42% against the median 303px",
+    "msg": "174px between these sections, -39% against the median 288px",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      1440,
@@ -95,7 +124,7 @@
    {
     "check": "section-gaps",
     "where": "section#ledger / footer#contact",
-    "msg": "431px between these sections, +42% against the median 303px of gaps at a change of ground",
+    "msg": "401px between these sections, +39% against the median 288px of gaps at a change of ground",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      1440,
@@ -154,16 +183,6 @@
     "from": "consistency"
    },
    {
-    "check": "section-air",
-    "where": "section#ledger \"The Ledger of Almost.Every portal you op\"",
-    "msg": "the content fills 52.1% of the section's height (469 of 900px): 55% or more (40% WARN) (SR-3)",
-    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
     "check": "nav",
     "where": "header.nav.nav--split > div.wrap.nav__bar > button.nav__toggle",
     "msg": "the nav is lopsided: its last item ends 13px inside the content's edge (366px), while its first starts on the other edge",
@@ -195,7 +214,7 @@
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 81,
+   "consistency": 82,
    "layout": 3
   }
  },
@@ -217,8 +236,25 @@
     "html[data-motion]"
    ],
    "reason": "motion.css is loaded, inlined unchanged into assets/site.css by scripts/postbuild.mjs (one render-blocking stylesheet); the checker finds it only by its file name"
+  },
+  {
+   "check": "hero-enter",
+   "where": "main#top > section.hero.hero--centred",
+   "msg": "the hero does not enter on load: no data-enter on the hero (motion.md, The hero's entrance)",
+   "fix": "put data-enter on the hero <section> and keep the head line from starter.html that sets html.m-enter",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-enter"
+   ],
+   "wheres": [
+    "main#top > section.hero.hero--centred"
+   ],
+   "reason": "The hub hero has its own CSS entrance from the first paint (hh-rise, hh-flap, hh-draw in world.css); the kit's data-enter wait left the live hero blank for over a second while scripts loaded."
   }
  ],
- "warnCount": 14,
- "at": "2026-12-04T18:38:28.983Z"
+ "warnCount": 13,
+ "at": "2026-12-04T18:56:55.651Z"
 }

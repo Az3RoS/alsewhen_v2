@@ -40,7 +40,7 @@ export function Hub({ days, built }: { days: Day[]; built: string }) {
       </header>
 
       <main id="top">
-        <section className="hero hero--centred hub-hero" data-enter aria-labelledby="hero-h">
+        <section className="hero hero--centred hub-hero" data-enter="off" aria-labelledby="hero-h">
           <div className="wrap"><div className="hero-text">
             <div className="hero__c">
               <div className="hero__banner" aria-hidden="true"><Lattice /></div>

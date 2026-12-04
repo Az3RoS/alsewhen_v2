@@ -21,7 +21,7 @@ const cardText = (c: ForkCard) => [
   `Verdict (for fun): Ingenuity ${c.ingenuity ?? "?"}/5 · Plausibility ${c.plausibility ?? "?"}/5 · Divergence ${c.divergence ?? "?"}/5`,
   c.turns ? `Turns: ${c.turns}` : "", "==============================",
 ].filter(Boolean).join("\n");
-const sendUrl = (c: ForkCard) => `${REPO_URL}/issues/new?template=fork-card.yml&title=${encodeURIComponent(`Fork Card: Alse World ${c.code}`)}&card=${encodeURIComponent(cardText(c))}`;
+export const sendUrl = (c: ForkCard) => `${REPO_URL}/issues/new?template=fork-card.yml&title=${encodeURIComponent(`Fork Card: Alse World ${c.code}`)}&card=${encodeURIComponent(cardText(c))}`;
 
 const dots = (n: number | null) => (n === null ? "" : "◆".repeat(n) + "◇".repeat(5 - n));
 

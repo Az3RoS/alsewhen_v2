@@ -1,3 +1,12 @@
 [
-  {"check": "motion-layer", "target": "html[data-motion]", "reason": "motion.css is loaded, inlined unchanged into assets/site.css by scripts/postbuild.mjs (one render-blocking stylesheet); the checker finds it only by its file name"}
+ {
+  "check": "motion-layer",
+  "target": "html[data-motion]",
+  "reason": "motion.css is loaded, inlined unchanged into assets/site.css by scripts/postbuild.mjs (one render-blocking stylesheet); the checker finds it only by its file name"
+ },
+ {
+  "check": "hero-enter",
+  "target": "main#top > section.hero.hero--centred",
+  "reason": "The hub hero has its own CSS entrance from the first paint (hh-rise, hh-flap, hh-draw in world.css); the kit's data-enter wait left the live hero blank for over a second while scripts loaded."
+ }
 ]

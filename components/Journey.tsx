@@ -126,7 +126,7 @@ export function Journey({ to, copied, onClose }: { to: JourneyTo; copied: boolea
         <p className="jr__you">Journey No. {stage >= 3 ? readRuns().length || 1 : "·"} <span>·</span> You: {to.role.charAt(0).toLowerCase() + to.role.slice(1)}</p>
       </div>
       <div className="jr__end">
-        <p>{copied ? "Your seed is copied. Paste it into your AI, and go." : "Copy the seed from the play window into your AI, and go."}</p>
+        <p>{copied ? "Your seed is copied. Paste it into your AI, and go." : "Copy the seed from the play window into your AI, and go."}<br /><span className="jr__back">When your AI prints your Fork Card, bring it back to your ledger.</span></p>
         <button type="button" className="btn btn--primary" ref={cont} onClick={onClose}>Continue</button>
       </div>
     </div>,
