@@ -87,3 +87,9 @@ test("A fork link adds 'Where this run starts' after the record, quoting the oth
   assert.match(s, /NEVER suggest solutions/);
   assert.doesNotMatch(buildSeed(ep, base, url), /Where this run starts/);
 });
+
+test("rule 3: every action is played through to its result, with the status updated", () => {
+  const s = buildSeed(ep, { ...defaultConfig(ep), move: "Run your bucket down to the river stairs" }, "https://example.org/");
+  assert.match(s, /Never stop mid-action: play each action through to its result in the same turn/);
+  assert.match(s, /update the status line to match/);
+});
