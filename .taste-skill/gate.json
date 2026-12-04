@@ -1,12 +1,12 @@
 {
- "start": "2026-12-03T19:35:59.356Z",
+ "start": "2026-12-04T08:47:14.168Z",
  "round": 0,
  "idle": 0,
  "errors": 0,
  "status": "pass",
  "history": [
   {
-   "at": "2026-12-03T19:37:24.079Z",
+   "at": "2026-12-04T08:48:42.260Z",
    "mode": "manual",
    "status": "pass",
    "fails": 0,
@@ -24,11 +24,11 @@
   "category": "history game played in your own AI",
   "primary": "Open Portal",
   "rounds": 3,
-  "start": "2026-12-03T19:35:59.356Z",
+  "start": "2026-12-04T08:47:14.168Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "fp": "5ac172d9fffbd7cb",
+ "fp": "59c9cec549c5a79e",
  "page": "out/index.html",
  "found": {
   "fails": [],
@@ -36,7 +36,7 @@
    {
     "check": "scroll-reveal",
     "where": "section#anon > div.wrap > p.mo-wh__text \"Before the first word and after the last\"",
-    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(14) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
     "widths": [
      1440,
@@ -178,12 +178,12 @@
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 81,
-   "layout": 3
+   "consistency": 84,
+   "layout": 4
   }
  },
  "open": [],
  "waived": [],
  "warnCount": 14,
- "at": "2026-12-03T19:37:24.079Z"
+ "at": "2026-12-04T08:48:42.260Z"
 }
